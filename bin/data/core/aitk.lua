@@ -47,7 +47,7 @@ function aitk.scan( self )
         end
         if target then
             return target.uid
-        end            
+        end
     else
         local visible = self:in_sight( player )
         if visible then
@@ -79,7 +79,7 @@ end
 -- direct_seek the target coord. If not possible, seek a coord around
 -- self that is closer to the target.
 function aitk.flock_seek( self, target )
-    if self:direct_seek( target ) == MOVEOK then 
+    if self:direct_seek( target ) == MOVEOK then
         return true
     end
 
@@ -221,9 +221,9 @@ function aitk.ammo_check( self )
     if self.eq.weapon == nil then return false, false end
     local w = self.eq.weapon
     if w.flags[ IF_NOAMMO ] then return true, false end
-    if w.ammo >= math.max( w.shotcost, 1 ) then 
+    if w.ammo >= math.max( w.shotcost, 1 ) then
         if w:has_property("pump_action") and w.chamber_empty then return true, true end
-        return true, false 
+        return true, false
     end
     if self.inv[ items[w.ammoid].id ] then return true, true end
     return false, false
@@ -245,7 +245,7 @@ function aitk.inventory_check( self, can_reload )
 
     if self.hp < self.hpmax / 2 and aitk.try_heal_item( self ) then
         return true, has_ammo
-    end    
+    end
 
     return false, has_ammo
 end
@@ -276,7 +276,7 @@ function aitk.basic_scan( self )
     end
     local target = aitk.scan( self )
     if target then self.target = target end
-    return target 
+    return target
 end
 
 -- aitk.basic_pursue( self )
@@ -340,7 +340,7 @@ end
 function aitk.basic_on_attacked( self, target )
     if self == target then return end
     if self:has_property("boredom") then self.boredom = 0 end
-    if target then 
+    if target then
         if target:has_property("master") then return end
         if target.id == self.id then return end
         if self.flags[ BF_FRIENDLY ] and target == player then return end
@@ -377,7 +377,7 @@ function aitk.basic_smart_idle( self )
             if use_armor or use_packs then
                 if self.inv:size() < MAX_INV_SIZE then
                     local item = level:get_item( self.move_to )
-                    if item and ( ( use_packs and item.flags[ IF_AIHEALPACK ] ) or 
+                    if item and ( ( use_packs and item.flags[ IF_AIHEALPACK ] ) or
                                 ( use_armor and item.itype == ITEMTYPE_ARMOR and not self.eq.armor ) ) then
                         local is_armor = item.itype == ITEMTYPE_ARMOR
                         self:pickup( self.move_to, true )
@@ -407,8 +407,8 @@ function aitk.basic_smart_idle( self )
         if use_armor or use_packs then
             if not (self.inv:size() >= MAX_INV_SIZE) then
                 for item in level:items_in_range( self, self.vision ) do
-                    if ( (use_packs and item.flags[ IF_AIHEALPACK ] ) 
-                      or (use_armor and item.itype == ITEMTYPE_ARMOR and not self.eq.armor ) ) 
+                    if ( (use_packs and item.flags[ IF_AIHEALPACK ] )
+                      or (use_armor and item.itype == ITEMTYPE_ARMOR and not self.eq.armor ) )
                       and self:in_sight( item ) then
                         local item_dist = self:distance_to( item )
                         if item_dist < move_dist then
@@ -450,7 +450,7 @@ function aitk.try_hunt( self )
     if action then return "hunt" end
     local attackchance = self.attackchance
     if not visible then
-        if self:has_property("sneakshot") and dist <= self.vision then 
+        if self:has_property("sneakshot") and dist <= self.vision then
             attackchance = math.floor( attackchance / 2 )
         else
             if self:has_property("boredom")    then self.boredom = 0 end
@@ -491,7 +491,7 @@ function aitk.try_hunt( self )
         end
         if sequence == 0 and sequential then
             self.sequence = core.resolve_range( sequential )
-        end 
+        end
         self:action_fire( target, self.eq.weapon )
         return "hunt"
     end
@@ -569,7 +569,7 @@ function aitk.ranged_hunt( self )
     local target = target.position
     if dist < 6 and math.random(3) > 1 then
         for _=1,3 do
-            local c = area.around( self.position, 1 ):clamped( area.FULL ):random_coord() 
+            local c = area.around( self.position, 1 ):clamped( area.FULL ):random_coord()
             if level:is_passable( c ) then
                 target = c
                 break
@@ -652,7 +652,7 @@ function aitk.charge_charge( self )
     if move_check ~= MOVEOK then
         if player.position == move_coord then
             self:attack( move_coord )
-       		if ( not core.is_playing() ) or ( not self.__ptr ) then return "idle" end 
+       		if ( not core.is_playing() ) or ( not self.__ptr ) then return "idle" end
         else
             self.scount = self.scount - 500
         end
@@ -672,7 +672,7 @@ function aitk.charge_post_charge( self )
     if move_check ~= MOVEOK then
         if player.position == move_coord then
             self:attack( move_coord )
-       		if ( not core.is_playing() ) or ( not self.__ptr ) then return "idle" end 
+       		if ( not core.is_playing() ) or ( not self.__ptr ) then return "idle" end
         else
             self.scount = self.scount - 500
         end

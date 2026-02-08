@@ -8,4 +8,3 @@ meta = {
   save_agnostic = false,
   is_base       = true,
 }
-

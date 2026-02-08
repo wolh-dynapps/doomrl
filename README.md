@@ -146,5 +146,5 @@ Original art and sprites (0.9.9.7) by Derek Yu, (C) 2003-2025, licensed under CC
 All art is distributed under the CC-BY-SA 4.0 license (see LICENSE file in bin/data/drl/graphics).
 
 sincerely,
-Kornel Kisielewicz 
+Kornel Kisielewicz
 ChaosForge

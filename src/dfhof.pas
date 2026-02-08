@@ -12,7 +12,7 @@ const MaxHofEntries = 500;
       MaxID         = 1023;
 
 //     CRC_PRIME_099 = 62189;
-     
+
 const PlayerFile = 'player.wad';
       ScoreFile  = 'score.wad';
 

@@ -22,7 +22,7 @@ function drl.register_rooms()
 				lever_medical     = 2,
 				lever_ammo        = 2,
 			}:roll()
-		
+
 			local proto = items[lid]
 			local lever = item.new( lid )
 			if lever:has_property("target_area") then
@@ -109,7 +109,7 @@ function drl.register_rooms()
 			elseif roll < 13 then fill = "acid"
 			else fill = "lava" end
 			local roll = math.random(3)
-			local big  = room:dim().x >= 6 and room:dim().y >= 6 
+			local big  = room:dim().x >= 6 and room:dim().y >= 6
 			if roll < 3 and big then
 				level:fill( "bridge", room:shrinked() )
 				level:fill( fill, room:shrinked(2) )

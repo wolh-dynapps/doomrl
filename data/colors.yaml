@@ -1,0 +1,18 @@
+# DoomRL 16-color VGA palette
+colors:
+  black: [0, 0, 0]
+  darkgray: [128, 128, 128]
+  lightgray: [192, 192, 192]
+  white: [255, 255, 255]
+  darkred: [128, 0, 0]
+  lightred: [255, 0, 0]
+  brown: [128, 64, 0]
+  yellow: [255, 255, 0]
+  darkgreen: [0, 128, 0]
+  lightgreen: [0, 255, 0]
+  darkcyan: [0, 128, 128]
+  lightcyan: [0, 255, 255]
+  darkblue: [0, 0, 128]
+  lightblue: [0, 0, 255]
+  magenta: [128, 0, 128]
+  lightmagenta: [255, 0, 255]

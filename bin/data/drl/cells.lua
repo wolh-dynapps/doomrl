@@ -49,7 +49,7 @@ function drl.register_cells()
 		hp         = 10,
 		set        = CELLSET_WALLS,
 		flags      = { CF_BLOCKLOS, CF_BLOCKMOVE, CF_STICKWALL },
-		sprite     = { 
+		sprite     = {
 			SPRITE_WALL, -- phobos
 			SPRITE_TECHWALL, -- deimos
 			SPRITE_WALL, -- hell (unused)
@@ -226,8 +226,8 @@ function drl.register_cells()
 		hp         = 6,
 		flags      = {CF_BLOCKLOS, CF_BLOCKMOVE, CF_FRAGILE, CF_OVERLAY, CF_STICKWALL, CF_OPENABLE, CF_RUNSTOP, CF_HIGHLIGHT},
 		set        = CELLSET_DOORS,
-		sprite     = { 
-			SPRITE_STRONGDOOR, 
+		sprite     = {
+			SPRITE_STRONGDOOR,
 			SPRITE_DOOR,
 			SPRITE_HELLDOOR,
 			SPRITE_IRONDOOR,

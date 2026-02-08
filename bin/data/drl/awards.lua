@@ -56,7 +56,7 @@ function drl.register_awards()
 		desc  = "Discover {!all} exotics/uniques",
 		level = 3,
 	}
-	
+
 	register_badge "armorer4"
 	{
 		name  = "Armorer Platinum Badge",
@@ -721,10 +721,10 @@ function drl.award_badges()
 		end
 		if is_fullwin then
 			if DIFFICULTY >= DIFF_VERYHARD  then player:add_badge("veteran4") end
-			if DIFFICULTY >= DIFF_NIGHTMARE then 
-				player:add_badge("veteran5") 
+			if DIFFICULTY >= DIFF_NIGHTMARE then
+				player:add_badge("veteran5")
 				if is_maxkills then
-					player:add_badge("veteran6") 
+					player:add_badge("veteran6")
 				end
 			end
 		end
@@ -755,7 +755,7 @@ function drl.award_badges()
 					player:add_badge("strongman6")
 				end
 			end
-			
+
 			-- speedrunner badges
 			if statistics.real_time <= 30*60 then
 				player:add_badge("speedrunner1")

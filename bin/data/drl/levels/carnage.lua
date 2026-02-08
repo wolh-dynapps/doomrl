@@ -58,8 +58,8 @@ register_level "halls_of_carnage"
 ]]
 		generator.place_tile( translation, map, 2, 2 )
 
-		local left   = area( 2,  2, 48, 19 ) 
-		local middle = area( 50, 2, 56, 19 ) 
+		local left   = area( 2,  2, 48, 19 )
+		local middle = area( 50, 2, 56, 19 )
 
 		level:summon{ "former",   8 + DIFFICULTY,   area = left }
 		level:summon{ "sergeant", 8 + 2*DIFFICULTY, area = left }

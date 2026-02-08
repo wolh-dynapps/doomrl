@@ -61,7 +61,7 @@ register_level "phobos_lab"
 
 			OnDescribe = item.get_lever_description,
 		}
-	end,	
+	end,
 
 	Create = function ()
 		core.special_create()

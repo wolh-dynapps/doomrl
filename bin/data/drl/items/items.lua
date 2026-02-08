@@ -346,7 +346,7 @@ function drl.register_regular_items()
 		weight   = 0,
 		firstmsg = "Duh, I'll ditch my junk here.",
 		flags    = { IF_NODESTROY },
-		
+
 		type    = ITEMTYPE_POWER,
 
 		OnPickup = function(self,being)
@@ -718,7 +718,7 @@ function drl.register_regular_items()
 		miss_dist     = 3,
 		missprite     = SPRITE_SHOT,
 		hitsprite     = SPRITE_BLAST,
-		
+
 		OnCreate = function(self)
 			self:add_perk( "perk_altfire_chainfire" )
 		end,
@@ -779,7 +779,7 @@ function drl.register_regular_items()
 			if being.flags[ BF_NOHEAL ] then
 				being:msg("Nothing happens.")
 			else
-				if isPlayer then 
+				if isPlayer then
 					being:remove_perk( "tired" )
 				end
 				local overheal = being:has_property("MEDKIT_OVERHEAL")
@@ -814,7 +814,7 @@ function drl.register_regular_items()
 			if being.flags[ BF_NOHEAL ] then
 				being:msg("Nothing happens.")
 			else
-				if isPlayer then 
+				if isPlayer then
 					being:remove_perk( "tired" )
 				end
 				local overheal = being:has_property("MEDKIT_OVERHEAL")
@@ -975,7 +975,7 @@ function drl.register_regular_items()
 		sframes  = 2,
 		coscolor = { 1.0,0.0,0.0,1.0 },
 		level    = 7,
-		weight   = 120,		
+		weight   = 120,
 		desc     = "Power modification kit -- increases weapon damage or armor protection.",
 
 		type       = ITEMTYPE_PACK,
@@ -993,7 +993,7 @@ function drl.register_regular_items()
 				local bd = item.damage_dice + (bd or 0)
 				local bs = item.damage_sides + (bs or 0)
 				return "{!"..bd.."d"..bs.."}"
-			end			   
+			end
 			if item.itype == ITEMTYPE_MELEE then
 				return "damage "..dmgsmtr().." -> "..dmgsmtr(nil,1)
 			elseif item.itype == ITEMTYPE_RANGED then
@@ -1058,7 +1058,7 @@ function drl.register_regular_items()
 			if (item.itype == ITEMTYPE_RANGED) or (item.itype == ITEMTYPE_MELEE) then
 				return "use/fire time {!"..(item.usetime/10).."s} -> {!"..(math.floor(item.usetime * 0.85 + 0.49)/10).."s}"
 			elseif item.itype == ITEMTYPE_ARMOR or item.itype == ITEMTYPE_BOOTS then
-				return 
+				return
 					"bullet resistance   {!"..(item.resist.bullet or 0).."%} -> {!"..((item.resist.bullet or 0)+ 20).."%}\n"..
 					"         melee resistance    {!"..(item.resist.melee or 0).."%} -> {!"..((item.resist.melee or 0)+ 20).."%}\n"..
 					"         shrapnel resistance {!"..(item.resist.shrapnel or 0).."%} -> {!"..((item.resist.shrapnel or 0)+ 20).."%}\n"..
@@ -1179,7 +1179,7 @@ function drl.register_regular_items()
 				local bd = item.damage_dice + (bd or 0)
 				local bs = item.damage_sides + (bs or 0)
 				return "{!"..bd.."d"..bs.."}"
-			end	
+			end
 			local function movstr( bd )
 				local bd = item.movemod + (bd or 0)
 				if bd < 0 then return "{!"..bd.."%}" end
@@ -1239,7 +1239,7 @@ function drl.register_regular_items()
 		OnAct = function( self, c, being )
 			local source = being.position
 			local push   = c + (c - source)
-			level:push_feature( being, self, c, push, false, true ) 
+			level:push_feature( being, self, c, push, false, true )
 		end,
 
 		OnDestroy = function(self,c)
@@ -1265,7 +1265,7 @@ function drl.register_regular_items()
 		OnAct = function( self, c, being )
 			local source = being.position
 			local push   = c + (c - source)
-			level:push_feature( being, self, c, push, false, true ) 
+			level:push_feature( being, self, c, push, false, true )
 		end,
 
 		OnDestroy = function(self,c)
@@ -1292,7 +1292,7 @@ function drl.register_regular_items()
 		OnAct = function( self, c, being )
 			local source = being.position
 			local push   = c + (c - source)
-			level:push_feature( being, self, c, push, false, true ) 
+			level:push_feature( being, self, c, push, false, true )
 		end,
 
 		OnDestroy = function(self,c)
@@ -1349,7 +1349,7 @@ function drl.register_regular_items()
 
 		OnDescribe = item.get_lever_description,
 	}
-		
+
 
 	register_item "lever_flood_acid"
 	{
@@ -1723,7 +1723,7 @@ function drl.register_regular_items()
 		level    = 9999,
 		weight   = 3,
 		flags  = { IF_NODESTROY },
-		
+
 		type    = ITEMTYPE_POWER,
 		slevel  = 0,
 
@@ -1744,7 +1744,7 @@ function drl.register_regular_items()
 		level    = 9999,
 		weight   = 2,
 		flags  = { IF_NODESTROY },
-		
+
 		type    = ITEMTYPE_POWER,
 		slevel  = 1,
 
@@ -1765,7 +1765,7 @@ function drl.register_regular_items()
 		level    = 9999,
 		weight   = 1,
 		flags  = { IF_NODESTROY },
-		
+
 		type    = ITEMTYPE_POWER,
 		slevel  = 2,
 

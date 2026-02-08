@@ -84,8 +84,8 @@ begin
           then if iType = 0
             then iString := '  {d'+LuaSystem.Get(['mod_arrays',i,'name'])+' ({L-})}'
             else iString := '  {d  -- ? -- ({L-})}'
-          else 
-          begin 
+          else
+          begin
             iString := '  {y'+LuaSystem.Get(['mod_arrays',i,'name'])+' ({L'+IntToStr(iFound)+'})}'
                        + ' - {l' + LuaSystem.Get(['mod_arrays',i,'request_desc'],'')+'}';
             iDesc := LuaSystem.Get(['mod_arrays',i,'desc'],'');
@@ -101,4 +101,3 @@ end;
 
 
 end.
-

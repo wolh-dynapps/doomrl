@@ -778,7 +778,7 @@ begin
             2..255 : iFireTitle := 'Alternate fire ({Rfull}):';
           end;
         end
-        else if iItem.Flags[ IF_ALTTARGET ] 
+        else if iItem.Flags[ IF_ALTTARGET ]
           then iFireTitle := 'Fire target ({L'+iItem.GetAltFireName+'}):'
           else begin iFireTitle := ''; iTarget := Player.Position; end;
       end;

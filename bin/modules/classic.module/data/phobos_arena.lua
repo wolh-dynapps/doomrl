@@ -29,5 +29,5 @@ register_level "phobos_arena"
   OnEnter = function ()
     local boss = level:summon("cyberdemon")
     boss.flags[ BF_BOSS ] = true
-  end, 
+  end,
 }

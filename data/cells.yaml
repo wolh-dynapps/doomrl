@@ -1,0 +1,53 @@
+# DoomRL Cell Types
+#
+# Cell definitions for map rendering (walls, floors, doors, stairs)
+# These are the visual building blocks of the levels
+
+cells:
+  - id: floor
+    name: "floor"
+    char: "."
+    fg_color: "darkgray"
+    bg_color: "black"
+    walkable: true
+    transparent: true
+
+  - id: wall
+    name: "wall"
+    char: "#"
+    fg_color: "brown"
+    bg_color: "black"
+    walkable: false
+    transparent: false
+
+  - id: door_closed
+    name: "closed door"
+    char: "+"
+    fg_color: "brown"
+    bg_color: "black"
+    walkable: false
+    transparent: false
+
+  - id: door_open
+    name: "open door"
+    char: "/"
+    fg_color: "brown"
+    bg_color: "black"
+    walkable: true
+    transparent: true
+
+  - id: stairs_up
+    name: "stairs up"
+    char: "<"
+    fg_color: "white"
+    bg_color: "black"
+    walkable: true
+    transparent: true
+
+  - id: stairs_down
+    name: "stairs down"
+    char: ">"
+    fg_color: "white"
+    bg_color: "black"
+    walkable: true
+    transparent: true

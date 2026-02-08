@@ -61,7 +61,7 @@ register_level "hellgate"
 				drl.plot_outro_1()
 			end,
 		}
-		
+
 	end,
 
 	Create = function ()
@@ -187,7 +187,7 @@ register_level "tower_of_babel"
 		local scatter_area = area( 5,3,68,15 )
 		local translation = {
 			['.'] = { "floor", flags = { LFBLOOD } },
-			['#'] = "gwall", 
+			['#'] = "gwall",
 			['D'] = { "gwall", deco = 1 },
 			['>'] = "stairs",
 		}

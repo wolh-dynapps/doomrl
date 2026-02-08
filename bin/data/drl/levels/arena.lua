@@ -269,7 +269,7 @@ register_level "hells_arena"
 					level:area_drop(level.data.drop_zone, iid, amount, false, true )
 				end
 			end
-			
+
 			level.status = 4
 			player:add_medal("hellchampion")
 			if statistics.damage_on_level == 0 then

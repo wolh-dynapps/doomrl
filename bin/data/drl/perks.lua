@@ -1,7 +1,7 @@
 function drl.register_perks()
 
 	-- Alt-fire
-	
+
 	register_perk "perk_altfire_throw"
 	{
 		name   = "",
@@ -182,7 +182,7 @@ function drl.register_perks()
 		end,
 	}
 
-	-- Alt-reload 
+	-- Alt-reload
 
 	register_perk "perk_altreload_full"
 	{

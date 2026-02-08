@@ -423,7 +423,7 @@ function drl.register_traits()
 			end
 			return 1.0
 		end,
-		
+
 	}
 
 	register_trait "bulletdance"

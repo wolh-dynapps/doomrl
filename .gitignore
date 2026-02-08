@@ -33,3 +33,18 @@ src/makewad.lps
 tmp/
 !tmp/!readme.txt
 bin/console.history
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+venv/
+env/
+*.egg-info/
+dist/
+build/
+saves/
+mortem/
+.pytest_cache/

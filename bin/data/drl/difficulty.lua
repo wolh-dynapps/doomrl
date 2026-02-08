@@ -1,6 +1,6 @@
 function drl.register_difficulties()
 
-	register_difficulty	"ITYTD" 
+	register_difficulty	"ITYTD"
 	{
 		name          = "I'm Too Young To Die!",
 		description   = "He was too young to die!",
@@ -13,7 +13,7 @@ function drl.register_difficulties()
 		challenge     = false,
 	}
 
-	register_difficulty	"HNTR" 
+	register_difficulty	"HNTR"
 	{
 		name          = "Hey, Not Too Rough",
 		id            = "HNTR",
@@ -23,7 +23,7 @@ function drl.register_difficulties()
 		ammofactor    = 1,
 	}
 
-	register_difficulty	"HMP" 
+	register_difficulty	"HMP"
 	{
 		name          = "Hurt Me Plenty",
 		description   = "He wasn't afraid to be hurt plenty.",
@@ -32,7 +32,7 @@ function drl.register_difficulties()
 		ammofactor    = 1.25,
 	}
 
-	register_difficulty	"UV" 
+	register_difficulty	"UV"
 	{
 		name          = "Ultra-Violence",
 		description   = "He was a man of Ultra-Violence!",
@@ -43,7 +43,7 @@ function drl.register_difficulties()
 		req_skill     = 2,
 	}
 
-	register_difficulty	"N!" 
+	register_difficulty	"N!"
 	{
 		name          = "Nightmare!",
 		description   = "He opposed the Nightmare!",

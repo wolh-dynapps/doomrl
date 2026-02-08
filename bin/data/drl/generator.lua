@@ -16,7 +16,7 @@ function generator.run( gen )
 
 	if gen.fluids then
 		if type( gen.fluids ) == "function" then
-			gen.fluids() 
+			gen.fluids()
 		elseif type( gen.fluids ) == "number" then
 			if math.random(100) <= gen.fluids then
 				generator.generate_fluids()
@@ -28,7 +28,7 @@ function generator.run( gen )
 
 	if gen.rivers then
 		if type( gen.rivers ) == "function" then
-			gen.rivers() 
+			gen.rivers()
 		elseif type( gen.rivers ) == "number" then
 			if math.random(100) <= gen.rivers then
 				generator.handle_rivers()
@@ -46,7 +46,7 @@ function generator.run( gen )
 
 	if gen.rooms then
 		if type( gen.rooms ) == "function" then
-			gen.rooms() 
+			gen.rooms()
 		elseif type( gen.rooms ) == "table" and room_list then
 			local settings = { count = math.random( gen.rooms[1], gen.rooms[2] ) }
 			generator.handle_rooms( room_list, settings )
@@ -59,12 +59,12 @@ function generator.run( gen )
 	end
 
 	if type( gen.monsters ) == "function" then
-		gen.monsters( generator.being_weight() ) 
+		gen.monsters( generator.being_weight() )
 	elseif gen.monsters > 0.01 then
 		level:flood_monsters{ danger = math.ceil( generator.being_weight() * gen.monsters ) }
 	end
 	if type( gen.items ) == "function" then
-		gen.items( generator.item_amount() ) 
+		gen.items( generator.item_amount() )
 	elseif gen.items > 0.01 then
 		level:flood_items{ amount = math.ceil( generator.item_amount() * gen.items ) }
 	end
@@ -177,7 +177,7 @@ function generator.generate_lava_dungeon()
 
 		for c in quad:edges() do
 			if level:get_cell(c) == lava_nid then
-				level:set_cell(c, "bridge")			
+				level:set_cell(c, "bridge")
 			end
 		end
 
@@ -194,8 +194,8 @@ function generator.generate_lava_dungeon()
 	for i=1,tries do
 		local quad = area.random_subarea( a, coord.random( dim_min, dim_max ) ):clamped( a )
 		local good = true
-		for c in quad() do 
-			if level:get_cell(c) == wall_nid then 
+		for c in quad() do
+			if level:get_cell(c) == wall_nid then
 				good = false
 				break
 			end
@@ -221,7 +221,7 @@ function generator.generate_caves_dungeon()
 	if dlevel > 8  then style = 11 end
 	if dlevel > 16 then style = 12 end
 	if dlevel > 30 then style = math.random( 10, 12 ) end
-	
+
 	level:set_generator_style( style )
 
 	local wall_cell    = generator.styles[ level.style ].wall
@@ -339,8 +339,8 @@ function generator.place_blob( start, size, cell )
 		local n   = visit[ idx ]
 		table.remove( visit, idx )
 		if level:around( n, cells ) == 8 then
-			level:set_cell( n, cell ) 
-			for c in n:cross_coords() do 
+			level:set_cell( n, cell )
+			for c in n:cross_coords() do
 				if level:get_cell( c ) == floor_cell then
 					table.insert( visit, c:clone() )
 				end
@@ -447,7 +447,7 @@ function generator.generate_fluids( drunk_area )
 	core.log("generator.generate_fluids()")
 	local lvl  = level.danger_level
 	local lava = "lava"
-	if lvl > 30 then 
+	if lvl > 30 then
 		lvl  = math.random(20) + 5
 		lava = table.random_pick{ "lava", "lava", "blood" }
 	end
@@ -480,7 +480,7 @@ function generator.generate_barrels()
 	local function barrel_coord()
 		return level:random_empty_coord( { EF_NOBEINGS, EF_NOITEMS, EF_NOSTAIRS, EF_NOBLOCK, EF_NOHARM, EF_NOSPAWN, EF_NOLIQUID } )
 	end
-	
+
 
 	for i=1,count/2 do
 		level:drop_item( cell1, barrel_coord(), true )

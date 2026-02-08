@@ -1,18 +1,18 @@
 =============================================================================
 
-                ##       
-                ######   
+                ##
+                ######
                 #########
                 ### #####
                 ###   ###
                 ###   ###
                 ###   ###
                 ###   ###
-                ###  ### 
-                ### ###  
-                #####    
-                ###                                  
-                #          DRL, the Roguelike        
+                ###  ###
+                ### ###
+                #####
+                ###
+                #          DRL, the Roguelike
                            Version 0.10.0
                    (c) 2002-2025 by Kornel Kisielewicz
 
@@ -22,7 +22,7 @@
 Introduction
 
 DRL (abbr. for D, the Roguelike) is, as the name implies, a
-roguelike game. If you don't know what a roguelike is... checkout 
+roguelike game. If you don't know what a roguelike is... checkout
 wikipedia -- http://en.wikipedia.org/wiki/Roguelike.
 
 DRL is inspired by a famous 1993 FPS hellish shooter. You're
@@ -35,7 +35,7 @@ source of this evil outbreak, and destroy it at all costs.
 
 Unlike many other roguelikes, DRL is intended to be simple and easy to
 get into. To that end, there is a limited inventory, maps of the size of
-one screen, and one item per tile. The number of keys you need to 
+one screen, and one item per tile. The number of keys you need to
 remember is also quite small compared to many other games in its genre.
 
 
@@ -50,13 +50,13 @@ New game will, well, start a new game!
 Challenge game is initially locked, and becomes unlocked after you reach
 Corporal rank (need to survive 10 levels for it). Challenge games force you
 to play the game a certain way (e.g. using only melee), and you can raise
-your player rank in DRL by completing them. As your rank goes higher, 
+your player rank in DRL by completing them. As your rank goes higher,
 more challenges will be made available to you.
 Custom game brings up a selection screen where you can view and load
 modules. Modules are player-created levels, episodes, or entirely new games
 that bring a completely new experience to the DRL engine.
 Show highscores displays the highscore list, not surprisingly.
-Show player displays your player statistics, which include your player 
+Show player displays your player statistics, which include your player
 rank, number of kills, and number of wins. It has several screens which
 can be scrolled with the arrow keys.
 Help displays the help screen, which contains the info you are
@@ -73,7 +73,7 @@ appear earlier. "Ultra-Violence" and "Nightmare!" difficulties are unlocked
 as your player rank rises. At Nightmare! difficulty, only the most insane
 DRL warriors will stand a chance!
 
-The second decision is choosing a character class. Classes differ by 
+The second decision is choosing a character class. Classes differ by
 starting perks, availability of one advanced trait as basic, and each of
 them has a different set of Master Traits.
 
@@ -81,8 +81,8 @@ The third decision you have to make is what your name will be in the game.
 You can figure that much on your own, right? You can also leave it blank
 and wear the name of a random legendary warrior...
 
-The fourth and final choice to make is select a starting "trait". 
-Traits are upgrades or "perks" that you earn when you gain levels in 
+The fourth and final choice to make is select a starting "trait".
+Traits are upgrades or "perks" that you earn when you gain levels in
 DRL (by killing monsters). Traits can raise your max health, let you
 run faster, deal more damage per shot, or otherwise make you more awesome.
 Some traits can be levelled up individually.
@@ -137,7 +137,7 @@ ammo (poor sob!).
 
 On the bottom you have the status bar. The top line displays your name, and
 below it is the most important stat -- your health. If this one drops
-below one percent, you're dead, dude - nothing can save you. Scanning 
+below one percent, you're dead, dude - nothing can save you. Scanning
 to the right you can see the experience indicator. The first number is your
 character level -- the higher it is, the tougher you are. The second number
 is your experience displayed as a percentage. Each character level requires
@@ -198,10 +198,10 @@ As you go deeper into the base, you'll also find some power-ups ("^"). They
 are used as soon as you pick them up, and several contain powerful effect,
 so use them wisely.
 
-Oh, I almost forgot! To shoot, just press "f" to fire at the currently 
-selected target! You can swap between visible targets using "TAB", or 
+Oh, I almost forgot! To shoot, just press "f" to fire at the currently
+selected target! You can swap between visible targets using "TAB", or
 hold "Ctrl" to move the target reticule manually with the arrow keys.
-Some weapons allow an alternative fire mode, such as the chainfiring 
+Some weapons allow an alternative fire mode, such as the chainfiring
 mode of the chaingun - to use it, press "SHIFT-f".
 
 Ok, I hear you cry -- "Out of ammo!" Don't panic. Press "r" to reload your
@@ -230,13 +230,13 @@ change at any moment!
 
 Hey, you think you're cool because you found some armor? Think again. Look,
 there are three numbers by the armor. The first two in square brackets are
-[current damage resistance/maximum damage resistance]. The second one is 
+[current damage resistance/maximum damage resistance]. The second one is
 your armor's health. 100% means it's undamaged, 1% is almost destroyed.
 The more damaged an armor is, the lower its actual resistance is. Keep an
 eye on those numbers!
 
-Additionally each armor may grant additional resistance to specific damage 
-types. This information can be obtained in the inventory and equipment 
+Additionally each armor may grant additional resistance to specific damage
+types. This information can be obtained in the inventory and equipment
 screens.
 
 Try to check out player information screen by pressing "p" -- some useful
@@ -259,7 +259,7 @@ will find some are guaranteed in certain places (as a reward for completing
 a special level, for example). Common weapons and armor accept 1/1, 3/2,
 and 5/3 mods, respectively, depending on the level of your Whizkid trait.
 
-2) Assemblies - These items can be assembled from other items, usually 
+2) Assemblies - These items can be assembled from other items, usually
 common, by modding them with a specific set of mods. Experiment, as
 discovered (assembled) assemblies will be recorded in your player data and
 can be accessed with the "A" key during the game.
@@ -297,7 +297,7 @@ Happy fragging!
 
 Controls
 
-  Most keybindings can be redefined via the file Settings menu. The 
+  Most keybindings can be redefined via the file Settings menu. The
   following set describes the standard layout, and does not reflect
   any changes you may have made to your keybindings.
 
@@ -305,9 +305,9 @@ Controls
   Arrows      -- Walking around (PgUp, PgDn, Home, End diagonally!)
   Arrows+Ctrl -- Manually move target reticule
   TAB         -- Switch between targets
-  
+
   h       -- Run on-line help
-  SPACE   -- Action - open doors, close doors, use levers/switches or 
+  SPACE   -- Action - open doors, close doors, use levers/switches or
             go down stairs (you won't be able to come back!)
   g       -- Pick up item from floor
   SHIFT-g -- Use/wield/wear item from floor/pull lever/switch
@@ -337,23 +337,23 @@ Inventory screen
 
   Backspace -- drop selected item
   1..9     -- mark as quick use/wear/wield
-  
+
 Equipment screen
 
   Selecting a worn item will unequip it. Selecting an empty slot will
   let you choose an item. Note though, that switching through the
   inventory screen is faster.
-  
+
   Backspace -- drop selected item
   Tab       -- swap item with item in inventory
-  
+
 Manual targeting (legacy option)
 
   t       -- Manual targeting of equipped weapon
   SHIFT-r -- Alternative manual targeting of equipped weapon (if available)
 
 Keys while manual targeting
-   
+
   Arrows      -- move target line
   TAB         -- toggle target
   m           -- more information
@@ -384,7 +384,7 @@ ChaosForge and myself also have official X profiles:
   https://x.com/chaosforge_org
   https://x.com/epyoncf
 
-The primary source for DRL guides, information and spoilers is the 
+The primary source for DRL guides, information and spoilers is the
 DRL Wiki
 
   https://drl.chaosforge.org/wiki/
@@ -396,14 +396,14 @@ Game Hunter has a great channel full of DRL Tutorials on youtube:
 Announces of new releases will be placed on the official website, X, and
 Discord.
 
-Please visit the site of ChaosForge, to give a try at my other 
+Please visit the site of ChaosForge, to give a try at my other
 roguelike games:
 
   https://chaosforge.org/
 
 DRL has a commercial version, set in the Jupiter Hell universe, you can
 buy it to support the development of both the free and commercial
-versions. 
+versions.
 
   https://jupiterhellclassic.com/
 
@@ -427,25 +427,25 @@ animations and other additional graphics for the graphical version.
 Thanks to my first beta-testers: Joseph Hewitt, Igor Savin, Timo Viitanen,
 ABCGi, David Damerell and Andrzej Kosnikowski.
 
-Special thanks to tehtmi and Game Hunter for direct help with coding, 
+Special thanks to tehtmi and Game Hunter for direct help with coding,
 especially AI and bugfixing!
 
 Big thanks to Simon Volpert for the DRL special level music tracks, and
 Game Hunter for the youtube DRL tutorials!
 
-High quality remixes of the original D music used in the graphical 
-version are a courtesy of Sonic Clang ( http://sonicclang.ringdev.com/ ) 
+High quality remixes of the original D music used in the graphical
+version are a courtesy of Sonic Clang ( http://sonicclang.ringdev.com/ )
 used with permission.
 
-High quality recreation of the original D sounds used in the graphical 
+High quality recreation of the original D sounds used in the graphical
 version is a courtesy of Per Kristian Risvik ( http://www.perkristian.net )
 used with permission.
 
 Original MIDI tracks and sound effects are of course by Id Software.
 
-Special thanks goes to all the DRL forum regulars, especially (but not 
-only!) to Aki, Anticheese, Dervis, Derek Yu, jake250, Malek, Santiago 
-Zapata, Thomas, Jorge Alonso, tehtmi, Game Hunter, UnderAPaleGreySky, 
+Special thanks goes to all the DRL forum regulars, especially (but not
+only!) to Aki, Anticheese, Dervis, Derek Yu, jake250, Malek, Santiago
+Zapata, Thomas, Jorge Alonso, tehtmi, Game Hunter, UnderAPaleGreySky,
 Jered Cain and Turgor for providing valuable ideas to DRL.
 
 Also, a big thanks to the #chaosforge IRC Channel Lurkers and Regulars :).
@@ -461,7 +461,7 @@ And of course a *huge* thanks to the company, who created the original D,
 which in many was (as seen here) provides us with tons of entertainment
 even more than 30 years after it's release...
 
-He's the list of the TOP 15 people who keep ChaosForge running, based on 
+He's the list of the TOP 15 people who keep ChaosForge running, based on
 donations:
 
 1. thelaptop
@@ -484,51 +484,51 @@ donations:
 
 The alphabetically sorted list of great people that have donated :
 2DeviationsOut, AcidLead, adhominem, aEj, AeoniX, Aerdan, Agetian, ahoge,
-aimozg, Aki, Akisu, Alesak, alias, AlterAsc, Althalaus, alver, Anacone, 
-Anarchic Fox, Ander Hammer, Aoanla, appuru, areacode212, Arenot2be, 
-Argent Hawk, asche, Ashannar, AtTheGates, AukonDK, awebster, Azirel, 
-Baphomet, barmaley, Battleguy, BDR, beef623, BehroozWolf, bfg9001, 
-bgrunge, BirdoPrey, Blade, Blood, briareoh, BrickGun , brokenfury8585, 
-Brutalist, bumdum, Bunkov, Burrito Al Pastor, Burzmali, Buzzard, 
-buzzbomber, byrel, capn.lee, duomo, ceb, ceb, Chawlz, Cheesybox, Chief, 
-Cirrus, Cocodor, Corporate Dog, Cotonou, Count0, D1g1talDragon, DaEezT, 
-Damerell, danielhiryu, Darren Grey, Davidek, DeathDealer, Deaven, Derek 
-Yu, Dervis, Dihotom, Dimdamm, doshu, dougjoe2e, drugon, dtsund, 
-DuBistKomisch, Dubris, dying_sphynx, Eb, ecmwie, EfronLicht, Egor, 
-ehushagen, El Gringo, Elephant, elswyyr, enne, Essegi, Estwald, fallout, 
-Fanta Hege, FantomFang, Farquar, felttippen, Fidsah, fire_and_ice, 
-Flame_US3r, FlynnTheAvatar, Fobbah, fooziex, fwoop, Game Hunter, Gamera, 
-Gargulec, General Patton, GenTechJ, GermanJoey, gilgatex, Goatmeat, 
-Grassi, GrAVit, grillkick, Grim, GrimmC, grommile, Guillaume Voisine, 
-Gulthorpe, gunthos, Hamster, Handro, Herschel, Hjassan, Igor Savin, 
-Iltavuo, IronBeer, Iskander, Ivan Kanis, j1r, jonypawks, Joseph Hewitt, 
-Jouniz, jvecer, JysusCryst, Kashi, Kaz, Kazinsal, KhaaL, Khallis, 
-Killiox, Klear, KoboldPrime,, Kohlrabi, Kolya, konijn, Kriminel, Kvaak, 
-Lagonazer, Lekon, LinuxIsFinanciallyViable, lishain, lnxr0x, Lochness, 
-LordSloth, Lprsti99, LuckyDee, lyconaut, Mackeary, Madrayken, Madtrixr, 
-MaiZure, MarsGuyPhil, Marxist, maso, Matt_S, Mazinkaiser, mcz117chief, 
-MEDIEVAL_MIKU, michailv, MICu, mihey1993, MoArtis, Mogul, Moog, Mrazerty, 
-mrblonde, MY SPATULA, Nachtfischer, naib, NamoDyn, Napsterbater, neadlak, 
-Neolander, Nightwolf, nilhaus, Nillo, Nomad, Nori, notule, NullPointer, 
-okult, olberg, Olesh, Omega Tyrant, Oogle, papercuts6, Passionario, 
-Peter5930, PFL, phirt, phlebas, phrzn, Picklish, pndrev, ppiixx, Project 
-Dark Fox, PSG-01, Q2ZOv, qbert911, Radiocarbon, raekuul, Rax, Raz, 
-rchandra, reamer_rick, Reef Blastbody, rekenne, repvblic, Reverend 
-Bizarre, RickVoid, Rook, salinger, saltylicorice, samspot, scotherns, 
-Sdlonyer55, Seacow, Septa, Sereg, Seven Deadly Sins, Shadow Fox, 
-Shancial, shark20061, Shinji_Ikari_9th, Shroomsy, siema, Sihoiba, Sirdec, 
-Skiv, skylisdr, slartie, slave, Smokey899, snids, So_1337, spacedust, 
-spiderwebby, spillblood, spooky fox, SquidgyB, srimech, ssfsx17, stants, 
-stargazer-3, Stargoat, Steve, Stormlock, Styro, Super Jamie, 
-Super_Bricklayer, SuperVGA, Sylph, TameTick, Tavana, tbradshaw, tehtmi, 
-Teku, Templeton, termith, Test-0, Thann, TheDrill, theduck101, thelaptop, 
-Thexare, Thomas, Tim James, tootboot, torch, Tormuse, Tuor Huorson, 
-Tupeco, UAC421, Uite, UltimateChaos, UnderAPaleGreySky, ungin, Uranium, 
-Valgard, VANDAM, Vestin, VinylScratch, vurt, White Rider, wolis, 
-WorthlessBums, XC3N, Xi over Xi-bar, xpsg, Yamstis, Yando The Man, you, 
+aimozg, Aki, Akisu, Alesak, alias, AlterAsc, Althalaus, alver, Anacone,
+Anarchic Fox, Ander Hammer, Aoanla, appuru, areacode212, Arenot2be,
+Argent Hawk, asche, Ashannar, AtTheGates, AukonDK, awebster, Azirel,
+Baphomet, barmaley, Battleguy, BDR, beef623, BehroozWolf, bfg9001,
+bgrunge, BirdoPrey, Blade, Blood, briareoh, BrickGun , brokenfury8585,
+Brutalist, bumdum, Bunkov, Burrito Al Pastor, Burzmali, Buzzard,
+buzzbomber, byrel, capn.lee, duomo, ceb, ceb, Chawlz, Cheesybox, Chief,
+Cirrus, Cocodor, Corporate Dog, Cotonou, Count0, D1g1talDragon, DaEezT,
+Damerell, danielhiryu, Darren Grey, Davidek, DeathDealer, Deaven, Derek
+Yu, Dervis, Dihotom, Dimdamm, doshu, dougjoe2e, drugon, dtsund,
+DuBistKomisch, Dubris, dying_sphynx, Eb, ecmwie, EfronLicht, Egor,
+ehushagen, El Gringo, Elephant, elswyyr, enne, Essegi, Estwald, fallout,
+Fanta Hege, FantomFang, Farquar, felttippen, Fidsah, fire_and_ice,
+Flame_US3r, FlynnTheAvatar, Fobbah, fooziex, fwoop, Game Hunter, Gamera,
+Gargulec, General Patton, GenTechJ, GermanJoey, gilgatex, Goatmeat,
+Grassi, GrAVit, grillkick, Grim, GrimmC, grommile, Guillaume Voisine,
+Gulthorpe, gunthos, Hamster, Handro, Herschel, Hjassan, Igor Savin,
+Iltavuo, IronBeer, Iskander, Ivan Kanis, j1r, jonypawks, Joseph Hewitt,
+Jouniz, jvecer, JysusCryst, Kashi, Kaz, Kazinsal, KhaaL, Khallis,
+Killiox, Klear, KoboldPrime,, Kohlrabi, Kolya, konijn, Kriminel, Kvaak,
+Lagonazer, Lekon, LinuxIsFinanciallyViable, lishain, lnxr0x, Lochness,
+LordSloth, Lprsti99, LuckyDee, lyconaut, Mackeary, Madrayken, Madtrixr,
+MaiZure, MarsGuyPhil, Marxist, maso, Matt_S, Mazinkaiser, mcz117chief,
+MEDIEVAL_MIKU, michailv, MICu, mihey1993, MoArtis, Mogul, Moog, Mrazerty,
+mrblonde, MY SPATULA, Nachtfischer, naib, NamoDyn, Napsterbater, neadlak,
+Neolander, Nightwolf, nilhaus, Nillo, Nomad, Nori, notule, NullPointer,
+okult, olberg, Olesh, Omega Tyrant, Oogle, papercuts6, Passionario,
+Peter5930, PFL, phirt, phlebas, phrzn, Picklish, pndrev, ppiixx, Project
+Dark Fox, PSG-01, Q2ZOv, qbert911, Radiocarbon, raekuul, Rax, Raz,
+rchandra, reamer_rick, Reef Blastbody, rekenne, repvblic, Reverend
+Bizarre, RickVoid, Rook, salinger, saltylicorice, samspot, scotherns,
+Sdlonyer55, Seacow, Septa, Sereg, Seven Deadly Sins, Shadow Fox,
+Shancial, shark20061, Shinji_Ikari_9th, Shroomsy, siema, Sihoiba, Sirdec,
+Skiv, skylisdr, slartie, slave, Smokey899, snids, So_1337, spacedust,
+spiderwebby, spillblood, spooky fox, SquidgyB, srimech, ssfsx17, stants,
+stargazer-3, Stargoat, Steve, Stormlock, Styro, Super Jamie,
+Super_Bricklayer, SuperVGA, Sylph, TameTick, Tavana, tbradshaw, tehtmi,
+Teku, Templeton, termith, Test-0, Thann, TheDrill, theduck101, thelaptop,
+Thexare, Thomas, Tim James, tootboot, torch, Tormuse, Tuor Huorson,
+Tupeco, UAC421, Uite, UltimateChaos, UnderAPaleGreySky, ungin, Uranium,
+Valgard, VANDAM, Vestin, VinylScratch, vurt, White Rider, wolis,
+WorthlessBums, XC3N, Xi over Xi-bar, xpsg, Yamstis, Yando The Man, you,
 yupsi, zaimoni, zakastra, Zalminen, zchris13, Zeb, ZellSF, zeroDi and
 ZicherCZ
- 
+
 Also thanks to the whole crew of rec.games.roguelike.development for
 the years spent together and the warm welcome of my game!
 
@@ -537,8 +537,8 @@ the years spent together and the warm welcome of my game!
 
 Disclaimer
 
-This game is Freeware but with some limitations. Re-distribution 
-(cd-magazines, other websites) etc. is allowed as long as the author 
+This game is Freeware but with some limitations. Re-distribution
+(cd-magazines, other websites) etc. is allowed as long as the author
 is informed (admin@chaosforge.org). If you wish to include it in a printed
 magazine, I'd be happy to receive a complementary copy in return.
 
@@ -547,4 +547,3 @@ CAUSED BY THIS SOFTWARE. USE IT AT YOUR OWN RISK.
 
 
 =============================================================================
-

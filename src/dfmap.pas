@@ -40,7 +40,7 @@ type TCell = class
   destroyto   : AnsiString;
   raiseto     : AnsiString;
 end;
-            
+
 
 type
 

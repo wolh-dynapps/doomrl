@@ -118,4 +118,3 @@ begin
   until Key = VKEY_ESCAPE;
 
 end.
-

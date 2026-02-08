@@ -1,19 +1,19 @@
 -- ----------------------------------------------------------------------
---  This is the DRL initialization file. Modify at your own risk :). 
+--  This is the DRL initialization file. Modify at your own risk :).
 --  If you mess up something overwrite with a new config.lua.
 -- ----------------------------------------------------------------------
 
--- Graphics mode. Can be CONSOLE for raw console, or TILES for graphical 
+-- Graphics mode. Can be CONSOLE for raw console, or TILES for graphical
 -- tiles. Overriden by -graphics and -console command line parameters.
 Graphics = "TILES"
 
--- Sound engine, by default is FMOD on Windows, SDL on *nix. To use SDL on 
+-- Sound engine, by default is FMOD on Windows, SDL on *nix. To use SDL on
 -- Windows you'll need SDL_mixer.dll and smpeg.dll from SDL_mixer website.
 -- For using FMOD on *nix systems you'll need the proper packages.
 -- Possible values are FMOD, SDL, NONE, DEFAULT
 SoundEngine = "DEFAULT"
 
--- Whether to allow high-ASCII signs. Set to false if you see weird signs 
+-- Whether to allow high-ASCII signs. Set to false if you see weird signs
 -- on the screen. Not setting it at all will use the default which
 -- is true on Windows and false on OS X and Linux
 -- AllowHighAscii   = true
@@ -36,7 +36,7 @@ GameSound        = true
 -- DRL using a screen reader. Yes, some do.
 BlindMode        = false
 
--- Setting to true will make old messages disappear from the screen 
+-- Setting to true will make old messages disappear from the screen
 -- (useful in BlindMode)
 ClearMessages    = false
 
@@ -85,11 +85,11 @@ MaxRun           = 100
 -- Defines the maximum repeat for the run command when waiting.
 MaxWait          = 20
 
--- Windows only - disables Ctrl-C/Ctrl-Break closing of program. 
+-- Windows only - disables Ctrl-C/Ctrl-Break closing of program.
 -- true by default.
 LockBreak        = true
 
--- Windows only - Disables closing of DRL by console close button. 
+-- Windows only - Disables closing of DRL by console close button.
 -- true by default.
 LockClose        = true
 
@@ -109,7 +109,7 @@ TimeStamp        = "yyyy/mm/dd hh:nn:ss"
 SaveOnCrash      = true
 
 -- Message coloring system. Works only if MessageColoring
--- variable is set to true. Use basic color names available in 
+-- variable is set to true. Use basic color names available in
 -- colors.lua.
 -- As for the string, it's case sensitive, but you may use
 -- the wildcard characters * and ?.
@@ -145,18 +145,18 @@ Messages = {
 }
 
 -- == Path configuration ==
--- You can use command line switch -config=/something/something/config.lua 
+-- You can use command line switch -config=/something/something/config.lua
 -- to load a different config!
 
 -- Uncomment the following paths if needed:
 
 -- This is the directory path to the read only data folder (current dir by
--- default, needs slash at end if changed). -datapath= to override on 
+-- default, needs slash at end if changed). -datapath= to override on
 -- command line.
 --DataPath = ""
 
 -- This is the directory path for writing (save, log) (current dir by
--- default, needs slash at end if changed). -writepath= to override on 
+-- default, needs slash at end if changed). -writepath= to override on
 -- command line.
 --WritePath = ""
 

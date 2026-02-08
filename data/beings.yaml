@@ -1,0 +1,131 @@
+# DoomRL Beings/Monsters (Phase 1 subset)
+#
+# Phase 1 includes: former, sergeant, imp, demon, cacodemon, lost_soul
+# Stats are exact from original DoomRL Lua files
+
+beings:
+  # Former Humans
+  - id: former
+    name: "former human"
+    ascii: "h"
+    color: "lightgray"
+    hp: 10
+    armor: 0
+    speed: 90
+    accuracy: -4
+    strength: 0
+    to_hit: 0
+    vision_range: 8
+    min_lev: 0
+    max_lev: 12
+    xp: 25
+    ai_type: "simple"
+    weapon: "pistol"
+    starting_ammo:
+      - { id: "ammo_bullet", amount: 20 }
+
+  - id: sergeant
+    name: "former sergeant"
+    ascii: "h"
+    color: "darkgray"
+    hp: 20
+    armor: 0
+    speed: 70
+    accuracy: -2
+    strength: 0
+    to_hit: 0
+    vision_range: 8
+    min_lev: 2
+    max_lev: 15
+    xp: 50
+    ai_type: "simple"
+    weapon: "shotgun"
+    starting_ammo:
+      - { id: "ammo_shell", amount: 30 }
+
+  # Demons (melee)
+  - id: imp
+    name: "imp"
+    ascii: "i"
+    color: "brown"
+    hp: 20
+    armor: 0
+    speed: 110
+    accuracy: 0
+    strength: 2
+    to_hit: 0
+    vision_range: 8
+    min_lev: 1
+    max_lev: 12
+    xp: 50
+    ai_type: "simple"
+    weapon:
+      damage: "1d6"
+      damage_type: "melee"
+      range: 1
+
+  - id: demon
+    name: "demon"
+    ascii: "d"
+    color: "lightred"
+    hp: 40
+    armor: 2
+    speed: 130
+    accuracy: 0
+    strength: 4
+    to_hit: 2
+    vision_range: 8
+    min_lev: 3
+    max_lev: 18
+    xp: 150
+    ai_type: "simple"
+    weapon:
+      damage: "2d5"
+      damage_type: "melee"
+      range: 1
+
+  # Flying/ranged demons
+  - id: cacodemon
+    name: "cacodemon"
+    ascii: "C"
+    color: "lightred"
+    hp: 80
+    armor: 2
+    speed: 90
+    accuracy: 0
+    strength: 3
+    to_hit: 0
+    vision_range: 10
+    min_lev: 5
+    max_lev: 21
+    xp: 200
+    ai_type: "simple"
+    weapon:
+      damage: "2d6"
+      damage_type: "plasma"
+      range: 12
+    resist:
+      fire: 25
+      plasma: 25
+
+  - id: lost_soul
+    name: "lost soul"
+    ascii: "s"
+    color: "yellow"
+    hp: 30
+    armor: 0
+    speed: 140
+    accuracy: 0
+    strength: 2
+    to_hit: 2
+    vision_range: 10
+    min_lev: 2
+    max_lev: 15
+    xp: 75
+    ai_type: "simple"
+    weapon:
+      damage: "1d6+2"
+      damage_type: "fire"
+      range: 1
+    resist:
+      fire: 50

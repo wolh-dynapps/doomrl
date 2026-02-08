@@ -1,0 +1,55 @@
+# DoomRL Keybindings Configuration
+# Supports multiple key schemes: vi-keys, numpad, arrows
+# Format: action: [list of key names compatible with tcod.event.KeySym]
+
+# Movement - vi keys
+move_n: ["k", "KP_8", "UP"]
+move_ne: ["u", "KP_9", "PAGEUP"]
+move_e: ["l", "KP_6", "RIGHT"]
+move_se: ["n", "KP_3", "PAGEDOWN"]
+move_s: ["j", "KP_2", "DOWN"]
+move_sw: ["b", "KP_1", "END"]
+move_w: ["h", "KP_4", "LEFT"]
+move_nw: ["y", "KP_7", "HOME"]
+
+# Wait/rest
+wait: ["PERIOD", "KP_5", "KP_PERIOD"]
+
+# Actions
+fire: ["f"]
+reload: ["r"]
+pickup: ["g", "COMMA"]
+drop: ["d"]
+use: ["u"]
+unload: ["U"]
+swap_weapon: ["x"]
+
+# Inventory
+inventory: ["i"]
+equipment: ["e"]
+character_info: ["c"]
+
+# Targeting
+target: ["t"]
+look: ["v"]
+
+# UI
+messages: ["m"]
+help: ["QUESTION", "F1"]
+main_menu: ["ESCAPE"]
+confirm: ["RETURN", "KP_ENTER"]
+cancel: ["ESCAPE"]
+next: ["TAB"]
+prev: ["SHIFT+TAB"]
+
+# Debug (god mode)
+debug_console: ["F1"]
+debug_regen_level: ["F2"]
+debug_teleport_stairs: ["F3"]
+debug_next_level: ["F4"]
+debug_toggle_visibility: ["F5"]
+debug_give_equipment: ["F6"]
+debug_random_teleport: ["F7"]
+debug_add_xp: ["F8"]
+debug_kill_all: ["SHIFT+F8"]
+debug_heal: ["BACKSPACE"]

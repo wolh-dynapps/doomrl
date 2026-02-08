@@ -512,7 +512,7 @@ begin
   LuaSystem := Self;
 
   ErrorFunc := @OnError;
-  
+
   SetValue('WINDOWSVERSION', {$IFDEF WINDOWS}1{$ELSE}0{$ENDIF});
   SetValue('VERSION', VERSION_STRING);
   SetValue('VERSION_STRING', VERSION_STRING);
@@ -612,4 +612,3 @@ begin
 end;
 
 end.
-

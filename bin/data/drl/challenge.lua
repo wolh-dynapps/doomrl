@@ -101,7 +101,7 @@ function drl.register_challenges()
 				level.data.final_reward.hphase = 1
 			end
 		end,
-		
+
 		OnFire = function (item,being)
 			if not being:is_player() then return true end
 			if not item then return true end
@@ -210,7 +210,7 @@ function drl.register_challenges()
 				level.data.final_reward.mod_power = 1
 			end
 		end,
-		
+
 		OnFire = function (item,being)
 			if not being:is_player() then return true end
 			if not item then return true end
@@ -314,7 +314,7 @@ function drl.register_challenges()
 				level.data.final_reward.dshotgun = 1
 			end
 		end,
-		
+
 		OnFire = function (item,being)
 			if not being:is_player() then return true end
 			if not item then return true end
@@ -427,7 +427,7 @@ function drl.register_challenges()
 				level.data.final_reward.pshell = 1
 			end
 		end,
-		
+
 		OnMortem = function ()
 			local melee_tot = kills.get_type("melee")
 			for index = 1, items.__counter do
@@ -523,7 +523,7 @@ function drl.register_challenges()
 				level.data.final_reward.sboots = 1
 			end
 		end,
-		
+
 		OnMortem = function ()
 			if player.level_index >= 9 then player:add_badge("impatient1") end
 			if player:has_won() then
@@ -683,7 +683,7 @@ function drl.register_challenges()
 				end
 			end
 		end,
-		
+
 		OnPickupCheck = function(item,being)
 			if not being:is_player() then return true end
 			if item.itype == ITEMTYPE_POWER then
@@ -1009,7 +1009,7 @@ function drl.register_challenges()
 				level.data.final_reward.psboots = 1
 			end
 		end,
-		
+
 		OnLevelUp = function (l)
 			if not ARCHANGEL then
 				ui.msg("SuperCharge!")
@@ -1314,7 +1314,7 @@ You can rest easy knowing that you're Boss. Yet at the last level you sensed som
 				if statistics.real_time <= 10*60 then
 					player:add_badge("pacifism3")
 				end
-				if ARCHANGEL and statistics.kills == 1 then 
+				if ARCHANGEL and statistics.kills == 1 then
 					player:add_badge("pacifism6")
 				end
 			end
@@ -1398,7 +1398,7 @@ You can rest easy knowing that you're Boss. Yet at the last level you sensed som
 				level.data.final_reward[table.random_pick{"uparmor","uballisticarmor","uacidboots"}] = 1
 			end
 		end,
-		
+
 		OnPreLevelUp = function ()
 			return not ARCHANGEL
 		end,
@@ -1593,7 +1593,7 @@ You can rest easy knowing that you're Boss. Yet at the last level you sensed som
 		desc  = "Complete Angel of Haste on UV/100%",
 		level = 3,
 	}
-	
+
 	register_challenge "challenge_aoh"
 	{
 		name        = "Angel of Haste",
@@ -1624,7 +1624,7 @@ You can rest easy knowing that you're Boss. Yet at the last level you sensed som
 						local lev = core.resolve_range(level_proto.level)
 						if lev % 2 == 0 then
  							local from = player.episode[lev / 2]
-							table.insert( player.episode, { 
+							table.insert( player.episode, {
 								script = level_proto.id,
 								style  = from.style,
 								danger = from.danger,

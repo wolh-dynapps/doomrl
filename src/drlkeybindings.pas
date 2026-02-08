@@ -228,4 +228,3 @@ const KeyInfo : array[TInputKey] of TKeyInfoEntry = (
 implementation
 
 end.
-

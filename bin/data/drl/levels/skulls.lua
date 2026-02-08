@@ -100,4 +100,3 @@ register_level "city_of_skulls"
 	end,
 
 }
-

@@ -40,7 +40,7 @@ cp -R "$BINDIR"/music/*.mid "$DIST_TMP_PATH"/music
 cp -R "$BINDIR"/wav/*.wav "$DIST_TMP_PATH"/wav
 
 cp -R "$BINDIR"/*.dll "$DIST_TMP_PATH"
-     
+
 cp "$BINDIR"/mortem/'!readme.txt' "$DIST_TMP_PATH"mortem/
 cp "$BINDIR"/screenshot/'!readme.txt' "$DIST_TMP_PATH"screenshot/
 
@@ -67,8 +67,8 @@ DIST_ARCHIVE_NAME="$BIN_BASE_NAME".zip
 
 cd pkg
 rm -f "$DIST_ARCHIVE_NAME"
-zip -r "$DIST_ARCHIVE_NAME" "$BIN_BASE_NAME" 
-cd .. 
+zip -r "$DIST_ARCHIVE_NAME" "$BIN_BASE_NAME"
+cd ..
 
 #tar czf "$DIST_ARCHIVE_NAME" "$ARCHIVE_BASE_NAME"
 #pushd > /dev/null

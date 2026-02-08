@@ -6,7 +6,7 @@ function drl.register_events()
 		weight     = 2,
 		history    = "On @1, hell froze over!",
 		message    = "Yes... Hell just froze over...",
-		
+
 		setup      = function()
 			generator.wall_to_ice[ generator.styles[ level.style ].wall ] = "iwall"
 
@@ -25,7 +25,7 @@ function drl.register_events()
 		message    = "The walls here seem tough!",
 		min_dlevel = 8,
 		weight     = 4,
-		
+
 		setup      = function()
 			generator.set_permanence( area.FULL )
 		end,
@@ -110,7 +110,7 @@ function drl.register_events()
 			else
 				data.direction = 1
 			end
-		
+
 			local left  = generator.safe_empty_coord( area(2,2,20,19) )
 			local right = generator.safe_empty_coord( area(60,2,78,19) )
 
@@ -145,7 +145,7 @@ function drl.register_events()
 			else
 				data.direction = 1
 			end
-			
+
 			if level.danger_level > 20 and math.random(5) == 1 then
 				data.step = 25
 			end
@@ -189,7 +189,7 @@ function drl.register_events()
 				end
 				if #list == 0 then return end
 				local near_area = area.around( cp, 8 )
-				local c 
+				local c
 				local count = 0
 				repeat
 					if count > 50 then return end
@@ -319,4 +319,3 @@ function generator.events_flood_tick()
 	end
 	level:recalc_fluids()
 end
-

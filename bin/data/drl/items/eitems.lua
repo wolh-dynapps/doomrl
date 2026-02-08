@@ -535,7 +535,7 @@ function drl.register_exotic_items()
 		tags  = { "altfire" },
 
 		OnAltFire = function(self, being)
-			if self.ammo < 30 then 
+			if self.ammo < 30 then
 				being:msg("You have not enough ammo to self-target!")
 			else
 				self.ammo = self.ammo - 30
@@ -1070,7 +1070,7 @@ function drl.register_exotic_items()
 					return "recharge ammo"
 				elseif item.itype == ITEMTYPE_ARMOR or item.itype == ITEMTYPE_BOOTS then
 					return "recharge durability"
-				end	
+				end
 			end
 			return "unknown"
 		end,

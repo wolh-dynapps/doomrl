@@ -16,10 +16,10 @@ while ($line = <FILE>) {
 for $dlevel (1..5) {
   if (not defined ($count[$dlevel][1])) { next; }
   print OUT "\nDanger Level $dlevel\n--------------\n";
-      
+
   for $level (1..24) {
     if (not defined ($count[$dlevel][$level])) { next; }
-    
+
     $total = 0;
     $row = $count[$dlevel][$level];
     foreach $item (@$row) {
@@ -27,7 +27,7 @@ for $dlevel (1..5) {
     }
     $avg = int($total / scalar @$row);
     print OUT "Items L$level = $avg ";
-    
+
     $total = 0;
     $row = $ammo[$dlevel][$level];
     foreach $item (@$row) {
@@ -35,7 +35,7 @@ for $dlevel (1..5) {
     }
     $av = int($total / scalar @$row);
     print OUT "(ammo - $av) ";
-    
+
     $total = 0;
     $row = $power[$dlevel][$level];
     foreach $item (@$row) {
@@ -67,7 +67,7 @@ for $dlevel (1..5) {
     }
     $av = int($total / scalar @$row);
     print OUT "(armor - $av) ";
-    
+
     print OUT "\n";
     print CSV "$avg,";
   }

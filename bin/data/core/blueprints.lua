@@ -8,7 +8,7 @@ core.register_blueprint "requirement"
 core.register_blueprint "rank_req"
 {
 	req    = { true, core.TIDIN("requirements") },
-	amount = { false, core.TNUMBER, 1 }, 
+	amount = { false, core.TNUMBER, 1 },
 	param  = { false, core.TANY },
 	param2 = { false, core.TANY },
 }
@@ -436,7 +436,7 @@ core.register_blueprint "item"
 	movemod        = { false, core.TNUMBER, 0 },
 	dodgemod       = { false, core.TNUMBER, 0 },
 	knockmod       = { false, core.TNUMBER, 0 },
-    
+
 	type        = {{
 		[ITEMTYPE_ARMOR] = {
 			ascii      = { false, core.TSTRING, "[" },
@@ -523,7 +523,7 @@ core.register_blueprint "item"
 			group      = { false, core.TSTRING },
 			damage     = { true, core.TSTRING },
 			damagetype = { true, core.TNUMBER },
-			range      = { false, core.TNUMBER, 0 }, 
+			range      = { false, core.TNUMBER, 0 },
 			spread     = { false, core.TNUMBER, 0 },
 			falloff    = { false, core.TNUMBER, 0 },
 			knockback  = { false, core.TNUMBER, 12 },
@@ -551,7 +551,7 @@ core.register_blueprint "item"
 			group         = { true, core.TSTRING },
 			damage        = { true, core.TSTRING },
 			damagetype    = { true, core.TNUMBER },
-			range         = { true, core.TNUMBER }, -- throwing 
+			range         = { true, core.TNUMBER }, -- throwing
 			knockback     = { false, core.TNUMBER, 12 },
 			spread        = { false, core.TNUMBER, 0 },
 			falloff       = { false, core.TNUMBER, 0 },
@@ -577,7 +577,7 @@ core.register_blueprint "item"
 			desc        = { true, core.TSTRING },
 			damage      = { true, core.TSTRING },
 			damagetype  = { true, core.TNUMBER },
-			range       = { false, core.TNUMBER, 0 }, -- throwing 
+			range       = { false, core.TNUMBER, 0 }, -- throwing
 			acc         = { false, core.TNUMBER, 0 },
 			knockback   = { false, core.TNUMBER, 12 },
 			usetime     = { false, core.TNUMBER, 10 },
@@ -690,4 +690,3 @@ core.register_blueprint "room"
 	max_area    = { false, core.TNUMBER },
 	setup       = { true,  core.TFUNC },
 }
-
