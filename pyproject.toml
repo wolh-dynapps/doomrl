@@ -1,0 +1,29 @@
+[project]
+name = "doomrl"
+version = "0.10.0"
+description = "DoomRL - A roguelike game inspired by Doom"
+requires-python = ">=3.10"
+dependencies = [
+    "tcod>=20.0",
+    "pyyaml>=6.0",
+    "pydantic>=2.0",
+    "python-statemachine>=2.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.0",
+]
+
+[project.scripts]
+doomrl = "src.engine.game:main"
+
+[build-system]
+requires = ["setuptools>=65.0"]
+build-backend = "setuptools.build_backend"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = "test_*.py"
+python_classes = "Test*"
+python_functions = "test_*"
