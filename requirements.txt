@@ -1,0 +1,13 @@
+# Python dependencies for DoomRL Python3 rewrite
+
+# Data validation and parsing
+pydantic>=2.0.0
+
+# YAML parsing
+PyYAML>=6.0
+
+# Terminal rendering
+tcod>=16.0.0
+
+# Audio (pygame.mixer)
+pygame>=2.5.0

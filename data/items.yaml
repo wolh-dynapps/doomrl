@@ -1,0 +1,175 @@
+# DoomRL Items (Phase 1 subset)
+#
+# Phase 1 includes: core weapons, basic armor, ammo, health
+# Stats are exact from original DoomRL Lua files
+
+items:
+  # Melee Weapons
+  - id: combat_knife
+    name: "combat knife"
+    type: "melee"
+    ascii: "/"
+    color: "white"
+    damage: "2d5"
+    damagetype: "melee"
+    acc: 1
+    range: 5
+    misascii: "/"
+    miscolor: "lightgray"
+    desc: "Not what you'd really like to use, but it's better than your fists."
+
+  # Ranged Weapons
+  - id: pistol
+    name: "pistol"
+    type: "ranged"
+    ascii: "("
+    color: "lightgray"
+    damage: "2d4"
+    damagetype: "bullet"
+    ammo_id: "ammo_bullet"
+    ammomax: 6
+    acc: 4
+    shotcost: 100
+    reloadtime: 120
+    range: 0
+    misascii: "-"
+    miscolor: "lightgray"
+    desc: "Your trusty 10mm pistol. It may be nice, but better find something stronger."
+
+  - id: shotgun
+    name: "shotgun"
+    type: "ranged"
+    ascii: "("
+    color: "brown"
+    damage: "4d3"
+    damagetype: "shrapnel"
+    ammo_id: "ammo_shell"
+    ammomax: 5
+    acc: 2
+    shotcost: 100
+    reloadtime: 200
+    range: 6
+    radius: 1
+    misascii: "*"
+    miscolor: "yellow"
+    desc: "A standard combat shotgun. Not extremely powerful, but it's still nice to have."
+
+  - id: chaingun
+    name: "chaingun"
+    type: "ranged"
+    ascii: "("
+    color: "lightblue"
+    damage: "3d4"
+    damagetype: "bullet"
+    ammo_id: "ammo_bullet"
+    ammomax: 40
+    acc: -2
+    shotcost: 50
+    reloadtime: 200
+    range: 0
+    misascii: "-"
+    miscolor: "yellow"
+    desc: "The Phobos-standard chaingun. A nice rapid-fire weapon, just be sure to bring enough ammo."
+
+  - id: rocket_launcher
+    name: "rocket launcher"
+    type: "ranged"
+    ascii: "("
+    color: "lightred"
+    damage: "6d6"
+    damagetype: "shrapnel"
+    ammo_id: "ammo_rocket"
+    ammomax: 1
+    acc: 0
+    shotcost: 100
+    reloadtime: 180
+    range: 0
+    radius: 3
+    misascii: "*"
+    miscolor: "lightred"
+    desc: "The BFG's little brother. Watch out, it packs a punch!"
+
+  - id: plasma_rifle
+    name: "plasma rifle"
+    type: "ranged"
+    ascii: "("
+    color: "lightgreen"
+    damage: "5d6"
+    damagetype: "plasma"
+    ammo_id: "ammo_cell"
+    ammomax: 40
+    acc: 0
+    shotcost: 100
+    reloadtime: 200
+    range: 0
+    misascii: "*"
+    miscolor: "lightgreen"
+    desc: "A nice plasma weapon. Quite powerful, but tends to overheat."
+
+  # Armor
+  - id: green_armor
+    name: "green armor"
+    type: "armor"
+    ascii: "["
+    color: "lightgreen"
+    armor: 1
+    durability: 50
+    resist:
+      bullet: 15
+      shrapnel: 15
+    desc: "Offers little protection, but probably better than none."
+
+  - id: blue_armor
+    name: "blue armor"
+    type: "armor"
+    ascii: "["
+    color: "lightblue"
+    armor: 2
+    durability: 100
+    resist:
+      plasma: 20
+    desc: "Better than green armor, but it might not be enough."
+
+  # Ammunition
+  - id: ammo_bullet
+    name: "10mm ammo"
+    type: "ammo"
+    ascii: "="
+    color: "yellow"
+    desc: "Standard 10mm ammunition. Used in pistols and chainguns."
+
+  - id: ammo_shell
+    name: "shotgun shells"
+    type: "ammo"
+    ascii: "="
+    color: "lightred"
+    desc: "12-gauge shells for your shotgun."
+
+  - id: ammo_rocket
+    name: "rockets"
+    type: "ammo"
+    ascii: "="
+    color: "lightred"
+    desc: "High-explosive rockets."
+
+  - id: ammo_cell
+    name: "power cells"
+    type: "ammo"
+    ascii: "="
+    color: "lightgreen"
+    desc: "Energy cells for plasma weapons."
+
+  # Consumables
+  - id: small_health
+    name: "small med-pack"
+    type: "consumable"
+    ascii: "+"
+    color: "white"
+    desc: "A small medical kit. Restores 10 HP."
+
+  - id: large_health
+    name: "large med-pack"
+    type: "consumable"
+    ascii: "+"
+    color: "lightgreen"
+    desc: "A large medical kit. Restores 25 HP."
