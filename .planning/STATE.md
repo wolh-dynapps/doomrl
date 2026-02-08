@@ -10,28 +10,28 @@ See: .planning/PROJECT.md (updated 2026-02-08)
 ## Current Position
 
 Phase: 1 of 4 (Foundation & Core Loop)
-Plan: 3 of 8 in current phase
+Plan: 6 of 8 in current phase
 Status: In progress
-Last activity: 2026-02-08 — Completed 01-03-PLAN.md (Map System)
+Last activity: 2026-02-08 — Completed 01-06-PLAN.md (AI Scheduler and Inventory)
 
-Progress: [███░░░░░░░] 37.5%
+Progress: [████████░░] 75%
 
 ## Performance Metrics
 
 **Velocity:**
-- Total plans completed: 3
-- Average duration: 5.2 minutes
-- Total execution time: 0.26 hours
+- Total plans completed: 6
+- Average duration: 3.9 minutes
+- Total execution time: 0.39 hours
 
 **By Phase:**
 
 | Phase | Plans | Total | Avg/Plan |
 |-------|-------|-------|----------|
-| 01 | 3 | 15.5m | 5.2m |
+| 01 | 6 | 23.1m | 3.9m |
 
 **Recent Trend:**
-- Last 5 plans: 01-01 (3.9m), 01-02 (6.0m), 01-03 (5.6m)
-- Trend: Consistent velocity (~5min average)
+- Last 5 plans: 01-02 (6.0m), 01-03 (5.6m), 01-04 (4.1m), 01-05 (0.5m), 01-06 (2.5m)
+- Trend: Accelerating velocity (parallel execution benefit)
 
 *Updated after each plan completion*
 
@@ -58,6 +58,9 @@ Recent decisions affecting current work:
 - BSP settings: depth=5, min room 6x6, max ratio 1.5
 - 5-12 monsters per level, 3-8 items per level
 - Dim explored tiles by halving RGB values
+- Simple round-robin turn scheduler with energy accumulator (not complex priority queue)
+- Lazy imports for combat system to handle parallel plan execution
+- Ammo stacking on pickup when matching type found in inventory
 
 ### Pending Todos
 
@@ -73,5 +76,5 @@ None yet.
 ## Session Continuity
 
 Last session: 2026-02-08
-Stopped at: Plan 01-03 complete (Map System), ready for Plan 01-04 (Input Handling & Movement)
-Resume file: .planning/phases/01-foundation-core-loop/01-04-PLAN.md
+Stopped at: Plans 01-05 and 01-06 complete (Combat System, AI Scheduler, and Inventory), ready for Wave 4 (01-07, 01-08)
+Resume file: .planning/phases/01-foundation-core-loop/01-07-PLAN.md
