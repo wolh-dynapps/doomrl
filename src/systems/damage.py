@@ -91,7 +91,7 @@ def apply_damage(
         True if target died, False otherwise
     """
     # Dispatch ON_DAMAGE_CHECK - can prevent damage
-    if hooks.dispatch(HookType.ON_DAMAGE_CHECK, target, damage=amount, damage_type=damage_type, source=source):
+    if hooks.dispatch(HookType.ON_DAMAGE_CHECK, target, damage=amount, damage_type=damage_type, attacker=source):
         return False  # Damage was blocked
 
     # Dispatch GET_DAMAGE_BONUS - can modify damage
@@ -106,7 +106,7 @@ def apply_damage(
     target.hp = max(0, target.hp - final_damage)
 
     # Dispatch ON_DAMAGE hook
-    hooks.dispatch(HookType.ON_DAMAGE, target, damage=final_damage, damage_type=damage_type, source=source)
+    hooks.dispatch(HookType.ON_DAMAGE, target, damage=final_damage, damage_type=damage_type, attacker=source)
 
     # Reduce armor durability if equipped
     from ..entities.player import Player
