@@ -10,28 +10,28 @@ See: .planning/PROJECT.md (updated 2026-02-08)
 ## Current Position
 
 Phase: 1 of 4 (Foundation & Core Loop)
-Plan: 1 of 8 in current phase
+Plan: 2 of 8 in current phase
 Status: In progress
-Last activity: 2026-02-08 — Completed 01-01-PLAN.md (Engine Core Foundation)
+Last activity: 2026-02-08 — Completed 01-02-PLAN.md (Entity Hierarchy & Data Pipeline)
 
-Progress: [█░░░░░░░░░] 12.5%
+Progress: [██░░░░░░░░] 25%
 
 ## Performance Metrics
 
 **Velocity:**
-- Total plans completed: 1
-- Average duration: 3.9 minutes
-- Total execution time: 0.07 hours
+- Total plans completed: 2
+- Average duration: 5.0 minutes
+- Total execution time: 0.17 hours
 
 **By Phase:**
 
 | Phase | Plans | Total | Avg/Plan |
 |-------|-------|-------|----------|
-| 01 | 1 | 3.9m | 3.9m |
+| 01 | 2 | 10.0m | 5.0m |
 
 **Recent Trend:**
-- Last 5 plans: 01-01 (3.9m)
-- Trend: First plan complete
+- Last 5 plans: 01-01 (3.9m), 01-02 (6.0m)
+- Trend: Consistent velocity
 
 *Updated after each plan completion*
 
@@ -48,6 +48,10 @@ Recent decisions affecting current work:
 - Full rewrite over incremental due to lack of Pascal-Python bridge
 - Virtual environment required for dependency isolation (externally-managed Python)
 - 68-hook event system with 7 priority levels matching original architecture
+- Python dataclasses for entities (clean, type-safe, minimal boilerplate)
+- Pydantic v2 for YAML validation (strong typing, clear error messages)
+- Factory pattern for YAML→entity conversion (from_data methods)
+- Registry pattern for centralized content lookup
 
 ### Pending Todos
 
@@ -63,5 +67,5 @@ None yet.
 ## Session Continuity
 
 Last session: 2026-02-08
-Stopped at: Plan 01-01 complete, ready for Plan 01-02 (Entity System)
-Resume file: .planning/phases/01-foundation-core-loop/01-02-PLAN.md
+Stopped at: Plan 01-02 complete (Entity Hierarchy & Data Pipeline), ready for Plan 01-03 (Map System)
+Resume file: .planning/phases/01-foundation-core-loop/01-03-PLAN.md
