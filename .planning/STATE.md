@@ -10,27 +10,27 @@ See: .planning/PROJECT.md (updated 2026-02-08)
 ## Current Position
 
 Phase: 1 of 4 (Foundation & Core Loop)
-Plan: 6 of 8 in current phase
+Plan: 7 of 8 in current phase
 Status: In progress
-Last activity: 2026-02-08 — Completed 01-05-PLAN.md (Combat System) and 01-06-PLAN.md (AI Scheduler and Inventory)
+Last activity: 2026-02-08 — Completed 01-07-PLAN.md (Game Flow, Targeting, Level Progression)
 
-Progress: [████████░░] 75%
+Progress: [█████████░] 87.5%
 
 ## Performance Metrics
 
 **Velocity:**
-- Total plans completed: 6
-- Average duration: 4.1 minutes
-- Total execution time: 0.41 hours
+- Total plans completed: 7
+- Average duration: 4.2 minutes
+- Total execution time: 0.49 hours
 
 **By Phase:**
 
 | Phase | Plans | Total | Avg/Plan |
 |-------|-------|-------|----------|
-| 01 | 6 | 24.9m | 4.1m |
+| 01 | 7 | 29.9m | 4.3m |
 
 **Recent Trend:**
-- Last 5 plans: 01-02 (6.0m), 01-03 (5.6m), 01-04 (4.1m), 01-05 (5.7m), 01-06 (2.5m)
+- Last 5 plans: 01-03 (5.6m), 01-04 (4.1m), 01-05 (5.7m), 01-06 (2.5m), 01-07 (5.0m)
 - Trend: Consistent velocity (~4-6min average)
 
 *Updated after each plan completion*
@@ -67,6 +67,9 @@ Recent decisions affecting current work:
 - Explosion falloff: damage * (radius + 1 - distance) / (radius + 1)
 - Self-damage from close explosions (faithful to original)
 - Python 3.9 compatibility: Optional/List/Tuple instead of | union syntax
+- YAML-driven narrative messages with level range mapping (phobos/deimos/hell/final)
+- Tab-targeting sorts by Chebyshev distance, closest first
+- ConfirmationPrompt callback pattern for dangerous action execution
 
 ### Pending Todos
 
@@ -82,5 +85,5 @@ None yet.
 ## Session Continuity
 
 Last session: 2026-02-08
-Stopped at: Plans 01-05 and 01-06 complete (Combat System, AI Scheduler, and Inventory), ready for Wave 4 (01-07, 01-08)
-Resume file: .planning/phases/01-foundation-core-loop/01-07-PLAN.md
+Stopped at: Plan 01-07 complete (Game Flow, Targeting, Level Progression), ready for Wave 5 (01-08)
+Resume file: .planning/phases/01-foundation-core-loop/01-08-PLAN.md
