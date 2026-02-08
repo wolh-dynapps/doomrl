@@ -5,33 +5,33 @@
 See: .planning/PROJECT.md (updated 2026-02-08)
 
 **Core value:** A fully playable DoomRL experience — a player can start a new game and play a complete run from start to finish with all original content working correctly.
-**Current focus:** Phase 1 - Foundation & Core Loop
+**Current focus:** Phase 1 - Foundation & Core Loop (CHECKPOINT — awaiting human verification)
 
 ## Current Position
 
 Phase: 1 of 4 (Foundation & Core Loop)
-Plan: 7 of 8 in current phase
-Status: In progress
-Last activity: 2026-02-08 — Completed 01-07-PLAN.md (Game Flow, Targeting, Level Progression)
+Plan: 8 of 8 in current phase (all plans executed)
+Status: Awaiting human verification (01-08 Task 3 checkpoint)
+Last activity: 2026-02-08 — Completed 01-08-PLAN.md (Save/Load and Mortem)
 
-Progress: [█████████░] 87.5%
+Progress: [██████████] 100% (code complete, pending verification)
 
 ## Performance Metrics
 
 **Velocity:**
-- Total plans completed: 7
-- Average duration: 4.2 minutes
-- Total execution time: 0.49 hours
+- Total plans completed: 8
+- Average duration: 4.3 minutes
+- Total execution time: 0.57 hours
 
 **By Phase:**
 
 | Phase | Plans | Total | Avg/Plan |
 |-------|-------|-------|----------|
-| 01 | 7 | 29.9m | 4.3m |
+| 01 | 8 | 34.4m | 4.3m |
 
 **Recent Trend:**
-- Last 5 plans: 01-03 (5.6m), 01-04 (4.1m), 01-05 (5.7m), 01-06 (2.5m), 01-07 (5.0m)
-- Trend: Consistent velocity (~4-6min average)
+- Last 5 plans: 01-04 (4.1m), 01-05 (5.7m), 01-06 (2.5m), 01-07 (5.0m), 01-08 (4.5m)
+- Trend: Consistent velocity (~4-5min average)
 
 *Updated after each plan completion*
 
@@ -70,10 +70,14 @@ Recent decisions affecting current work:
 - YAML-driven narrative messages with level range mapping (phobos/deimos/hell/final)
 - Tab-targeting sorts by Chebyshev distance, closest first
 - ConfirmationPrompt callback pattern for dangerous action execution
+- JSON save format with version migration pipeline
+- Atomic save writes (tempfile + os.replace)
+- Delete-on-load for permadeath enforcement
+- Crash auto-save separate from regular save
 
 ### Pending Todos
 
-None yet.
+- Human verification of complete game loop (01-08 Task 3 checkpoint)
 
 ### Blockers/Concerns
 
@@ -85,5 +89,5 @@ None yet.
 ## Session Continuity
 
 Last session: 2026-02-08
-Stopped at: Plan 01-07 complete (Game Flow, Targeting, Level Progression), ready for Wave 5 (01-08)
+Stopped at: All 8 plans of Phase 1 complete. Awaiting human verification (01-08 Task 3 checkpoint).
 Resume file: .planning/phases/01-foundation-core-loop/01-08-PLAN.md
