@@ -122,11 +122,8 @@ class Game:
             except Exception:
                 pass
 
-        return tcod.tileset.load_tilesheet(
-            tcod.tileset.CHARMAP_CP437,
-            columns=32, rows=8,
-            charmap=tcod.tileset.CHARMAP_CP437,
-        )
+        # Use tcod's built-in default tileset
+        return tcod.tileset.get_default()
 
     def run(self):
         """Main game loop with crash recovery."""
