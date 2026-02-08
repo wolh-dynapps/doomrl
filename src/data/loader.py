@@ -5,6 +5,7 @@ from typing import Dict, List
 import yaml
 
 from .models import BeingData, ItemData
+from ..map.cell import CellFactory
 
 
 def load_yaml(path: Path) -> Dict:
@@ -74,3 +75,21 @@ def load_items(path: Path) -> List[ItemData]:
         validated_items.append(item)
 
     return validated_items
+
+
+def load_cells(path: Path) -> None:
+    """
+    Load cell definitions from YAML and initialize CellFactory.
+
+    Args:
+        path: Path to cells.yaml
+
+    Raises:
+        FileNotFoundError: If file doesn't exist
+        yaml.YAMLError: If YAML is invalid
+    """
+    data = load_yaml(path)
+    cells_list = data.get('cells', [])
+
+    # Initialize CellFactory
+    CellFactory.initialize(cells_list)

@@ -4,7 +4,7 @@ from pathlib import Path
 from typing import Dict, List
 
 from .models import BeingData, ItemData
-from .loader import load_beings, load_items
+from .loader import load_beings, load_items, load_cells
 
 
 class DataRegistry:
@@ -30,8 +30,13 @@ class DataRegistry:
             FileNotFoundError: If data files don't exist
             ValidationError: If data doesn't validate
         """
+        cells_path = data_dir / "cells.yaml"
         beings_path = data_dir / "beings.yaml"
         items_path = data_dir / "items.yaml"
+
+        # Load cells (initializes CellFactory)
+        if cells_path.exists():
+            load_cells(cells_path)
 
         # Load beings
         if beings_path.exists():
