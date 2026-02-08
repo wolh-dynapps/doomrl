@@ -10,28 +10,28 @@ See: .planning/PROJECT.md (updated 2026-02-08)
 ## Current Position
 
 Phase: 1 of 4 (Foundation & Core Loop)
-Plan: 2 of 8 in current phase
+Plan: 4 of 8 in current phase
 Status: In progress
-Last activity: 2026-02-08 — Completed 01-02-PLAN.md (Entity Hierarchy & Data Pipeline)
+Last activity: 2026-02-08 — Completed 01-04-PLAN.md (Input System & UI Framework)
 
-Progress: [██░░░░░░░░] 25%
+Progress: [████░░░░░░] 37.5%
 
 ## Performance Metrics
 
 **Velocity:**
-- Total plans completed: 2
-- Average duration: 5.0 minutes
-- Total execution time: 0.17 hours
+- Total plans completed: 3
+- Average duration: 4.7 minutes
+- Total execution time: 0.23 hours
 
 **By Phase:**
 
 | Phase | Plans | Total | Avg/Plan |
 |-------|-------|-------|----------|
-| 01 | 2 | 10.0m | 5.0m |
+| 01 | 3 | 14.1m | 4.7m |
 
 **Recent Trend:**
-- Last 5 plans: 01-01 (3.9m), 01-02 (6.0m)
-- Trend: Consistent velocity
+- Last 5 plans: 01-01 (3.9m), 01-02 (6.0m), 01-04 (4.1m)
+- Trend: Consistent velocity, slight acceleration
 
 *Updated after each plan completion*
 
@@ -52,6 +52,9 @@ Recent decisions affecting current work:
 - Pydantic v2 for YAML validation (strong typing, clear error messages)
 - Factory pattern for YAML→entity conversion (from_data methods)
 - Registry pattern for centralized content lookup
+- Data-driven keybindings from YAML (locked decision)
+- Mode-based input handling with GameCommand pattern
+- Color-coded HUD with HP thresholds (green >75%, yellow >50%, light red >25%, dark red <=25%)
 
 ### Pending Todos
 
@@ -67,5 +70,5 @@ None yet.
 ## Session Continuity
 
 Last session: 2026-02-08
-Stopped at: Plan 01-02 complete (Entity Hierarchy & Data Pipeline), ready for Plan 01-03 (Map System)
-Resume file: .planning/phases/01-foundation-core-loop/01-03-PLAN.md
+Stopped at: Plan 01-04 complete (Input System & UI Framework), ready for Plan 01-05 (Combat System)
+Resume file: .planning/phases/01-foundation-core-loop/01-05-PLAN.md
