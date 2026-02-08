@@ -122,8 +122,23 @@ class Game:
             except Exception:
                 pass
 
-        # Use tcod's built-in default tileset
-        return tcod.tileset.get_default()
+        # Try common system monospace fonts
+        system_fonts = [
+            "/usr/share/fonts/truetype/dejavu/DejaVuSansMono.ttf",
+            "/usr/share/fonts/truetype/liberation/LiberationMono-Regular.ttf",
+            "/usr/share/fonts/TTF/DejaVuSansMono.ttf",
+        ]
+        for font_path in system_fonts:
+            if Path(font_path).exists():
+                try:
+                    return tcod.tileset.load_truetype_font(
+                        font_path, tile_width=10, tile_height=16,
+                    )
+                except Exception:
+                    continue
+
+        # Last resort: empty tileset (will look wrong but won't crash)
+        return tcod.tileset.Tileset(8, 8)
 
     def run(self):
         """Main game loop with crash recovery."""
