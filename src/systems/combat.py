@@ -1,7 +1,7 @@
 """Combat system - ranged, melee, and reload mechanics."""
 
 import random
-from typing import Optional, TYPE_CHECKING
+from typing import Optional, TYPE_CHECKING, Tuple, List
 
 if TYPE_CHECKING:
     from ..entities.being import Being
@@ -251,8 +251,8 @@ class CombatSystem:
 
     def get_line_of_sight(
         self,
-        start: tuple[int, int],
-        end: tuple[int, int],
+        start: Tuple[int, int],
+        end: Tuple[int, int],
         level: 'Level'
     ) -> bool:
         """
@@ -280,9 +280,9 @@ class CombatSystem:
 
     def get_line_cells(
         self,
-        start: tuple[int, int],
-        end: tuple[int, int]
-    ) -> list[tuple[int, int]]:
+        start: Tuple[int, int],
+        end: Tuple[int, int]
+    ) -> List[Tuple[int, int]]:
         """
         Get all cells along Bresenham line.
 
