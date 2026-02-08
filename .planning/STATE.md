@@ -10,28 +10,28 @@ See: .planning/PROJECT.md (updated 2026-02-08)
 ## Current Position
 
 Phase: 1 of 4 (Foundation & Core Loop)
-Plan: 4 of 8 in current phase
+Plan: 3 of 8 in current phase
 Status: In progress
-Last activity: 2026-02-08 — Completed 01-04-PLAN.md (Input System & UI Framework)
+Last activity: 2026-02-08 — Completed 01-03-PLAN.md (Map System)
 
-Progress: [████░░░░░░] 37.5%
+Progress: [███░░░░░░░] 37.5%
 
 ## Performance Metrics
 
 **Velocity:**
 - Total plans completed: 3
-- Average duration: 4.7 minutes
-- Total execution time: 0.23 hours
+- Average duration: 5.2 minutes
+- Total execution time: 0.26 hours
 
 **By Phase:**
 
 | Phase | Plans | Total | Avg/Plan |
 |-------|-------|-------|----------|
-| 01 | 3 | 14.1m | 4.7m |
+| 01 | 3 | 15.5m | 5.2m |
 
 **Recent Trend:**
-- Last 5 plans: 01-01 (3.9m), 01-02 (6.0m), 01-04 (4.1m)
-- Trend: Consistent velocity, slight acceleration
+- Last 5 plans: 01-01 (3.9m), 01-02 (6.0m), 01-03 (5.6m)
+- Trend: Consistent velocity (~5min average)
 
 *Updated after each plan completion*
 
@@ -52,9 +52,12 @@ Recent decisions affecting current work:
 - Pydantic v2 for YAML validation (strong typing, clear error messages)
 - Factory pattern for YAML→entity conversion (from_data methods)
 - Registry pattern for centralized content lookup
-- Data-driven keybindings from YAML (locked decision)
-- Mode-based input handling with GameCommand pattern
-- Color-coded HUD with HP thresholds (green >75%, yellow >50%, light red >25%, dark red <=25%)
+- tcod.constants.FOV_RESTRICTIVE for shadowcasting algorithm
+- tcod.path.SimpleGraph for pathfinding (cardinal=2, diagonal=3 costs)
+- Numpy arrays with order='F' (column-major) for tcod compatibility
+- BSP settings: depth=5, min room 6x6, max ratio 1.5
+- 5-12 monsters per level, 3-8 items per level
+- Dim explored tiles by halving RGB values
 
 ### Pending Todos
 
@@ -70,5 +73,5 @@ None yet.
 ## Session Continuity
 
 Last session: 2026-02-08
-Stopped at: Plan 01-04 complete (Input System & UI Framework), ready for Plan 01-05 (Combat System)
-Resume file: .planning/phases/01-foundation-core-loop/01-05-PLAN.md
+Stopped at: Plan 01-03 complete (Map System), ready for Plan 01-04 (Input Handling & Movement)
+Resume file: .planning/phases/01-foundation-core-loop/01-04-PLAN.md
