@@ -12,7 +12,7 @@ See: .planning/PROJECT.md (updated 2026-02-08)
 Phase: 1 of 4 (Foundation & Core Loop)
 Plan: 6 of 8 in current phase
 Status: In progress
-Last activity: 2026-02-08 — Completed 01-06-PLAN.md (AI Scheduler and Inventory)
+Last activity: 2026-02-08 — Completed 01-05-PLAN.md (Combat System) and 01-06-PLAN.md (AI Scheduler and Inventory)
 
 Progress: [████████░░] 75%
 
@@ -20,18 +20,18 @@ Progress: [████████░░] 75%
 
 **Velocity:**
 - Total plans completed: 6
-- Average duration: 3.9 minutes
-- Total execution time: 0.39 hours
+- Average duration: 4.1 minutes
+- Total execution time: 0.41 hours
 
 **By Phase:**
 
 | Phase | Plans | Total | Avg/Plan |
 |-------|-------|-------|----------|
-| 01 | 6 | 23.1m | 3.9m |
+| 01 | 6 | 24.9m | 4.1m |
 
 **Recent Trend:**
-- Last 5 plans: 01-02 (6.0m), 01-03 (5.6m), 01-04 (4.1m), 01-05 (0.5m), 01-06 (2.5m)
-- Trend: Accelerating velocity (parallel execution benefit)
+- Last 5 plans: 01-02 (6.0m), 01-03 (5.6m), 01-04 (4.1m), 01-05 (5.7m), 01-06 (2.5m)
+- Trend: Consistent velocity (~4-6min average)
 
 *Updated after each plan completion*
 
@@ -61,6 +61,12 @@ Recent decisions affecting current work:
 - Simple round-robin turn scheduler with energy accumulator (not complex priority queue)
 - Lazy imports for combat system to handle parallel plan execution
 - Ammo stacking on pickup when matching type found in inventory
+- Bresenham line-of-sight for ranged combat and explosions
+- Hit chance formula: 60 + (to_hit + accuracy) * 3 - distance * 2, clamped 5-95%
+- Melee base chance 75% (vs 60% ranged) for easier close combat
+- Explosion falloff: damage * (radius + 1 - distance) / (radius + 1)
+- Self-damage from close explosions (faithful to original)
+- Python 3.9 compatibility: Optional/List/Tuple instead of | union syntax
 
 ### Pending Todos
 
