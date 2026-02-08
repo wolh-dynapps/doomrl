@@ -1,0 +1,18 @@
+# Level-enter narrative messages and death messages
+# Matches original DoomRL text
+
+level_messages:
+  phobos: "He entered level {level} of the Phobos base."
+  deimos: "He entered level {level} of Deimos base."
+  hell: "He entered level {level} of Hell."
+  final: "He entered the final level of Hell."
+
+level_ranges:
+  phobos: [1, 8]
+  deimos: [9, 16]
+  hell: [17, 24]
+  final: [25, 25]
+
+death_messages:
+  killed_by: "{player} was killed by a {killer} on level {level} of {location}."
+  suicide: "{player} killed himself."
