@@ -7,7 +7,7 @@ Copyright (c) 2002-2025 by Kornel Kisielewicz
 unit drlloadingview;
 interface
 uses vutil, viotypes, dfdata;
-       
+
 type TLoadingView = class( TIOLayer )
   constructor Create( aMax : DWord );
   procedure Update( aDTime : Integer; aActive : Boolean ); override;
@@ -92,4 +92,3 @@ begin
 end;
 
 end.
-

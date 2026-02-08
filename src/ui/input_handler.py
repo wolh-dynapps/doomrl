@@ -6,13 +6,15 @@ Supports multiple modes: playing, menu, inventory, targeting, messages.
 
 from dataclasses import dataclass
 from enum import Enum
-from typing import Optional, Tuple
+
 import tcod.event
+
 from src.config.keybindings import Keybindings
 
 
 class InputMode(Enum):
     """Input mode determines how keys are interpreted."""
+
     PLAYING = "playing"
     MENU = "menu"
     INVENTORY = "inventory"
@@ -23,6 +25,7 @@ class InputMode(Enum):
 
 class CommandType(Enum):
     """Types of game commands."""
+
     # Movement
     MOVE = "move"
     WAIT = "wait"
@@ -63,12 +66,13 @@ class CommandType(Enum):
 @dataclass
 class GameCommand:
     """A command to be processed by the game engine."""
+
     type: CommandType
-    direction: Optional[Tuple[int, int]] = None
-    target: Optional[Tuple[int, int]] = None
-    item_index: Optional[int] = None
-    slot: Optional[str] = None
-    text: Optional[str] = None
+    direction: tuple[int, int] | None = None
+    target: tuple[int, int] | None = None
+    item_index: int | None = None
+    slot: str | None = None
+    text: str | None = None
 
     @property
     def is_movement(self) -> bool:
@@ -81,14 +85,14 @@ class InputHandler:
 
     # Direction mapping for movement keys
     DIRECTIONS = {
-        'move_n': (0, -1),
-        'move_ne': (1, -1),
-        'move_e': (1, 0),
-        'move_se': (1, 1),
-        'move_s': (0, 1),
-        'move_sw': (-1, 1),
-        'move_w': (-1, 0),
-        'move_nw': (-1, -1),
+        "move_n": (0, -1),
+        "move_ne": (1, -1),
+        "move_e": (1, 0),
+        "move_se": (1, 1),
+        "move_s": (0, 1),
+        "move_sw": (-1, 1),
+        "move_w": (-1, 0),
+        "move_nw": (-1, -1),
     }
 
     def __init__(self, keybindings: Keybindings):
@@ -108,7 +112,7 @@ class InputHandler:
         """
         self.mode = mode
 
-    def handle_event(self, event: tcod.event.Event) -> Optional[GameCommand]:
+    def handle_event(self, event: tcod.event.Event) -> GameCommand | None:
         """Handle a tcod event and return a GameCommand if applicable.
 
         Args:
@@ -126,7 +130,7 @@ class InputHandler:
 
         return None
 
-    def _handle_keydown(self, event: tcod.event.KeyDown) -> Optional[GameCommand]:
+    def _handle_keydown(self, event: tcod.event.KeyDown) -> GameCommand | None:
         """Handle keydown events.
 
         Args:
@@ -138,11 +142,11 @@ class InputHandler:
         # Extract modifiers
         modifiers = set()
         if event.mod & tcod.event.Modifier.SHIFT:
-            modifiers.add('SHIFT')
+            modifiers.add("SHIFT")
         if event.mod & tcod.event.Modifier.CTRL:
-            modifiers.add('CTRL')
+            modifiers.add("CTRL")
         if event.mod & tcod.event.Modifier.ALT:
-            modifiers.add('ALT')
+            modifiers.add("ALT")
 
         # Get action from keybindings
         action = self.keybindings.get_action(event.sym, modifiers)
@@ -162,39 +166,36 @@ class InputHandler:
 
         return None
 
-    def _handle_playing_mode(self, action: Optional[str], event: tcod.event.KeyDown) -> Optional[GameCommand]:
+    def _handle_playing_mode(self, action: str | None, event: tcod.event.KeyDown) -> GameCommand | None:
         """Handle input in playing mode."""
         if not action:
             return None
 
         # Movement
         if action in self.DIRECTIONS:
-            return GameCommand(
-                type=CommandType.MOVE,
-                direction=self.DIRECTIONS[action]
-            )
+            return GameCommand(type=CommandType.MOVE, direction=self.DIRECTIONS[action])
 
         # Wait
-        if action == 'wait':
+        if action == "wait":
             return GameCommand(type=CommandType.WAIT)
 
         # Actions
         action_map = {
-            'fire': CommandType.FIRE,
-            'reload': CommandType.RELOAD,
-            'pickup': CommandType.PICKUP,
-            'drop': CommandType.DROP,
-            'use': CommandType.USE,
-            'unload': CommandType.UNLOAD,
-            'swap_weapon': CommandType.SWAP_WEAPON,
-            'inventory': CommandType.INVENTORY,
-            'equipment': CommandType.EQUIPMENT,
-            'character_info': CommandType.CHARACTER_INFO,
-            'target': CommandType.TARGET,
-            'look': CommandType.LOOK,
-            'messages': CommandType.MESSAGES,
-            'help': CommandType.HELP,
-            'main_menu': CommandType.MAIN_MENU,
+            "fire": CommandType.FIRE,
+            "reload": CommandType.RELOAD,
+            "pickup": CommandType.PICKUP,
+            "drop": CommandType.DROP,
+            "use": CommandType.USE,
+            "unload": CommandType.UNLOAD,
+            "swap_weapon": CommandType.SWAP_WEAPON,
+            "inventory": CommandType.INVENTORY,
+            "equipment": CommandType.EQUIPMENT,
+            "character_info": CommandType.CHARACTER_INFO,
+            "target": CommandType.TARGET,
+            "look": CommandType.LOOK,
+            "messages": CommandType.MESSAGES,
+            "help": CommandType.HELP,
+            "main_menu": CommandType.MAIN_MENU,
         }
 
         if action in action_map:
@@ -202,22 +203,22 @@ class InputHandler:
 
         return None
 
-    def _handle_menu_mode(self, action: Optional[str], event: tcod.event.KeyDown) -> Optional[GameCommand]:
+    def _handle_menu_mode(self, action: str | None, event: tcod.event.KeyDown) -> GameCommand | None:
         """Handle input in menu mode."""
         if not action:
             return None
 
         # Menu navigation
-        if action in ['move_n', 'move_nw', 'move_ne']:
+        if action in ["move_n", "move_nw", "move_ne"]:
             return GameCommand(type=CommandType.CURSOR_MOVE, direction=(0, -1))
-        if action in ['move_s', 'move_sw', 'move_se']:
+        if action in ["move_s", "move_sw", "move_se"]:
             return GameCommand(type=CommandType.CURSOR_MOVE, direction=(0, 1))
 
         action_map = {
-            'confirm': CommandType.CONFIRM,
-            'cancel': CommandType.CANCEL,
-            'next': CommandType.NEXT,
-            'prev': CommandType.PREV,
+            "confirm": CommandType.CONFIRM,
+            "cancel": CommandType.CANCEL,
+            "next": CommandType.NEXT,
+            "prev": CommandType.PREV,
         }
 
         if action in action_map:
@@ -225,34 +226,31 @@ class InputHandler:
 
         return None
 
-    def _handle_inventory_mode(self, action: Optional[str], event: tcod.event.KeyDown) -> Optional[GameCommand]:
+    def _handle_inventory_mode(self, action: str | None, event: tcod.event.KeyDown) -> GameCommand | None:
         """Handle input in inventory mode."""
         # Letter key selection (a-z)
         if event.sym >= tcod.event.KeySym.a and event.sym <= tcod.event.KeySym.z:
             index = event.sym - tcod.event.KeySym.a
             return GameCommand(type=CommandType.SELECT, item_index=index)
 
-        if action == 'cancel':
+        if action == "cancel":
             return GameCommand(type=CommandType.CANCEL)
 
         return None
 
-    def _handle_targeting_mode(self, action: Optional[str], event: tcod.event.KeyDown) -> Optional[GameCommand]:
+    def _handle_targeting_mode(self, action: str | None, event: tcod.event.KeyDown) -> GameCommand | None:
         """Handle input in targeting mode."""
         if not action:
             return None
 
         # Movement keys move the cursor
         if action in self.DIRECTIONS:
-            return GameCommand(
-                type=CommandType.CURSOR_MOVE,
-                direction=self.DIRECTIONS[action]
-            )
+            return GameCommand(type=CommandType.CURSOR_MOVE, direction=self.DIRECTIONS[action])
 
         action_map = {
-            'confirm': CommandType.CONFIRM,
-            'cancel': CommandType.CANCEL,
-            'fire': CommandType.CONFIRM,  # Fire confirms target
+            "confirm": CommandType.CONFIRM,
+            "cancel": CommandType.CANCEL,
+            "fire": CommandType.CONFIRM,  # Fire confirms target
         }
 
         if action in action_map:
@@ -260,23 +258,23 @@ class InputHandler:
 
         return None
 
-    def _handle_messages_mode(self, action: Optional[str], event: tcod.event.KeyDown) -> Optional[GameCommand]:
+    def _handle_messages_mode(self, action: str | None, event: tcod.event.KeyDown) -> GameCommand | None:
         """Handle input in message history mode."""
         if not action:
             return None
 
         # Scroll message history
-        if action in ['move_n', 'move_nw', 'move_ne']:
+        if action in ["move_n", "move_nw", "move_ne"]:
             return GameCommand(type=CommandType.CURSOR_MOVE, direction=(0, -1))
-        if action in ['move_s', 'move_sw', 'move_se']:
+        if action in ["move_s", "move_sw", "move_se"]:
             return GameCommand(type=CommandType.CURSOR_MOVE, direction=(0, 1))
 
-        if action in ['cancel', 'messages']:
+        if action in ["cancel", "messages"]:
             return GameCommand(type=CommandType.CANCEL)
 
         return None
 
-    def _handle_name_entry_mode(self, action: Optional[str], event: tcod.event.KeyDown) -> Optional[GameCommand]:
+    def _handle_name_entry_mode(self, action: str | None, event: tcod.event.KeyDown) -> GameCommand | None:
         """Handle input in name entry mode."""
         # Backspace
         if event.sym == tcod.event.KeySym.BACKSPACE:
@@ -287,11 +285,41 @@ class InputHandler:
             return GameCommand(type=CommandType.TEXT_DELETE)
 
         # Confirm
-        if action == 'confirm':
+        if action == "confirm":
             return GameCommand(type=CommandType.CONFIRM)
 
         # Cancel
-        if action == 'cancel':
+        if action == "cancel":
             return GameCommand(type=CommandType.CANCEL)
+
+        # Character input from KeyDown (TextInput events unreliable on WSL2)
+        char = self._keysym_to_char(event)
+        if char:
+            return GameCommand(type=CommandType.TEXT_INPUT, text=char)
+
+        return None
+
+    @staticmethod
+    def _keysym_to_char(event: tcod.event.KeyDown) -> str | None:
+        """Convert a KeyDown event to a printable character for text input."""
+        sym = event.sym
+        shift = bool(event.mod & tcod.event.Modifier.SHIFT)
+
+        # Letters a-z
+        if tcod.event.KeySym.a <= sym <= tcod.event.KeySym.z:
+            char = chr(ord("a") + (sym - tcod.event.KeySym.a))
+            return char.upper() if shift else char
+
+        # Number row 0-9
+        if tcod.event.KeySym.N0 <= sym <= tcod.event.KeySym.N9:
+            return chr(ord("0") + (sym - tcod.event.KeySym.N0))
+
+        # Space
+        if sym == tcod.event.KeySym.SPACE:
+            return " "
+
+        # Hyphen / underscore
+        if sym == tcod.event.KeySym.MINUS:
+            return "_" if shift else "-"
 
         return None

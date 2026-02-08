@@ -33,7 +33,7 @@ function drl.register_generators()
 		fluids     = 60,
 		rivers     = 60,
 
-		run        = function() 
+		run        = function()
 			generator.generate_tiled_level()
 			return generator.create_room_list()
 		end
@@ -48,7 +48,7 @@ function drl.register_generators()
 		rivers     = 66,
 		fluids     = true,
 
-		run        = function() 
+		run        = function()
 			local wall_cell    = generator.styles[ level.style ].wall
 			local floor_cell   = generator.styles[ level.style ].floor
 
@@ -80,7 +80,7 @@ function drl.register_generators()
 		monsters = 0,
 		items    = 0,
 
-		run      = function() 
+		run      = function()
 			generator.generate_caves_dungeon()
 		end
 	}
@@ -93,7 +93,7 @@ function drl.register_generators()
 		rooms      = { 4, 12 },
 		barrels    = true,
 
-		run      = function() 
+		run      = function()
 			generator.generate_caves_2_dungeon()
 		end
 	}
@@ -110,7 +110,7 @@ function drl.register_generators()
 		items        = 0.67,
 		monsters     = 0.67,
 
-		run        = function() 
+		run        = function()
 			generator.generate_fluids()
 			generator.generate_fluids()
 			generator.generate_fluids()
@@ -128,14 +128,14 @@ function drl.register_generators()
 			}
 			generator.place_symmetry_quad( table.random_pick( generator.arena_quad_data ), translation )
 			local min  = math.min( math.ceil( level.danger_level / 10 ), 4 )
-			local max  = math.min( math.ceil( level.danger_level / 4 ), #(generator.arena_data) ) 
+			local max  = math.min( math.ceil( level.danger_level / 4 ), #(generator.arena_data) )
 			local scheme = math.random( min, max )
 			local tile = generator.tile_new( level, generator.arena_data[scheme], translation )
 			local tdim = tile:get_size_coord()
 			local hdim = coord( math.floor( tdim.x / 2 ), math.floor( tdim.y / 2 ) )
 			generator.tile_place( level, center - hdim, tile )
 			level.light[ area( center - hdim, center + hdim ) ][ LFNOSPAWN ] = true
-			
+
 			local linfo = player.episode[ level.index ]
 			if linfo.special then
 				generator.generate_special_stairs( "rstairs", "You shiver from cold..." )
@@ -160,7 +160,7 @@ function drl.register_generators()
 		fluids      = 30,
 		rivers      = 20,
 
-		run       = function() 
+		run       = function()
 			local wall_cell = generator.styles[ level.style ].wall
 			local areas     = {}
 			local divs      = table.random_pick{ 1, 2, 2, 2, 2, 3 }
@@ -183,7 +183,7 @@ function drl.register_generators()
 					generator.warehouse_fill( wall_cell, ar, size, tries )
 				else
 					generator.warehouse_fill( { "crate", "ycrate" }, ar, size, tries, 10, { "crate_ammo", "crate_armor" } )
-				end			
+				end
 			end
 		end
 	}
@@ -209,7 +209,7 @@ function drl.register_generators()
 		barrels      = true,
 		fluids       = true,
 
-		run          = function() 
+		run          = function()
 			local wall_cell    = generator.styles[ level.style ].wall
 			local floor_cell   = generator.styles[ level.style ].floor
 			local door_cell    = generator.styles[ level.style ].door
@@ -220,7 +220,7 @@ function drl.register_generators()
 			local city = area.shrinked( area.FULL, 2 )
 
 			if math.random(3) == 1 then	generator.handle_rivers{ vertical_only = true } end
-		
+
 			local list = {}
 			for i=1,tries do
 				local room = area.random_subarea( city, coord.random( dim_min, dim_max ) )
@@ -290,7 +290,7 @@ function drl.register_generators()
 
 			player:add_history("On @1 he stumbled into a complex full of "..beings[monster].name_plural.."!")
 		end,
-		run        = function() 
+		run        = function()
 			generator.generate_tiled_level()
 			return generator.create_room_list()
 		end
@@ -319,7 +319,7 @@ function drl.register_generators()
 			level:flood_monster{ id = monster, danger = generator.being_weight() }
 			player:add_history("On @1 he stumbled into a complex full of "..beings[monster].name_plural.."!")
 		end,
-		run        = function() 
+		run        = function()
 			generator.generate_tiled_level()
 			return generator.create_room_list()
 		end
@@ -332,7 +332,7 @@ function drl.register_generators()
 		min_diff   = 2,
 		rooms      = { 4, 10 },
 
-		run        = function() 
+		run        = function()
 			return generator.generate_lava_dungeon()
 		end
 	}

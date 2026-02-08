@@ -46,7 +46,7 @@ being.inv = {
 		end
 		return ammo
 	end,
-	has = function( self, item_id ) 
+	has = function( self, item_id )
 		for i in being.inv.items(self) do
 			if i.id == item_id then
 				return true
@@ -135,8 +135,8 @@ setmetatable(being.eq, {
 function being:get_ammo_item( weapon )
 	if ( not weapon ) then return nil end
 	if weapon == self.eq.weapon and weapon.itype == ITEMTYPE_RANGED and
-	  self.eq.prepared and 
-	  self.eq.prepared.itype == ITEMTYPE_AMMOPACK and 
+	  self.eq.prepared and
+	  self.eq.prepared.itype == ITEMTYPE_AMMOPACK and
 	  self.eq.prepared.ammoid == weapon.ammoid then
 		return self.eq.prepared
 	end
@@ -197,7 +197,7 @@ end
 
 function being:phase( cell )
 	local target
-	if self:is_player() then 
+	if self:is_player() then
 		target = level:random_empty_coord( { EF_NOBEINGS, EF_NOITEMS, EF_NOSTAIRS, EF_NOBLOCK, EF_NOHARM, EF_NOLIQUID, EF_NOSPAWN, EF_CANTELE }, level.data.phase_zone )
 	else
 		target = level:random_empty_coord( { EF_NOBEINGS, EF_NOITEMS, EF_NOSTAIRS, EF_NOBLOCK, EF_NOHARM, EF_NOSPAWN, EF_CANTELE }, level.data.phase_zone )

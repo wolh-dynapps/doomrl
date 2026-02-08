@@ -1,16 +1,12 @@
 """Field of View (FOV) computation using tcod shadowcasting."""
 
-from typing import Tuple
 import numpy as np
-import tcod.map
 import tcod.constants
+import tcod.map
 
 
 def compute_fov(
-    transparent: np.ndarray,
-    origin: Tuple[int, int],
-    radius: int = 8,
-    algorithm: int = tcod.constants.FOV_RESTRICTIVE
+    transparent: np.ndarray, origin: tuple[int, int], radius: int = 8, algorithm: int = tcod.constants.FOV_RESTRICTIVE
 ) -> np.ndarray:
     """
     Compute field of view from an origin point.
@@ -30,11 +26,7 @@ def compute_fov(
 
     # Compute FOV using tcod
     visible = tcod.map.compute_fov(
-        transparency=transparent,
-        pov=(ox, oy),
-        radius=radius,
-        light_walls=True,
-        algorithm=algorithm
+        transparency=transparent, pov=(ox, oy), radius=radius, light_walls=True, algorithm=algorithm
     )
 
     return visible

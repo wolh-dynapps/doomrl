@@ -5,9 +5,9 @@ Supports modifiers (SHIFT+TAB, CTRL+S, etc.).
 """
 
 from pathlib import Path
-from typing import Dict, List, Set
-import yaml
+
 import tcod.event
+import yaml
 
 
 class Keybindings:
@@ -20,13 +20,13 @@ class Keybindings:
             config_path: Path to keybindings.yaml
         """
         self.config_path = config_path
-        self.actions: Dict[str, List[int]] = {}
-        self._reverse_map: Dict[tuple, str] = {}
+        self.actions: dict[str, list[int]] = {}
+        self._reverse_map: dict[tuple, str] = {}
         self._load()
 
     def _load(self) -> None:
         """Load and parse the keybindings YAML."""
-        with open(self.config_path, 'r') as f:
+        with open(self.config_path) as f:
             raw_bindings = yaml.safe_load(f)
 
         for action, key_names in raw_bindings.items():
@@ -37,8 +37,8 @@ class Keybindings:
             for key_name in key_names:
                 # Parse modifier+key format (e.g., "SHIFT+TAB")
                 modifiers = set()
-                if '+' in key_name:
-                    parts = key_name.split('+')
+                if "+" in key_name:
+                    parts = key_name.split("+")
                     for part in parts[:-1]:
                         modifiers.add(part.upper())
                     key_name = parts[-1]
@@ -65,7 +65,7 @@ class Keybindings:
 
             self.actions[action] = keysyms
 
-    def get_action(self, keysym: int, modifiers: Set[str] = None) -> str | None:
+    def get_action(self, keysym: int, modifiers: set[str] = None) -> str | None:
         """Get the action for a given key and modifiers.
 
         Args:
@@ -87,14 +87,16 @@ class Keybindings:
         # Check for no-modifier match if no modifiers were provided
         if not modifier_tuple:
             for action, keysyms in self.actions.items():
-                if keysym in keysyms:
-                    # Make sure this action doesn't require modifiers
-                    if (keysym, ()) in self._reverse_map and self._reverse_map[(keysym, ())] == action:
-                        return action
+                if (
+                    keysym in keysyms
+                    and (keysym, ()) in self._reverse_map
+                    and self._reverse_map[(keysym, ())] == action
+                ):
+                    return action
 
         return None
 
-    def get_keys_for_action(self, action: str) -> List[int]:
+    def get_keys_for_action(self, action: str) -> list[int]:
         """Get all keysym values bound to an action.
 
         Args:

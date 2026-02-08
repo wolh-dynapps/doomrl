@@ -34,26 +34,26 @@ TLevel = class(TLuaMapNode, ITextMap)
     procedure NukeTick;
     procedure NukeRun;
     procedure NukeCell( where : TCoord2D );
-     
+
     function blocksVision( const aCoord : TCoord2D ) : boolean; override;
-	
+
 	{ Determines if the cell is explored by the player. }
 	function CellExplored( coord : TCoord2D ) : boolean;
-	
+
 	{ Determine if the coord has an item visible to the player. }
 	function ItemVisible( coord: TCoord2D; aItem: TItem ) : boolean;
-	
+
 	{ Determine if the coord has an item explored by the player. }
     { In console mode, these items are gray; in graphics they are darker. }
 	function ItemExplored( coord: TCoord2D; aItem: TItem ) : boolean;
-	
+
 	{ Determine if the coord has a being visible to the player. }
 	function BeingVisible( coord: TCoord2D; aBeing: TBeing ) : boolean;
-	
+
     { Determine if the coord has a being explored by the player. }
     { In console mode, there is no difference, but in graphics they are darker. }
     function BeingExplored( coord: TCoord2D; aBeing: TBeing ) : boolean;
-    
+
     { Determines if the coord has a being that the player can sense by Intuition. }
     function BeingIntuited( coord: TCoord2D; aBeing: TBeing ) : boolean;
 
@@ -703,7 +703,7 @@ begin
   if Player.Flags[ BF_DARKNESS ] and not isVisible( coord ) then Exit(False);
   Exit(isExplored( coord ));
 end;
-	
+
 function TLevel.BeingVisible( coord: TCoord2D; aBeing: TBeing ) : boolean;
 begin
   if aBeing = nil then Exit(False);
@@ -1065,7 +1065,7 @@ begin
         iDmg := Floor( iDmg * aDamageMul );
 
         if iDmg < 1 then iDmg := 1;
-        
+
         if Being[ iTC ] <> nil then
         with Being[ iTC ] do
         begin
@@ -1086,7 +1086,7 @@ begin
           ApplyDamage( iDmg, Target_Torso, aDamageType, aItem, 0 );
           if ( aItem <> nil ) and ( UIDs[ iItemUID ] = nil ) then aItem := nil;
         end;
-        
+
         DamageTile( iTC, iDmg, aDamageType, False );
         if isVisible( iTC ) and ( not isPassable( iTC ) ) then
           IO.addMarkAnimation( 199, 0, iTC, iHSprite, LightGray,'*' );
@@ -1957,4 +1957,3 @@ end;
 
 
 end.
-

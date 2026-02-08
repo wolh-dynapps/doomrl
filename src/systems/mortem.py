@@ -6,11 +6,11 @@ player info, cause of death, statistics, equipment, inventory, kills.
 
 from datetime import datetime
 from pathlib import Path
-from typing import Optional, Dict, TYPE_CHECKING
+from typing import TYPE_CHECKING, Optional
 
 if TYPE_CHECKING:
-    from ..entities.player import Player
     from ..entities.being import Being
+    from ..entities.player import Player
 
 
 class MortemGenerator:
@@ -23,9 +23,9 @@ class MortemGenerator:
 
     def generate_mortem(
         self,
-        player: 'Player',
+        player: "Player",
         cause_of_death: str,
-        killer: Optional['Being'],
+        killer: Optional["Being"],
         level_number: int,
         turn_count: int,
     ) -> str:
@@ -72,9 +72,9 @@ class MortemGenerator:
         # Equipment
         lines.append("  -- Equipment --")
         lines.append("")
-        weapon = player.equipment.get('weapon')
-        armor = player.equipment.get('armor')
-        boots = player.equipment.get('boots')
+        weapon = player.equipment.get("weapon")
+        armor = player.equipment.get("armor")
+        boots = player.equipment.get("boots")
         lines.append(f"  Weapon: {self._format_weapon(weapon)}")
         lines.append(f"  Armor:  {self._format_armor(armor)}")
         lines.append(f"  Boots:  {self._format_item(boots)}")
@@ -85,7 +85,7 @@ class MortemGenerator:
         lines.append("")
         if player.inventory:
             for i, item in enumerate(player.inventory):
-                letter = chr(ord('a') + i)
+                letter = chr(ord("a") + i)
                 lines.append(f"  {letter}. {self._format_inventory_item(item)}")
         else:
             lines.append("  (empty)")
@@ -98,7 +98,7 @@ class MortemGenerator:
             # Sort kills by count (highest first)
             sorted_kills = sorted(player.kills.items(), key=lambda x: x[1], reverse=True)
             for monster_id, count in sorted_kills:
-                name = monster_id.replace('_', ' ')
+                name = monster_id.replace("_", " ")
                 lines.append(f"  {count} {name}")
         else:
             lines.append("  (no kills)")
@@ -114,9 +114,9 @@ class MortemGenerator:
 
     def generate_cause_of_death(
         self,
-        player: 'Player',
-        killer: Optional['Being'],
-        damage_type: Optional[str] = None,
+        player: "Player",
+        killer: Optional["Being"],
+        damage_type: str | None = None,
     ) -> str:
         """
         Create human-readable death cause string.
@@ -130,17 +130,16 @@ class MortemGenerator:
             Death cause string
         """
         if killer is None:
-            if damage_type == 'fire':
-                return "burned to death"
-            elif damage_type == 'acid':
-                return "melted in acid"
-            elif damage_type == 'explosion':
-                return "killed by an explosion"
-            return "died of unknown causes"
+            cause_map = {
+                "fire": "burned to death",
+                "acid": "melted in acid",
+                "explosion": "killed by an explosion",
+            }
+            return cause_map.get(damage_type, "died of unknown causes")
 
         return f"killed by a {killer.name}"
 
-    def calculate_score(self, player: 'Player') -> int:
+    def calculate_score(self, player: "Player") -> int:
         """
         Calculate final score.
 
@@ -196,11 +195,11 @@ class MortemGenerator:
         mortem_dir.mkdir(parents=True, exist_ok=True)
 
         timestamp = datetime.now().strftime("%Y%m%d_%H%M%S")
-        safe_name = "".join(c for c in player_name if c.isalnum() or c in '-_')
+        safe_name = "".join(c for c in player_name if c.isalnum() or c in "-_")
         filename = f"{safe_name}_{timestamp}.txt"
         filepath = mortem_dir / filename
 
-        with open(filepath, 'w', encoding='utf-8') as f:
+        with open(filepath, "w", encoding="utf-8") as f:
             f.write(mortem_text)
 
         return filepath

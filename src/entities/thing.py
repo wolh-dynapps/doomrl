@@ -1,8 +1,13 @@
 """Base Thing entity class - root of entity hierarchy."""
 
+from __future__ import annotations
+
 from dataclasses import dataclass, field
-from typing import Tuple, Set
+from typing import TYPE_CHECKING
 from uuid import uuid4
+
+if TYPE_CHECKING:
+    from ..engine.constants import DamageType
 
 
 @dataclass
@@ -13,13 +18,14 @@ class Thing:
     Corresponds to TThing in dfthing.pas.
     All entities (beings, items) inherit from this.
     """
+
     # Identity
     id: str = field(default_factory=lambda: str(uuid4()))
     prototype_id: str = ""
     name: str = ""
 
     # Position
-    position: Tuple[int, int] = (0, 0)
+    position: tuple[int, int] = (0, 0)
 
     # Combat stats
     hp: int = 0
@@ -27,20 +33,20 @@ class Thing:
     armor: int = 0
 
     # Rendering
-    sprite_char: str = '?'
-    sprite_color: Tuple[int, int, int] = (255, 255, 255)
+    sprite_char: str = "?"
+    sprite_color: tuple[int, int, int] = (255, 255, 255)
 
     # Physics
     blocks_movement: bool = True
 
     # Hook system (simplified for now - full implementation in later plans)
-    active_hooks: Set[int] = field(default_factory=set)
+    active_hooks: set[int] = field(default_factory=set)
 
     def is_alive(self) -> bool:
         """Check if entity has positive HP."""
         return self.hp > 0
 
-    def take_damage(self, amount: int, damage_type: 'DamageType') -> int:
+    def take_damage(self, amount: int, damage_type: DamageType) -> int:
         """
         Apply damage to entity, respecting armor.
 

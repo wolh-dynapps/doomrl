@@ -1,11 +1,11 @@
 function drl.register_affects()
-	
+
 	register_perk "tired"
 	{
 		short          = "tired",
 		color          = DARKGRAY,
 		color_expire   = DARKGRAY,
-		
+
 		OnAdd          = function(self)
 			self:remove_perk( "running" )
 		end,
@@ -158,7 +158,7 @@ function drl.register_affects()
 			self:msg("You see further!")
 			self.vision = self.vision + 4
 		end,
-		
+
 		OnTick10         = function(self,time)
 			if time == 5 then
 				self:msg("You feel your enhanced vision fading...")

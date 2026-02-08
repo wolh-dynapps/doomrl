@@ -20,5 +20,3 @@ COMMAND_SWAP              = 50;
 COMMAND_TAKEOFF           = 51;
 COMMAND_QUICKKEY          = 52;
 COMMAND_SWAPPOSITION      = 53;
-
-

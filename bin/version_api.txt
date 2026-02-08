@@ -93,7 +93,7 @@
 0.9.9.5 BETA 2 -> 0.9.9.5
  * level.items_in_range( coord/object, range ) and
    level.beings_in_range( coord/object, range ) iterators added
- * most of the level and being functions that accept a coord also accept a item or being and extract their 
+ * most of the level and being functions that accept a coord also accept a item or being and extract their
    position instead. This is also more effective because we don't need to construct a coord in lua.
 
 0.9.9.5 BETA 2 -> 0.9.9.5 BETA 3

@@ -1,14 +1,13 @@
 """Being entity class - creatures and monsters."""
 
 from dataclasses import dataclass, field
-from typing import Tuple, Dict, Optional, TYPE_CHECKING
-from weakref import ref
+from typing import TYPE_CHECKING
 
 from .thing import Thing
 
 if TYPE_CHECKING:
-    from .item import Item
     from ..data.models import BeingData
+    from .item import Item
 
 
 @dataclass
@@ -19,6 +18,7 @@ class Being(Thing):
     Corresponds to TBeing in dfbeing.pas.
     Adds AI, combat stats, inventory, and actions.
     """
+
     # Combat stats
     speed: int = 100  # Action speed (100 = normal, higher = faster)
     accuracy: int = 0  # Base accuracy bonus
@@ -27,10 +27,10 @@ class Being(Thing):
     vision_range: int = 8  # Sight range in tiles
 
     # Inventory
-    inventory: list['Item'] = field(default_factory=list)
+    inventory: list["Item"] = field(default_factory=list)
 
     # Natural weapon (for creatures without equipment)
-    natural_weapon: Optional[str] = None  # Damage dice like "1d6"
+    natural_weapon: str | None = None  # Damage dice like "1d6"
 
     # AI
     ai_type: str = "none"  # AI behavior type (simple, demon, etc.)
@@ -41,7 +41,7 @@ class Being(Thing):
     max_level: int = 25  # Maximum dungeon level for spawning
 
     # Resistances (damage type -> resistance percentage)
-    resistances: Dict[str, int] = field(default_factory=dict)
+    resistances: dict[str, int] = field(default_factory=dict)
 
     # State
     dead: bool = False
@@ -54,7 +54,7 @@ class Being(Thing):
         """
         pass
 
-    def can_see(self, target_pos: Tuple[int, int]) -> bool:
+    def can_see(self, target_pos: tuple[int, int]) -> bool:
         """
         Check if being can see target position.
 
@@ -80,7 +80,7 @@ class Being(Thing):
         """
         self.position = (x, y)
 
-    def add_to_inventory(self, item: 'Item') -> bool:
+    def add_to_inventory(self, item: "Item") -> bool:
         """
         Add item to inventory.
 
@@ -93,7 +93,7 @@ class Being(Thing):
         self.inventory.append(item)
         return True
 
-    def remove_from_inventory(self, item: 'Item') -> bool:
+    def remove_from_inventory(self, item: "Item") -> bool:
         """
         Remove item from inventory.
 
@@ -114,7 +114,7 @@ class Being(Thing):
         self.hp = 0
 
     @classmethod
-    def from_data(cls, data: 'BeingData') -> 'Being':
+    def from_data(cls, data: "BeingData") -> "Being":
         """
         Factory method: create Being from BeingData.
 
@@ -157,6 +157,6 @@ class Being(Thing):
             being.natural_weapon = data.weapon
         elif data.weapon is not None:
             # NaturalWeaponData - extract damage dice
-            being.natural_weapon = getattr(data.weapon, 'damage', '1d3')
+            being.natural_weapon = getattr(data.weapon, "damage", "1d3")
 
         return being

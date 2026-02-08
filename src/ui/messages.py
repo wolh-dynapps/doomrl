@@ -4,13 +4,11 @@ Stores messages with colors, displays with "more" prompt when needed,
 and provides scrollable message history.
 """
 
-from typing import List, Tuple
-
 
 class Message:
     """A single message with text and color."""
 
-    def __init__(self, text: str, color: Tuple[int, int, int]):
+    def __init__(self, text: str, color: tuple[int, int, int]):
         """Create a message.
 
         Args:
@@ -33,12 +31,12 @@ class MessageLog:
         Args:
             visible_lines: Number of lines to show at once (default 3 like original DoomRL)
         """
-        self.messages: List[Message] = []
+        self.messages: list[Message] = []
         self.visible_lines = visible_lines
         self.scroll_offset = 0
         self._needs_more = False
 
-    def add(self, text: str, color: Tuple[int, int, int]) -> None:
+    def add(self, text: str, color: tuple[int, int, int]) -> None:
         """Add a message to the log.
 
         Args:
@@ -51,7 +49,7 @@ class MessageLog:
         if self.scroll_offset == 0 and len(self.messages) > self.visible_lines:
             self._needs_more = True
 
-    def get_visible_messages(self) -> List[Message]:
+    def get_visible_messages(self) -> list[Message]:
         """Get the currently visible messages.
 
         Returns:

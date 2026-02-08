@@ -307,7 +307,7 @@ function drl.GetDisassembleId( it )
 	else
 		local mods = it:get_mod_ids()
 		if #mods > 0 then
-			modlist = mods 
+			modlist = mods
 		end
 	end
 	return table.random_pick( modlist )
@@ -321,14 +321,14 @@ function drl.GetResultId()
 	local boss1dead = won
 	local boss2dead = kills.get("jc") > 0 or kills.get("apostle") > 0
 
-	if won then 
+	if won then
 		result = "win"
 		if boss2dead and not dead then
 			result = "final"
 		elseif boss1dead and dead then
 			result = "sacrifice"
 		end
-	elseif not dead then 
+	elseif not dead then
 		result = "win"
 	elseif nuked then
 		result = "nuke"
@@ -360,7 +360,7 @@ function drl.GetResultDescription( result, highscore )
 		if killer then
 			if not highscore then
 				if player.killedmelee then
-					killed_by = killer.kill_desc_melee 
+					killed_by = killer.kill_desc_melee
 				else
 					killed_by = killer.kill_desc
 				end
@@ -607,7 +607,7 @@ function drl.OnCreateEpisode()
 		if (not level_proto.canGenerate) or level_proto.canGenerate() then
 			local index = core.resolve_range(level_proto.level)
 			local from  = player.episode[index]
-			table.insert( player.episode, { 
+			table.insert( player.episode, {
 				script = level_proto.id,
 				style  = from.style,
 				danger = from.danger,
@@ -653,7 +653,7 @@ Major changes since last version (see {yversion.txt} for full list)
 {R  * tons of UI and UX changes, a lot new visual effects!
   * new L4 special levels by brisbang, two new environment fluids!
   * enrage mechanic, infighting, more nightmare variants, tons little stuff!
-  
+
 {B facebook.com/ChaosForge  x.com/chaosforge_org  discord.gg/jupiterhell}
                                        Press <{y{$input_ok}}> to continue...}
 ]]
@@ -743,7 +743,7 @@ end
 function drl.get_special_item( pname )
 	if DIFFICULTY > 3 then return nil end
 	local name = string.gsub( string.lower( pname or "" ), " ", "_" )
-	local matches = 
+	local matches =
 	{
 		malek             = "umarmor",
 		malek_deneith     = "umarmor",
@@ -764,7 +764,7 @@ function drl.get_special_item( pname )
 	if matches[ name ] or DIFFICULTY > 2 then
 		return matches[ name ]
 	end
-	matches = 
+	matches =
 	{
 		alan_shaefer      = "uminigun",
 		diablo            = "ubutcher",
@@ -817,7 +817,7 @@ function drl.OnGenerate()
 	local choice = weight_table.new()
 	for _,g in ipairs(generators) do
 		if dlevel >= g.min_dlevel and DIFFICULTY >= g.min_diff then
-			local weight = core.ranged_table( g.weight, dlevel ) 
+			local weight = core.ranged_table( g.weight, dlevel )
 			choice:add( g, weight )
 		end
 	end
@@ -891,4 +891,3 @@ drl.help = {
 	{ "disclaim", "Disclaimer" },
 	{ "credits", "Credits" },
 }
-

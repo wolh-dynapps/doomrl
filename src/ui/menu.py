@@ -3,14 +3,13 @@
 Includes main menu, name entry, and generic menu utilities.
 """
 
-from typing import List, Optional, Callable
-from src.engine.constants import LIGHTRED, WHITE, LIGHTGRAY
+from collections.abc import Callable
 
 
 class MenuItem:
     """A single menu item."""
 
-    def __init__(self, text: str, action: Optional[Callable] = None, enabled: bool = True):
+    def __init__(self, text: str, action: Callable | None = None, enabled: bool = True):
         """Create a menu item.
 
         Args:
@@ -26,7 +25,7 @@ class MenuItem:
 class Menu:
     """Generic menu with selection and navigation."""
 
-    def __init__(self, title: str, items: List[MenuItem]):
+    def __init__(self, title: str, items: list[MenuItem]):
         """Initialize menu.
 
         Args:
@@ -90,7 +89,7 @@ class Menu:
 
             attempts += 1
 
-    def select_current(self) -> Optional[Callable]:
+    def select_current(self) -> Callable | None:
         """Get the action for the currently selected item.
 
         Returns:
@@ -101,7 +100,7 @@ class Menu:
 
         return None
 
-    def get_selected_item(self) -> Optional[MenuItem]:
+    def get_selected_item(self) -> MenuItem | None:
         """Get the currently selected menu item.
 
         Returns:
@@ -126,7 +125,7 @@ class MainMenu(Menu):
 
         super().__init__("DoomRL", items)
 
-    def get_ascii_art(self) -> List[str]:
+    def get_ascii_art(self) -> list[str]:
         """Get DoomRL ASCII art title.
 
         Returns:
@@ -165,7 +164,7 @@ class NameEntry:
         if len(self.name) >= self.MAX_NAME_LENGTH:
             return False
 
-        self.name = self.name[:self.cursor_pos] + char + self.name[self.cursor_pos:]
+        self.name = self.name[: self.cursor_pos] + char + self.name[self.cursor_pos :]
         self.cursor_pos += 1
         return True
 
@@ -178,7 +177,7 @@ class NameEntry:
         if self.cursor_pos == 0:
             return False
 
-        self.name = self.name[:self.cursor_pos - 1] + self.name[self.cursor_pos:]
+        self.name = self.name[: self.cursor_pos - 1] + self.name[self.cursor_pos :]
         self.cursor_pos -= 1
         return True
 
@@ -191,7 +190,7 @@ class NameEntry:
         if self.cursor_pos >= len(self.name):
             return False
 
-        self.name = self.name[:self.cursor_pos] + self.name[self.cursor_pos + 1:]
+        self.name = self.name[: self.cursor_pos] + self.name[self.cursor_pos + 1 :]
         return True
 
     def move_cursor_left(self) -> bool:

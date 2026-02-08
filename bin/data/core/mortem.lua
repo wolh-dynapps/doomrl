@@ -63,7 +63,7 @@ end
 
 function mortem.print_special_levels()
     player:mortem_print("  Levels generated : {!"..statistics.bonus_levels_count.."}")
-    player:mortem_print("  Levels visited   : {!"..statistics.bonus_levels_visited.."}") 
+    player:mortem_print("  Levels visited   : {!"..statistics.bonus_levels_visited.."}")
     player:mortem_print("  Levels completed : {!"..statistics.bonus_levels_completed.."}")
 end
 

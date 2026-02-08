@@ -161,4 +161,3 @@ GlobalHooks  := LevelHooks + [ Hook_OnEnterLevel, Hook_OnKill, Hook_OnExit, Hook
 ModuleHooks  := [ Hook_OnLoad ];
 
 end.
-

@@ -42,7 +42,7 @@ function item:add_mod( c, tech_bonus )
 	self.flags[ IF_MODIFIED ] = true
 	self:set_mod( c, self:get_mod(c) + 1 )
 	return true
-end	  
+end
 
 function item:clear_mods()
 	for c=string.byte("A"),string.byte("Z") do
@@ -182,7 +182,7 @@ function item:reset_resistances()
 		self.resist.plasma   = 0
 		self.resist.cold     = 0
 		self.resist.poison   = 0
-	end		
+	end
 end
 
 function item:get_lever_description( full, good )

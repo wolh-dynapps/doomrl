@@ -2,14 +2,14 @@ function drl.register_ranks()
 
 	register_requirement "kill_total"
 	{
-		progress = function( param ) 
+		progress = function( param )
 			if param and param ~= "" then
 				return player_data.count('player/kills/killbeing[@id="'..param..'"]')
 			else
 				return player_data.count('player/kills')
 			end
 		end,
-		description = function( amount, param ) 
+		description = function( amount, param )
 			if param and param ~= "" then
 				return "kill {!"..amount.."} "..core.being_plural( param, amount )
 			else
@@ -20,14 +20,14 @@ function drl.register_ranks()
 
 	register_requirement "kill_melee"
 	{
-		progress = function( param ) 
+		progress = function( param )
 			if param and param ~= "" then
 				return player_data.count('player/kills/killbeing[@id="'..param..'"]/killtype[@id="weapon-melee"]')
 			else
 				return player_data.count('player/kills/killtype[@id="weapon-melee"]')
 			end
 		end,
-		description = function( amount, param ) 
+		description = function( amount, param )
 			if param and param ~= "" then
 				return "kill {!"..amount.."} "..core.being_plural( param, amount ).." in melee"
 			else
@@ -38,14 +38,14 @@ function drl.register_ranks()
 
 	register_requirement "kill_pistol"
 	{
-		progress = function( param ) 
+		progress = function( param )
 			if param and param ~= "" then
 				return player_data.count('player/kills/killbeing[@id="'..param..'"]/killtype[@id="weapon-pistol"]')
 			else
 				return player_data.count('player/kills/killtype[@id="weapon-pistol"]')
 			end
 		end,
-		description = function( amount, param ) 
+		description = function( amount, param )
 			if param and param ~= "" then
 				return "kill {!"..amount.."} "..core.being_plural( param, amount ).." with a pistol"
 			else
@@ -56,7 +56,7 @@ function drl.register_ranks()
 
 	register_requirement "aquire_badges"
 	{
-		progress = function( param ) 
+		progress = function( param )
 			local result = 0
 			for k,v in ipairs( badges ) do
 				if v.level == param and player_data.get_counted( 'badges', 'badge', v.id ) > 0 then

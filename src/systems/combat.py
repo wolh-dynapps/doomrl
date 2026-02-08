@@ -1,16 +1,16 @@
 """Combat system - ranged, melee, and reload mechanics."""
 
 import random
-from typing import Optional, TYPE_CHECKING, Tuple, List
+from typing import TYPE_CHECKING, Optional
 
 if TYPE_CHECKING:
+    from ..engine.hooks import HookSystem
     from ..entities.being import Being
     from ..entities.item import Item
-    from ..engine.hooks import HookSystem
     from ..map.level import Level
 
-from ..engine.hooks import HookType
 from ..engine.constants import DamageType
+from ..engine.hooks import HookType
 from .damage import apply_damage
 
 
@@ -24,7 +24,7 @@ class CombatSystem:
     - Damage system for resolution
     """
 
-    def __init__(self, hooks: 'HookSystem', level: 'Level'):
+    def __init__(self, hooks: "HookSystem", level: "Level"):
         """
         Initialize combat system.
 
@@ -35,12 +35,7 @@ class CombatSystem:
         self.hooks = hooks
         self.level = level
 
-    def ranged_attack(
-        self,
-        attacker: 'Being',
-        target: 'Being',
-        weapon: 'Item'
-    ) -> bool:
+    def ranged_attack(self, attacker: "Being", target: "Being", weapon: "Item") -> bool:
         """
         Execute ranged attack with projectile.
 
@@ -98,11 +93,12 @@ class CombatSystem:
             raw_damage = weapon.roll_damage()
 
             # Apply damage
-            target_died = apply_damage(target, raw_damage, weapon.damage_type, attacker, self.hooks)
+            apply_damage(target, raw_damage, weapon.damage_type, attacker, self.hooks)
 
             # Check for explosion
             if weapon.radius > 0:
                 from .explosion import create_explosion
+
                 create_explosion(
                     center=target.position,
                     radius=weapon.radius,
@@ -110,7 +106,7 @@ class CombatSystem:
                     damage_type=weapon.damage_type,
                     source=attacker,
                     level=self.level,
-                    hooks=self.hooks
+                    hooks=self.hooks,
                 )
 
             # Dispatch ON_HIT_BEING hook
@@ -121,12 +117,7 @@ class CombatSystem:
 
         return hit
 
-    def melee_attack(
-        self,
-        attacker: 'Being',
-        target: 'Being',
-        weapon: Optional['Item'] = None
-    ) -> bool:
+    def melee_attack(self, attacker: "Being", target: "Being", weapon: Optional["Item"] = None) -> bool:
         """
         Execute melee attack.
 
@@ -174,6 +165,7 @@ class CombatSystem:
         if hit:
             # Roll damage
             from ..entities.item import DiceRoll
+
             dice = DiceRoll.parse(damage_dice)
             raw_damage = dice.roll()
 
@@ -181,18 +173,14 @@ class CombatSystem:
             raw_damage += attacker.strength
 
             # Apply damage
-            target_died = apply_damage(target, raw_damage, damage_type, attacker, self.hooks)
+            apply_damage(target, raw_damage, damage_type, attacker, self.hooks)
 
             # Dispatch ON_HIT_BEING hook
             self.hooks.dispatch(HookType.ON_HIT_BEING, attacker, target=target, weapon=weapon)
 
         return hit
 
-    def reload_weapon(
-        self,
-        being: 'Being',
-        weapon: 'Item'
-    ) -> bool:
+    def reload_weapon(self, being: "Being", weapon: "Item") -> bool:
         """
         Reload weapon from inventory ammo.
 
@@ -249,12 +237,7 @@ class CombatSystem:
 
         return True
 
-    def get_line_of_sight(
-        self,
-        start: Tuple[int, int],
-        end: Tuple[int, int],
-        level: 'Level'
-    ) -> bool:
+    def get_line_of_sight(self, start: tuple[int, int], end: tuple[int, int], level: "Level") -> bool:
         """
         Check line of sight between two positions.
 
@@ -272,17 +255,9 @@ class CombatSystem:
         line_cells = self.get_line_cells(start, end)
 
         # Check each cell (except start and end)
-        for x, y in line_cells[1:-1]:
-            if not level.transparent[x, y]:
-                return False  # Blocked by opaque cell
+        return all(level.transparent[x, y] for x, y in line_cells[1:-1])
 
-        return True
-
-    def get_line_cells(
-        self,
-        start: Tuple[int, int],
-        end: Tuple[int, int]
-    ) -> List[Tuple[int, int]]:
+    def get_line_cells(self, start: tuple[int, int], end: tuple[int, int]) -> list[tuple[int, int]]:
         """
         Get all cells along Bresenham line.
 

@@ -1,6 +1,6 @@
 """Game state machine managing high-level game flow."""
 
-from statemachine import StateMachine, State
+from statemachine import State, StateMachine
 
 
 class GameStateMachine(StateMachine):

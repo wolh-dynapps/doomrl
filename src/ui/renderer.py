@@ -1,11 +1,12 @@
 """Console renderer using tcod."""
 
-from typing import Tuple, TYPE_CHECKING
+from typing import TYPE_CHECKING
+
 import tcod.console
 
 if TYPE_CHECKING:
-    from ..map.level import Level
     from ..entities.player import Player
+    from ..map.level import Level
 
 
 class Renderer:
@@ -29,12 +30,12 @@ class Renderer:
 
     def render_all(
         self,
-        level: 'Level',
-        player: 'Player',
+        level: "Level",
+        player: "Player",
         map_x: int = 0,
         map_y: int = 0,
         map_width: int = 80,
-        map_height: int = 22
+        map_height: int = 22,
     ) -> None:
         """
         Render everything: map, items, beings.
@@ -52,12 +53,7 @@ class Renderer:
         self.render_beings(level, player, map_x, map_y)
 
     def render_map(
-        self,
-        level: 'Level',
-        offset_x: int = 0,
-        offset_y: int = 0,
-        width: int = 80,
-        height: int = 22
+        self, level: "Level", offset_x: int = 0, offset_y: int = 0, width: int = 80, height: int = 22
     ) -> None:
         """
         Render map cells with FOV-based visibility.
@@ -86,21 +82,9 @@ class Renderer:
                     # Black - unexplored
                     continue
 
-                self.console.print(
-                    x + offset_x,
-                    y + offset_y,
-                    cell.char,
-                    fg=fg,
-                    bg=bg
-                )
+                self.console.print(x + offset_x, y + offset_y, cell.char, fg=fg, bg=bg)
 
-    def render_beings(
-        self,
-        level: 'Level',
-        player: 'Player',
-        offset_x: int = 0,
-        offset_y: int = 0
-    ) -> None:
+    def render_beings(self, level: "Level", player: "Player", offset_x: int = 0, offset_y: int = 0) -> None:
         """
         Render beings (monsters and player).
 
@@ -119,28 +103,13 @@ class Renderer:
                 continue  # Render player last
 
             if level.visible[being.x, being.y]:
-                self.console.print(
-                    being.x + offset_x,
-                    being.y + offset_y,
-                    being.sprite_char,
-                    fg=being.sprite_color
-                )
+                self.console.print(being.x + offset_x, being.y + offset_y, being.sprite_char, fg=being.sprite_color)
 
         # Render player last (on top)
         if level.visible[player.x, player.y]:
-            self.console.print(
-                player.x + offset_x,
-                player.y + offset_y,
-                player.sprite_char,
-                fg=player.sprite_color
-            )
+            self.console.print(player.x + offset_x, player.y + offset_y, player.sprite_char, fg=player.sprite_color)
 
-    def render_items(
-        self,
-        level: 'Level',
-        offset_x: int = 0,
-        offset_y: int = 0
-    ) -> None:
+    def render_items(self, level: "Level", offset_x: int = 0, offset_y: int = 0) -> None:
         """
         Render items on the ground.
 
@@ -154,15 +123,10 @@ class Renderer:
 
         for item in level.items:
             if level.visible[item.x, item.y]:
-                self.console.print(
-                    item.x + offset_x,
-                    item.y + offset_y,
-                    item.sprite_char,
-                    fg=item.sprite_color
-                )
+                self.console.print(item.x + offset_x, item.y + offset_y, item.sprite_char, fg=item.sprite_color)
 
     @staticmethod
-    def dim_color(color: Tuple[int, int, int]) -> Tuple[int, int, int]:
+    def dim_color(color: tuple[int, int, int]) -> tuple[int, int, int]:
         """
         Dim a color by halving RGB values.
 

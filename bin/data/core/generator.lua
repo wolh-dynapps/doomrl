@@ -56,7 +56,7 @@ function generator.scatter_cross(scatter_area,good,fill,count)
 	if type(fill) == "string" then fill = cells[fill].nid end
 	for _ = 1, count do
 		local c = scatter_area:random_coord()
-		if level:get_cell(c) == good and level:cross_around( c, good ) == 4 then 
+		if level:get_cell(c) == good and level:cross_around( c, good ) == 4 then
 			level:set_cell(c, fill)
 		end
 	end
@@ -69,7 +69,7 @@ function generator.scatter_cross_item(scatter_area,good,item_id,count)
 	end
 
 	local function drop( id )
-		local attempts = 10 
+		local attempts = 10
 		repeat
 			local c = level:random_empty_coord( { EF_NOITEMS, EF_NOBEINGS, EF_NOSTAIRS, EF_NOBLOCK, EF_NOHARM, EF_NOLIQUID }, good, scatter_area )
 			if c then
@@ -78,7 +78,7 @@ function generator.scatter_cross_item(scatter_area,good,item_id,count)
 					level:drop_item( id, c, true )
 					return true
 				end
-			end	
+			end
 			attempts = attempts - 1
 		until attempts == 0
 		return false
@@ -102,7 +102,7 @@ end
 function generator.transmute_style( from, to, fstyle, tstyle, ar )
 	local a    = ar or area.FULL
 	local from = cells[from].nid
-	for c in a() do 
+	for c in a() do
 		if level.map[ c ] == from and level:get_raw_style( c ) == fstyle then
 			level.map[ c ] = to
 			if tstyle then
@@ -116,7 +116,7 @@ function generator.transmute_to_object( from, object, ar, floor )
 	local a     = ar or area.FULL
 	local from  = cells[from].nid
 	local floor = floor or generator.styles[ level.style ].floor
-	for c in a() do 
+	for c in a() do
 		if level.map[ c ] == from then
 			level.map[ c ] = floor
 			level:drop_item_ext( object, c )
@@ -136,7 +136,7 @@ function generator.roll_pair( list )
 	if #list < 2 then return list[1] end
 	local roll1 = math.random( #list )
 	local roll2
-	repeat 
+	repeat
 		roll2 = math.random( #list )
 	until roll2 ~= roll1
 	return list[roll1], list[roll2]
@@ -152,13 +152,13 @@ function generator.place_dungen_tile( code, tile_object, tile_pos )
 		assert( tile_entry, "Character in map not defined -> "..char)
 		if type(tile_entry) ~= "number" then
 			local p = tile_pos + c - coord.UNIT
-			if tile_entry.being then 
+			if tile_entry.being then
 				local b = level:drop_being_ext( tile_entry.being, p )
 				if b and tile_entry.armor then
 					b.eq.armor = tile_entry.armor
 				end
 			end
-			if tile_entry.item  then 
+			if tile_entry.item  then
 				local it = level:drop_item_ext( tile_entry.item, p )
 				if it and tile_entry.add then
 					it:add( item.new( tile_entry.add ) )
@@ -272,7 +272,7 @@ function generator.safe_empty_coord( a )
 	if not result then
 		result = level:random_empty_coord({ EF_NOBEINGS, EF_NOITEMS, EF_NOBLOCK, EF_NOSPAWN }, a )
 	end
-	if not result and a then 
+	if not result and a then
 		return generator.safe_empty_coord()
 	end
 	return result
@@ -437,7 +437,7 @@ function generator.create_room_list( list )
 	local room_list = generator.read_room_list()
 	local list = list or {}
 	for _,room in ipairs( room_list ) do
-		generator.add_room( list, room )	
+		generator.add_room( list, room )
 	end
 	return list
 end
@@ -488,7 +488,7 @@ function generator.handle_rooms( room_list, settings )
 			end
 		end
 	end
-	if choice:size() == 0 then 
+	if choice:size() == 0 then
 		core.log("generator.handle_rooms() > no rooms available for generation")
 		return
 	end
@@ -511,7 +511,7 @@ function generator.roll_event( weights )
 	local lvl = level.danger_level
 	local choice = weight_table.new()
 	for _,e in ipairs(events) do
-		if lvl >= e.min_dlevel and DIFFICULTY >= e.min_diff then 
+		if lvl >= e.min_dlevel and DIFFICULTY >= e.min_diff then
 			local weight = e.weight or 1
 			if type( weights ) == "table" then
 				weight = core.proto_weight( e, weights )
@@ -615,7 +615,7 @@ function generator.generate_nutiled_level( settings )
 	level:fill( wall_cell )
 	local larea = area( 1, 1, MAXX, MAXY )
 	local result = { area = larea:shrinked(1) }
-	local border = settings.border 
+	local border = settings.border
 	if border then
 		level:fill( floor_cell, larea:shrinked(1) )
 		result.area = larea:shrinked(border + 2)
@@ -767,10 +767,10 @@ function generator.generate_tiled_level( settings )
 
 	local door_positions = {}
 	local priority_doors = {}
-	
+
 	for c in area.coords( area.FULL_SHRINKED ) do
 		if level:get_cell( c ) == wall_cell
-		and level:around( c, door_cell ) == 0 
+		and level:around( c, door_cell ) == 0
 		and level:cross_around( c, wall_cell ) == 2
 		and level:cross_around( c, floor_cell ) == 2
 		then
@@ -837,7 +837,7 @@ function generator.generate_archi_level( settings )
 
 	local blocks = data.blocks
 	local bsize  = data.size
-	local shift  = data.shift 
+	local shift  = data.shift
 	if not blocks then
 		blocks = coord( math.floor( (MAXX-1) / (bsize.x-1) ), math.floor( (MAXY-1) / (bsize.y-1) ) )
 	end
@@ -895,7 +895,7 @@ function generator.generate_archi_level( settings )
 	end
 
 	if data.restore_edges then
-		for c in area.edges( result ) do 
+		for c in area.edges( result ) do
             level:set_cell( c, data.restore_edges )
         end
 	end
@@ -977,7 +977,7 @@ function generator.remove_needless_doors()
 		if wcaround > 2 then
 			level:set_cell( c, wall )
 		elseif wcaround == 2 then
-			if level:around( c, walls ) > 5 then 
+			if level:around( c, walls ) > 5 then
 				level:set_cell( c, floor )
 			end
 		end
@@ -1026,7 +1026,7 @@ end
 function generator.horiz_river( settings )
 	assert( settings )
 	assert( settings.cell )
-	local cell     = settings.cell 
+	local cell     = settings.cell
 	local rwidth   = settings.width or { 2, 4 }
 	local bridge   = settings.bridge
 
@@ -1049,7 +1049,7 @@ function generator.horiz_river( settings )
 		if bridge and bridge_ok( x, y ) and bridge_ok( x, y + width + 1 ) then
 			table.insert( bridges, coord( x, y ) )
 		end
-		if math.random(6) == 1 then 
+		if math.random(6) == 1 then
 			y = math.clamp( y + math.random(3) - 2, 3, MAXY - width - 2 )
 		end
 	end
@@ -1096,7 +1096,7 @@ end
 function generator.vert_river( settings )
 	assert( settings )
 	assert( settings.cell )
-	local cell     = settings.cell 
+	local cell     = settings.cell
 	local rwidth   = settings.width or { 2, 4 }
 	local position = settings.position
 	local bridge   = settings.bridge
@@ -1128,7 +1128,7 @@ function generator.vert_river( settings )
 			if bridge and bridge_ok( x, y ) and bridge_ok( width+x+1, y ) then
 				table.insert( bridges, coord( x, y ) )
 			end
-			if math.random(3) == 1 then 
+			if math.random(3) == 1 then
 				x = math.clamp( x + math.random(3) - 2, 3, MAXX - width - 3 )
 			end
 		end
@@ -1186,7 +1186,7 @@ end
 function generator.generate_rivers( settings )
 	assert( settings )
 	assert( settings.cell )
-	local cell          = settings.cell 
+	local cell          = settings.cell
 	local bridge        = settings.bridge
 	local allow_horiz   = not ( settings.vertical_only or false )
 	local allow_more    = not ( settings.no_extra      or false )
@@ -1199,23 +1199,23 @@ function generator.generate_rivers( settings )
 			cell         = cell,
 			width        = settings.width or {3,5},
 			bridge       = bridge,
-			bridge_range = settings.vert_bridge,	
-			bridge_extra = settings.bridge_extra or 0,	  
+			bridge_range = settings.vert_bridge,
+			bridge_extra = settings.bridge_extra or 0,
 		}
 
 		if allow_more and math.random(3) == 1 then
 			if math.random(4) == 1 then
 				rsettings.width = {2,4}
 				rsettings.position = {
-					8  + math.random(20), 
+					8  + math.random(20),
 					32 + math.random(16),
 					50 + math.random(20)
 				}
 			else
-				rsettings.position = { 
-					8  + math.random(22), 
+				rsettings.position = {
+					8  + math.random(22),
 					48 + math.random(22),
-				}	
+				}
 			end
 		end
 		generator.vert_river( rsettings )

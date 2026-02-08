@@ -17,4 +17,3 @@ for _,file in ipairs( help_files ) do
 end
 
 manual_file:close()
-

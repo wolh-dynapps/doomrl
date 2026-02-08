@@ -20,6 +20,3 @@ function parse_globals( global )
 		return "fields", "thing", string.lower(prop)
 	end
 end
-
-
-

@@ -1,35 +1,48 @@
 """Main game controller and entry point."""
 
+from __future__ import annotations
+
 import sys
 from pathlib import Path
-from typing import Optional
+from typing import TYPE_CHECKING
+
 import tcod
 import tcod.event
 
-from src.engine.state_machine import GameStateMachine
-from src.engine.hooks import HookSystem
-from src.engine.constants import (
-    SCREEN_WIDTH, SCREEN_HEIGHT, TITLE,
-    WHITE, BLACK, YELLOW, LIGHTGREEN, LIGHTRED, LIGHTGRAY,
-)
-from src.config.settings import load_settings
+if TYPE_CHECKING:
+    from src.ui.confirm import ConfirmationPrompt
+    from src.ui.targeting import TargetingSystem
+
 from src.config.keybindings import Keybindings
+from src.config.settings import load_settings
 from src.data.registry import DataRegistry
+from src.engine.constants import (
+    LIGHTGRAY,
+    LIGHTGREEN,
+    LIGHTRED,
+    SCREEN_HEIGHT,
+    SCREEN_WIDTH,
+    TITLE,
+    WHITE,
+    YELLOW,
+)
+from src.engine.hooks import HookSystem
+from src.engine.state_machine import GameStateMachine
 from src.entities.being import Being
 from src.entities.player import Player
 from src.map.level import Level
+from src.systems.ai import MonsterAI
 from src.systems.combat import CombatSystem
-from src.systems.scheduler import TurnScheduler
 from src.systems.inventory import InventorySystem
 from src.systems.level_manager import LevelManager
-from src.systems.ai import MonsterAI
-from src.systems.save_load import SaveSystem
 from src.systems.mortem import MortemGenerator
-from src.ui.input_handler import InputHandler, InputMode, CommandType, GameCommand
-from src.ui.renderer import Renderer
-from src.ui.messages import MessageLog
+from src.systems.save_load import SaveSystem
+from src.systems.scheduler import TurnScheduler
 from src.ui.hud import HUD
+from src.ui.input_handler import CommandType, InputHandler, InputMode
 from src.ui.menu import MainMenu, NameEntry
+from src.ui.messages import MessageLog
+from src.ui.renderer import Renderer
 
 
 class Game:
@@ -48,10 +61,10 @@ class Game:
 
         # Data
         self.registry = DataRegistry()
-        self.registry.load_all(Path('data'))
+        self.registry.load_all(Path("data"))
 
         # UI components
-        self.keybindings = Keybindings(Path('data/keybindings.yaml'))
+        self.keybindings = Keybindings(Path("data/keybindings.yaml"))
         self.input_handler = InputHandler(self.keybindings)
         self.message_log = MessageLog(visible_lines=3)
         self.hud = HUD()
@@ -59,23 +72,23 @@ class Game:
         self.name_entry = NameEntry()
 
         # Game state
-        self.player: Optional[Player] = None
-        self.level: Optional[Level] = None
-        self.combat: Optional[CombatSystem] = None
-        self.scheduler: Optional[TurnScheduler] = None
+        self.player: Player | None = None
+        self.level: Level | None = None
+        self.combat: CombatSystem | None = None
+        self.scheduler: TurnScheduler | None = None
         self.inventory_system = InventorySystem()
         self.level_manager = LevelManager(registry=self.registry, hooks=self.hooks)
-        self.ai: Optional[MonsterAI] = None
+        self.ai: MonsterAI | None = None
         self.save_system = SaveSystem()
         self.mortem_generator = MortemGenerator()
         self.turn_count: int = 0
-        self.last_killer: Optional[Being] = None  # Track killer for mortem
+        self.last_killer: Being | None = None  # Track killer for mortem
 
         # UI state
         self.game_state: str = "menu"  # menu, name_entry, playing, inventory, targeting, finished
-        self.targeting: Optional['TargetingSystem'] = None
-        self.confirmation: Optional['ConfirmationPrompt'] = None
-        self.mortem_text: Optional[str] = None
+        self.targeting: TargetingSystem | None = None
+        self.confirmation: ConfirmationPrompt | None = None
+        self.mortem_text: str | None = None
         self.mortem_scroll: int = 0
 
         # Initialize tcod context
@@ -105,7 +118,8 @@ class Game:
                 try:
                     return tcod.tileset.load_tilesheet(
                         str(font_path),
-                        columns=16, rows=16,
+                        columns=16,
+                        rows=16,
                         charmap=tcod.tileset.CHARMAP_CP437,
                     )
                 except Exception:
@@ -116,7 +130,8 @@ class Game:
             try:
                 return tcod.tileset.load_tilesheet(
                     str(default_font),
-                    columns=16, rows=16,
+                    columns=16,
+                    rows=16,
                     charmap=tcod.tileset.CHARMAP_CP437,
                 )
             except Exception:
@@ -132,7 +147,9 @@ class Game:
             if Path(font_path).exists():
                 try:
                     return tcod.tileset.load_truetype_font(
-                        font_path, tile_width=10, tile_height=16,
+                        font_path,
+                        tile_width=10,
+                        tile_height=16,
                     )
                 except Exception:
                     continue
@@ -146,7 +163,7 @@ class Game:
 
         try:
             self._game_loop()
-        except Exception as e:
+        except Exception:
             # Crash recovery: save game state before re-raising
             if self.player is not None and self.level is not None:
                 try:
@@ -218,8 +235,11 @@ class Game:
         art = self.main_menu.get_ascii_art()
         for i, line in enumerate(art):
             self.console.print(
-                SCREEN_WIDTH // 2, 3 + i, line,
-                fg=LIGHTRED, alignment=tcod.libtcodpy.CENTER,
+                SCREEN_WIDTH // 2,
+                3 + i,
+                line,
+                fg=LIGHTRED,
+                alignment=tcod.libtcodpy.CENTER,
             )
 
         # Menu items with dynamic "Continue" option
@@ -233,8 +253,11 @@ class Game:
         for i, text in enumerate(menu_items):
             color = YELLOW if i == self.main_menu.selected_index else LIGHTGRAY
             self.console.print(
-                SCREEN_WIDTH // 2, 12 + i * 2, text,
-                fg=color, alignment=tcod.libtcodpy.CENTER,
+                SCREEN_WIDTH // 2,
+                12 + i * 2,
+                text,
+                fg=color,
+                alignment=tcod.libtcodpy.CENTER,
             )
 
     def _get_menu_items(self) -> list:
@@ -298,23 +321,35 @@ class Game:
     def _render_name_entry(self):
         """Render name entry screen."""
         self.console.print(
-            SCREEN_WIDTH // 2, 8, "Enter your name, Marine:",
-            fg=WHITE, alignment=tcod.libtcodpy.CENTER,
+            SCREEN_WIDTH // 2,
+            8,
+            "Enter your name, Marine:",
+            fg=WHITE,
+            alignment=tcod.libtcodpy.CENTER,
         )
 
         name_display = self.name_entry.name + "_"
         self.console.print(
-            SCREEN_WIDTH // 2, 12, name_display,
-            fg=YELLOW, alignment=tcod.libtcodpy.CENTER,
+            SCREEN_WIDTH // 2,
+            12,
+            name_display,
+            fg=YELLOW,
+            alignment=tcod.libtcodpy.CENTER,
         )
 
         self.console.print(
-            SCREEN_WIDTH // 2, 16, "Press ENTER to confirm, ESC to cancel",
-            fg=LIGHTGRAY, alignment=tcod.libtcodpy.CENTER,
+            SCREEN_WIDTH // 2,
+            16,
+            "Press ENTER to confirm, ESC to cancel",
+            fg=LIGHTGRAY,
+            alignment=tcod.libtcodpy.CENTER,
         )
 
     def _handle_name_entry_input(self, event: tcod.event.Event):
         """Handle name entry input."""
+        if not isinstance(event, tcod.event.KeyDown):
+            return
+
         self.input_handler.set_mode(InputMode.NAME_ENTRY)
         cmd = self.input_handler.handle_event(event)
 
@@ -335,9 +370,9 @@ class Game:
     def _start_new_game(self, player_name: str):
         """Start a new game with the given player name."""
         self.player = Player(
-            prototype_id='player',
+            prototype_id="player",
             name=player_name,
-            sprite_char='@',
+            sprite_char="@",
             sprite_color=WHITE,
             hp=50,
             max_hp=50,
@@ -377,7 +412,7 @@ class Game:
 
         # Render messages at row 0
         visible_msgs = self.message_log.get_visible_messages()
-        for i, msg in enumerate(visible_msgs[-1:]):  # Show latest message on row 0
+        for msg in visible_msgs[-1:]:  # Show latest message on row 0
             self.console.print(0, 0, msg.text, fg=msg.color)
 
         # Render HUD at bottom 2 rows
@@ -449,6 +484,7 @@ class Game:
             player_acted = self._handle_stairs()
         elif cmd.type == CommandType.MAIN_MENU:
             from src.ui.confirm import ConfirmationPrompt
+
             self.confirmation = ConfirmationPrompt("Save and quit? [y/n]")
             self.confirmation.callback = self._save_and_quit
 
@@ -475,19 +511,13 @@ class Game:
         if target is not None and target is not self.player and not target.dead:
             if self.combat:
                 weapon = self.player.get_equipped_weapon()
-                if weapon and weapon.item_type.name == 'MELEE':
+                if weapon and weapon.item_type.name == "MELEE":
                     self.combat.melee_attack(self.player, target, weapon)
                 else:
                     self.combat.melee_attack(self.player, target)
-                self.message_log.add(
-                    f"You attack the {target.name}!",
-                    LIGHTRED
-                )
+                self.message_log.add(f"You attack the {target.name}!", LIGHTRED)
                 if target.dead:
-                    self.message_log.add(
-                        f"The {target.name} dies!",
-                        LIGHTGREEN
-                    )
+                    self.message_log.add(f"The {target.name} dies!", LIGHTGREEN)
                     self.level.remove_being(target)
                     if self.scheduler:
                         self.scheduler.remove_being(target)
@@ -495,8 +525,8 @@ class Game:
 
         # Check for closed door — open it
         cell = self.level.get_cell(nx, ny)
-        if cell.cell_type == 'door':
-            self.level.set_cell(nx, ny, 'open_door')
+        if cell.cell_type == "door":
+            self.level.set_cell(nx, ny, "open_door")
             self.level.rebuild_arrays()
             self.message_log.add("You open the door.", LIGHTGRAY)
             return True
@@ -528,10 +558,7 @@ class Game:
 
         success = self.combat.reload_weapon(self.player, weapon)
         if success:
-            self.message_log.add(
-                f"You reload the {weapon.name}. [{weapon.ammo_current}/{weapon.ammo_max}]",
-                LIGHTGRAY
-            )
+            self.message_log.add(f"You reload the {weapon.name}. [{weapon.ammo_current}/{weapon.ammo_max}]", LIGHTGRAY)
             return True
         else:
             self.message_log.add("No ammo available.", LIGHTGRAY)
@@ -622,25 +649,20 @@ class Game:
         """Handle player death."""
         self.last_killer = killer
         killer_name = killer.name if killer else "unknown"
-        self.message_log.add(
-            f"You were killed by a {killer_name}!",
-            LIGHTRED
-        )
+        self.message_log.add(f"You were killed by a {killer_name}!", LIGHTRED)
 
         # Generate mortem
         if self.player:
-            cause = self.mortem_generator.generate_cause_of_death(
-                self.player, killer
-            )
+            cause = self.mortem_generator.generate_cause_of_death(self.player, killer)
             self.mortem_text = self.mortem_generator.generate_mortem(
-                self.player, cause, killer,
+                self.player,
+                cause,
+                killer,
                 self.level_manager.current_level_number,
                 self.turn_count,
             )
             # Save mortem to file
-            self.mortem_generator.save_mortem_file(
-                self.mortem_text, self.player.name
-            )
+            self.mortem_generator.save_mortem_file(self.mortem_text, self.player.name)
             # Delete save file on death (permadeath)
             self.save_system.delete_save()
 
@@ -657,22 +679,19 @@ class Game:
     def _get_game_state(self) -> dict:
         """Serialize complete game state for saving."""
         state = {
-            'version': '1.0.0',
-            'turn_count': self.turn_count,
-            'level_number': self.level_manager.current_level_number,
+            "version": "1.0.0",
+            "turn_count": self.turn_count,
+            "level_number": self.level_manager.current_level_number,
         }
 
         if self.player:
-            state['player'] = SaveSystem.serialize_player(self.player)
+            state["player"] = SaveSystem.serialize_player(self.player)
 
         if self.level:
-            state['level'] = SaveSystem.serialize_level(self.level)
+            state["level"] = SaveSystem.serialize_level(self.level)
 
         # Save recent messages for continuity
-        state['messages'] = [
-            {'text': m.text, 'color': list(m.color)}
-            for m in self.message_log.messages[-20:]
-        ]
+        state["messages"] = [{"text": m.text, "color": list(m.color)} for m in self.message_log.messages[-20:]]
 
         return state
 
@@ -693,14 +712,14 @@ class Game:
     def _restore_game_state(self, data: dict):
         """Restore full game state from save data."""
         # Restore player
-        if 'player' in data:
-            self.player = SaveSystem.deserialize_player(data['player'])
+        if "player" in data:
+            self.player = SaveSystem.deserialize_player(data["player"])
         else:
             return  # Can't restore without player
 
         # Restore level
-        if 'level' in data:
-            self.level = SaveSystem.deserialize_level(data['level'])
+        if "level" in data:
+            self.level = SaveSystem.deserialize_level(data["level"])
             # Add player back to level
             px, py = self.player.position
             self.level.add_being(self.player, px, py)
@@ -709,10 +728,10 @@ class Game:
 
         # Restore level manager state
         self.level_manager.current_level = self.level
-        self.level_manager.current_level_number = data.get('level_number', 1)
+        self.level_manager.current_level_number = data.get("level_number", 1)
 
         # Restore turn count
-        self.turn_count = data.get('turn_count', 0)
+        self.turn_count = data.get("turn_count", 0)
 
         # Create subsystems that need the level
         self.combat = CombatSystem(self.hooks, self.level)
@@ -722,10 +741,10 @@ class Game:
 
         # Restore messages
         self.message_log = MessageLog(visible_lines=3)
-        for msg_data in data.get('messages', []):
+        for msg_data in data.get("messages", []):
             self.message_log.add(
-                msg_data['text'],
-                tuple(msg_data['color']),
+                msg_data["text"],
+                tuple(msg_data["color"]),
             )
         self.message_log.add("Game loaded.", LIGHTGREEN)
 
@@ -744,6 +763,7 @@ class Game:
             return
 
         from src.ui.targeting import TargetingSystem
+
         self.targeting = TargetingSystem()
         self.targeting.start_targeting(self.player, self.level)
 
@@ -800,6 +820,7 @@ class Game:
             return
 
         from src.ui.inventory_screen import InventoryScreen
+
         screen = InventoryScreen(self.player)
         screen.render(self.console)
 
@@ -836,9 +857,11 @@ class Game:
             return
 
         self.console.print(
-            SCREEN_WIDTH // 2, SCREEN_HEIGHT - 1,
+            SCREEN_WIDTH // 2,
+            SCREEN_HEIGHT - 1,
             self.confirmation.message,
-            fg=YELLOW, alignment=tcod.libtcodpy.CENTER,
+            fg=YELLOW,
+            alignment=tcod.libtcodpy.CENTER,
         )
 
     def _handle_confirmation_input(self, event: tcod.event.Event):
@@ -863,7 +886,7 @@ class Game:
         """Render game over / mortem screen."""
         if self.mortem_text:
             # Render mortem with scrolling
-            lines = self.mortem_text.split('\n')
+            lines = self.mortem_text.split("\n")
             max_visible = SCREEN_HEIGHT - 2  # Leave room for scroll hint
             start = self.mortem_scroll
             end = start + max_visible
@@ -875,31 +898,43 @@ class Game:
             # Scroll indicator
             if end < len(lines):
                 self.console.print(
-                    SCREEN_WIDTH // 2, SCREEN_HEIGHT - 1,
+                    SCREEN_WIDTH // 2,
+                    SCREEN_HEIGHT - 1,
                     "-- press SPACE for more, any other key for menu --",
-                    fg=YELLOW, alignment=tcod.libtcodpy.CENTER,
+                    fg=YELLOW,
+                    alignment=tcod.libtcodpy.CENTER,
                 )
             else:
                 self.console.print(
-                    SCREEN_WIDTH // 2, SCREEN_HEIGHT - 1,
+                    SCREEN_WIDTH // 2,
+                    SCREEN_HEIGHT - 1,
                     "-- press any key to return to menu --",
-                    fg=LIGHTGRAY, alignment=tcod.libtcodpy.CENTER,
+                    fg=LIGHTGRAY,
+                    alignment=tcod.libtcodpy.CENTER,
                 )
         else:
             # Simple game over (no mortem available)
             self.console.print(
-                SCREEN_WIDTH // 2, 8, "GAME OVER",
-                fg=LIGHTRED, alignment=tcod.libtcodpy.CENTER,
+                SCREEN_WIDTH // 2,
+                8,
+                "GAME OVER",
+                fg=LIGHTRED,
+                alignment=tcod.libtcodpy.CENTER,
             )
             if self.player:
                 self.console.print(
-                    SCREEN_WIDTH // 2, 12,
+                    SCREEN_WIDTH // 2,
+                    12,
                     f"{self.player.name} died on level {self.level_manager.current_level_number}",
-                    fg=WHITE, alignment=tcod.libtcodpy.CENTER,
+                    fg=WHITE,
+                    alignment=tcod.libtcodpy.CENTER,
                 )
             self.console.print(
-                SCREEN_WIDTH // 2, 18, "Press any key to return to menu",
-                fg=LIGHTGRAY, alignment=tcod.libtcodpy.CENTER,
+                SCREEN_WIDTH // 2,
+                18,
+                "Press any key to return to menu",
+                fg=LIGHTGRAY,
+                alignment=tcod.libtcodpy.CENTER,
             )
 
     def _handle_finished_input(self, event: tcod.event.Event):
@@ -908,13 +943,12 @@ class Game:
             return
 
         if self.mortem_text:
-            lines = self.mortem_text.split('\n')
+            lines = self.mortem_text.split("\n")
             max_visible = SCREEN_HEIGHT - 2
             # Space scrolls down
-            if event.sym == tcod.event.KeySym.SPACE:
-                if self.mortem_scroll + max_visible < len(lines):
-                    self.mortem_scroll += max_visible
-                    return
+            if event.sym == tcod.event.KeySym.SPACE and self.mortem_scroll + max_visible < len(lines):
+                self.mortem_scroll += max_visible
+                return
             # Any key at end of mortem returns to menu
         self._return_to_menu()
 
@@ -937,6 +971,7 @@ def main():
     except Exception as e:
         print(f"Fatal error: {e}", file=sys.stderr)
         import traceback
+
         traceback.print_exc()
         sys.exit(1)
 

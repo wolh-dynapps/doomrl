@@ -2,9 +2,9 @@
 
 from pathlib import Path
 
-from src.entities.player import Player
-from src.entities.being import Being
 from src.engine.constants import WHITE
+from src.entities.being import Being
+from src.entities.player import Player
 
 
 class TestGameFlow:
@@ -12,15 +12,22 @@ class TestGameFlow:
 
     def test_new_game_setup(self, registry, hooks):
         """New game creates a playable level with equipped player."""
-        from src.systems.level_manager import LevelManager
-        from src.systems.combat import CombatSystem
         from src.systems.ai import MonsterAI
+        from src.systems.combat import CombatSystem
+        from src.systems.level_manager import LevelManager
         from src.systems.scheduler import TurnScheduler
 
         player = Player(
-            prototype_id='player', name='FlowTest',
-            sprite_char='@', sprite_color=WHITE,
-            hp=50, max_hp=50, armor=0, to_hit=0, accuracy=0, speed=100,
+            prototype_id="player",
+            name="FlowTest",
+            sprite_char="@",
+            sprite_color=WHITE,
+            hp=50,
+            max_hp=50,
+            armor=0,
+            to_hit=0,
+            accuracy=0,
+            speed=100,
         )
 
         lm = LevelManager(registry=registry, hooks=hooks)
@@ -46,9 +53,12 @@ class TestGameFlow:
         from src.systems.level_manager import LevelManager
 
         player = Player(
-            prototype_id='player', name='DescentTest',
-            sprite_char='@', sprite_color=WHITE,
-            hp=50, max_hp=50,
+            prototype_id="player",
+            name="DescentTest",
+            sprite_char="@",
+            sprite_color=WHITE,
+            hp=50,
+            max_hp=50,
         )
         lm = LevelManager(registry=registry, hooks=hooks)
         level = lm.start_new_game(player)
@@ -70,17 +80,21 @@ class TestGameFlow:
     def test_bump_attack_flow(self, level_with_player):
         """Bumping into an enemy triggers melee without crash."""
         level, player, _ = level_with_player
-        from src.systems.combat import CombatSystem
         from src.engine.hooks import HookSystem
+        from src.systems.combat import CombatSystem
 
         combat = CombatSystem(HookSystem(), level)
 
         # Place enemy adjacent
         px, py = player.position
         enemy = Being(
-            prototype_id='dummy', name='dummy',
-            hp=10, max_hp=10, armor=0,
-            sprite_char='D', sprite_color=(255, 0, 0),
+            prototype_id="dummy",
+            name="dummy",
+            hp=10,
+            max_hp=10,
+            armor=0,
+            sprite_char="D",
+            sprite_color=(255, 0, 0),
         )
         level.add_being(enemy, px + 1, py)
 
@@ -93,23 +107,24 @@ class TestGameFlow:
     def test_save_load_roundtrip(self, level_with_player):
         """Complete save/load roundtrip preserves game state."""
         import shutil
+
         from src.systems.save_load import SaveSystem
 
         level, player, lm = level_with_player
-        player.kills = {'imp': 2}
+        player.kills = {"imp": 2}
         player.turns_played = 15
 
-        save_dir = Path('/tmp/doomrl_test_flow')
+        save_dir = Path("/tmp/doomrl_test_flow")
         ss = SaveSystem(save_dir=save_dir)
         try:
             # Build state
             state = {
-                'version': '1.0.0',
-                'player': ss.serialize_player(player),
-                'level': ss.serialize_level(level),
-                'level_number': lm.current_level_number,
-                'turn_count': 15,
-                'messages': [],
+                "version": "1.0.0",
+                "player": ss.serialize_player(player),
+                "level": ss.serialize_level(level),
+                "level_number": lm.current_level_number,
+                "turn_count": 15,
+                "messages": [],
             }
 
             # Save
@@ -122,12 +137,12 @@ class TestGameFlow:
             assert not ss.has_save()
 
             # Restore
-            restored_player = ss.deserialize_player(loaded['player'])
-            restored_level = ss.deserialize_level(loaded['level'])
+            restored_player = ss.deserialize_player(loaded["player"])
+            restored_level = ss.deserialize_level(loaded["level"])
 
             assert restored_player.name == player.name
             assert restored_player.hp == player.hp
-            assert restored_player.kills == {'imp': 2}
+            assert restored_player.kills == {"imp": 2}
             assert restored_level.width == level.width
         finally:
             shutil.rmtree(save_dir, ignore_errors=True)
@@ -138,26 +153,27 @@ class TestGameFlow:
 
         _, player, lm = level_with_player
         player.hp = 0
-        player.kills = {'former': 3}
+        player.kills = {"former": 3}
         player.turns_played = 100
 
         mg = MortemGenerator()
-        killer = Being(prototype_id='imp', name='imp', hp=10, max_hp=10)
+        killer = Being(prototype_id="imp", name="imp", hp=10, max_hp=10)
         cause = mg.generate_cause_of_death(player, killer)
         mortem = mg.generate_mortem(player, cause, killer, lm.current_level_number, 100)
 
         assert player.name in mortem
-        assert '-- Kills --' in mortem
-        assert '-- Equipment --' in mortem
+        assert "-- Kills --" in mortem
+        assert "-- Equipment --" in mortem
         score = mg.calculate_score(player)
         assert score > 0
 
     def test_render_playing_state(self, level_with_player):
         """Full playing state render (map + entities + HUD) without crash."""
         import tcod.console
-        from src.ui.renderer import Renderer
+
         from src.ui.hud import HUD
         from src.ui.messages import MessageLog
+        from src.ui.renderer import Renderer
 
         level, player, lm = level_with_player
 
@@ -172,7 +188,9 @@ class TestGameFlow:
         # Render HUD
         weapon = player.get_equipped_weapon()
         hud.update(
-            hp=player.hp, max_hp=player.max_hp, armor=0,
+            hp=player.hp,
+            max_hp=player.max_hp,
+            armor=0,
             weapon_name=weapon.name if weapon else "Fists",
             ammo=weapon.ammo_current if weapon else 0,
             max_ammo=weapon.ammo_max if weapon else 0,

@@ -1,11 +1,13 @@
 """Pydantic data models for YAML validation."""
 
-from typing import Dict, List, Optional, Union
+from typing import Union
+
 from pydantic import BaseModel, Field
 
 
 class NaturalWeaponData(BaseModel):
     """Natural weapon data for creatures without equipment."""
+
     damage: str = "1d3"
     damage_type: str = "melee"
     range: int = 1
@@ -17,6 +19,7 @@ class BeingData(BaseModel):
 
     Validates and normalizes data loaded from beings.yaml.
     """
+
     id: str
     name: str
     ascii: str = Field(min_length=1, max_length=1)
@@ -42,13 +45,13 @@ class BeingData(BaseModel):
     ai_type: str = "simple"
 
     # Weapon (can be item ID string or natural weapon data)
-    weapon: Optional[Union[str, NaturalWeaponData]] = None
+    weapon: Union[str, NaturalWeaponData] | None = None
 
     # Starting equipment
-    starting_ammo: Optional[List[Dict]] = None
+    starting_ammo: list[dict] | None = None
 
     # Resistances (damage type -> percentage)
-    resist: Optional[Dict[str, int]] = None
+    resist: dict[str, int] | None = None
 
     class Config:
         populate_by_name = True  # Allow both field name and alias
@@ -60,18 +63,19 @@ class ItemData(BaseModel):
 
     Validates and normalizes data loaded from items.yaml.
     """
+
     id: str
     name: str
     type: str  # ranged, melee, armor, ammo, consumable, boots
 
     # Rendering
-    ascii: str = Field(min_length=1, max_length=1, default=')')
+    ascii: str = Field(min_length=1, max_length=1, default=")")
     color: str = "lightgray"
 
     # Weapon properties
-    damage: Optional[str] = None
+    damage: str | None = None
     damage_type: str = Field(default="bullet", alias="damagetype")
-    ammo_type: Optional[str] = Field(default=None, alias="ammo_id")
+    ammo_type: str | None = Field(default=None, alias="ammo_id")
     ammo_max: int = Field(ge=0, default=0, alias="ammomax")
     accuracy: int = Field(default=0, alias="acc")
     fire_time: int = Field(ge=0, default=100, alias="shotcost")
@@ -82,10 +86,10 @@ class ItemData(BaseModel):
     # Armor properties
     armor_value: int = Field(ge=0, default=0, alias="armor")
     armor_durability: int = Field(ge=0, default=0, alias="durability")
-    protection: Optional[Dict[str, int]] = Field(default=None, alias="resist")
+    protection: dict[str, int] | None = Field(default=None, alias="resist")
 
     # Missile appearance
-    missile_char: str = Field(default='-', alias="misascii")
+    missile_char: str = Field(default="-", alias="misascii")
     missile_color: str = Field(default="white", alias="miscolor")
 
     # Description

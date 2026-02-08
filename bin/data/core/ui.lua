@@ -19,7 +19,7 @@ end
 ui.confirm = function( query )
 	local choice = {
 		header = query,
-		entries = { 
+		entries = {
 			{ name = "Cancel", value = 0, },
 			{ name = "Confirm", value = 1,},
 		},
@@ -31,7 +31,7 @@ end
 ui.query = function( query )
 	local choice = {
 		header = query,
-		entries = { 
+		entries = {
 			{ name = "Confirm", value = 1,},
 			{ name = "Cancel", value = 0, },
 		},
@@ -44,7 +44,7 @@ end
 ui.continue = function( query )
 	local choice = {
 		header = query,
-		entries = { 
+		entries = {
 			{ name = "Continue", value = 0, },
 		},
 		cancel = 0,

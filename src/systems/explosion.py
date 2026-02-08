@@ -1,11 +1,11 @@
 """Explosion and AOE damage system."""
 
 import math
-from typing import TYPE_CHECKING, Optional, List, Tuple
+from typing import TYPE_CHECKING, Optional
 
 if TYPE_CHECKING:
-    from ..entities.being import Being
     from ..engine.hooks import HookSystem
+    from ..entities.being import Being
     from ..map.level import Level
 
 from ..engine.constants import DamageType
@@ -14,14 +14,14 @@ from .damage import apply_damage
 
 
 def create_explosion(
-    center: Tuple[int, int],
+    center: tuple[int, int],
     radius: int,
     damage_dice: str,
     damage_type: DamageType,
-    source: Optional['Being'],
-    level: 'Level',
-    hooks: 'HookSystem'
-) -> List['Being']:
+    source: Optional["Being"],
+    level: "Level",
+    hooks: "HookSystem",
+) -> list["Being"]:
     """
     Create explosion with AOE damage and knockback.
 
@@ -96,12 +96,7 @@ def create_explosion(
     return hit_beings
 
 
-def apply_knockback(
-    being: 'Being',
-    explosion_center: Tuple[int, int],
-    distance: int,
-    level: 'Level'
-) -> None:
+def apply_knockback(being: "Being", explosion_center: tuple[int, int], distance: int, level: "Level") -> None:
     """
     Push being away from explosion center.
 
@@ -124,6 +119,7 @@ def apply_knockback(
     # Special case: being at exact center, choose random direction
     if dx == 0 and dy == 0:
         import random
+
         dx = random.choice([-1, 0, 1])
         dy = random.choice([-1, 0, 1])
 
@@ -139,10 +135,7 @@ def apply_knockback(
             break  # Hit wall or another being, stop
 
 
-def get_cells_in_radius(
-    center: Tuple[int, int],
-    radius: int
-) -> List[Tuple[int, int]]:
+def get_cells_in_radius(center: tuple[int, int], radius: int) -> list[tuple[int, int]]:
     """
     Get all cells within radius of center (circular).
 
@@ -169,7 +162,7 @@ def get_cells_in_radius(
     return cells
 
 
-def calculate_distance(pos1: Tuple[int, int], pos2: Tuple[int, int]) -> float:
+def calculate_distance(pos1: tuple[int, int], pos2: tuple[int, int]) -> float:
     """
     Calculate Euclidean distance between two positions.
 
@@ -185,11 +178,7 @@ def calculate_distance(pos1: Tuple[int, int], pos2: Tuple[int, int]) -> float:
     return math.sqrt(dx * dx + dy * dy)
 
 
-def has_explosion_los(
-    center: Tuple[int, int],
-    target: Tuple[int, int],
-    level: 'Level'
-) -> bool:
+def has_explosion_los(center: tuple[int, int], target: tuple[int, int], level: "Level") -> bool:
     """
     Check if explosion can reach target from center.
 
@@ -220,9 +209,7 @@ def has_explosion_los(
         if 0 <= x < level.width and 0 <= y < level.height:
             if not level.transparent[x, y]:
                 # Check if we've reached target (target cell itself doesn't block)
-                if x == x1 and y == y1:
-                    return True
-                return False  # Blocked by wall
+                return x == x1 and y == y1
         else:
             return False  # Out of bounds
 

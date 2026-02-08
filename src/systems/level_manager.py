@@ -1,23 +1,21 @@
 """Level progression manager — handles new game, stair descent, and narrative messages."""
 
 from pathlib import Path
-from typing import Optional, TYPE_CHECKING
+from typing import TYPE_CHECKING, Optional
 
 import yaml
 
 if TYPE_CHECKING:
-    from ..entities.player import Player
-    from ..entities.item import Item
-    from ..map.level import Level
     from ..data.registry import DataRegistry
     from ..engine.hooks import HookSystem
+    from ..entities.item import Item
+    from ..entities.player import Player
+    from ..map.level import Level
 
 from ..engine.hooks import HookType
-from ..map.generator import generate_level
-from ..entities.being import Being
 from ..entities.item import Item
 from ..entities.player import Player
-from ..engine.constants import EquipSlot
+from ..map.generator import generate_level
 
 
 class LevelManager:
@@ -30,7 +28,7 @@ class LevelManager:
     - Narrative level-enter messages matching original DoomRL
     """
 
-    def __init__(self, registry: 'DataRegistry', hooks: 'HookSystem'):
+    def __init__(self, registry: "DataRegistry", hooks: "HookSystem"):
         """
         Initialize level manager.
 
@@ -40,33 +38,33 @@ class LevelManager:
         """
         self.registry = registry
         self.hooks = hooks
-        self.current_level: Optional['Level'] = None
+        self.current_level: Level | None = None
         self.current_level_number: int = 0
         self.max_level: int = 25
         self._messages = self._load_messages()
 
     def _load_messages(self) -> dict:
         """Load narrative messages from YAML."""
-        messages_path = Path('data/messages.yaml')
+        messages_path = Path("data/messages.yaml")
         if messages_path.exists():
-            with open(messages_path, 'r', encoding='utf-8') as f:
+            with open(messages_path, encoding="utf-8") as f:
                 return yaml.safe_load(f)
         return {
-            'level_messages': {
-                'phobos': "He entered level {level} of the Phobos base.",
-                'deimos': "He entered level {level} of Deimos base.",
-                'hell': "He entered level {level} of Hell.",
-                'final': "He entered the final level of Hell.",
+            "level_messages": {
+                "phobos": "He entered level {level} of the Phobos base.",
+                "deimos": "He entered level {level} of Deimos base.",
+                "hell": "He entered level {level} of Hell.",
+                "final": "He entered the final level of Hell.",
             },
-            'level_ranges': {
-                'phobos': [1, 8],
-                'deimos': [9, 16],
-                'hell': [17, 24],
-                'final': [25, 25],
-            }
+            "level_ranges": {
+                "phobos": [1, 8],
+                "deimos": [9, 16],
+                "hell": [17, 24],
+                "final": [25, 25],
+            },
         }
 
-    def start_new_game(self, player: 'Player') -> 'Level':
+    def start_new_game(self, player: "Player") -> "Level":
         """
         Start a new game on level 1.
 
@@ -102,27 +100,27 @@ class LevelManager:
 
         return level
 
-    def _give_starting_equipment(self, player: 'Player') -> None:
+    def _give_starting_equipment(self, player: "Player") -> None:
         """Give player starting Marine equipment."""
         # Pistol (equipped)
         try:
-            pistol_data = self.registry.get_item('pistol')
+            pistol_data = self.registry.get_item("pistol")
             pistol = Item.from_data(pistol_data)
-            player.equipment['weapon'] = pistol
+            player.equipment["weapon"] = pistol
         except KeyError:
             pass
 
         # Green armor (equipped)
         try:
-            armor_data = self.registry.get_item('green_armor')
+            armor_data = self.registry.get_item("green_armor")
             armor = Item.from_data(armor_data)
-            player.equipment['armor'] = armor
+            player.equipment["armor"] = armor
         except KeyError:
             pass
 
         # Combat knife (inventory)
         try:
-            knife_data = self.registry.get_item('combat_knife')
+            knife_data = self.registry.get_item("combat_knife")
             knife = Item.from_data(knife_data)
             player.add_to_inventory(knife)
         except KeyError:
@@ -130,14 +128,14 @@ class LevelManager:
 
         # 10mm ammo x24 (inventory)
         try:
-            ammo_data = self.registry.get_item('10mm_ammo')
+            ammo_data = self.registry.get_item("10mm_ammo")
             ammo = Item.from_data(ammo_data)
             ammo.stack_count = 24
             player.add_to_inventory(ammo)
         except KeyError:
             pass
 
-    def descend_stairs(self, player: 'Player') -> Optional['Level']:
+    def descend_stairs(self, player: "Player") -> Optional["Level"]:
         """
         Descend to the next dungeon level.
 
@@ -204,8 +202,8 @@ class LevelManager:
         Returns:
             Narrative message string
         """
-        ranges = self._messages.get('level_ranges', {})
-        messages = self._messages.get('level_messages', {})
+        ranges = self._messages.get("level_ranges", {})
+        messages = self._messages.get("level_messages", {})
 
         for region, (low, high) in ranges.items():
             if low <= level_number <= high:
@@ -216,7 +214,7 @@ class LevelManager:
 
     def get_location_name(self, level_number: int) -> str:
         """Get location name for a dungeon level (for death messages)."""
-        ranges = self._messages.get('level_ranges', {})
+        ranges = self._messages.get("level_ranges", {})
         for region, (low, high) in ranges.items():
             if low <= level_number <= high:
                 return region.capitalize()

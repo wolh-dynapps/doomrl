@@ -1,6 +1,7 @@
 """Level class - map grid, beings, items, FOV state."""
 
-from typing import List, Tuple, Optional, TYPE_CHECKING
+from typing import TYPE_CHECKING, Optional
+
 import numpy as np
 
 from .cell import Cell, CellFactory
@@ -35,12 +36,12 @@ class Level:
         self.dungeon_level = dungeon_level
 
         # 2D grid of cells
-        self.cells: List[List[Cell]] = []
-        for x in range(width):
+        self.cells: list[list[Cell]] = []
+        for _x in range(width):
             column = []
-            for y in range(height):
+            for _y in range(height):
                 # Initialize with walls
-                column.append(CellFactory.create('wall'))
+                column.append(CellFactory.create("wall"))
             self.cells.append(column)
 
         # Numpy arrays for tcod (order="F" for column-major access)
@@ -49,13 +50,13 @@ class Level:
         self.visible = np.zeros((width, height), dtype=bool, order="F")
 
         # Entities
-        self.beings: List['Being'] = []
-        self.items: List['Item'] = []
+        self.beings: list[Being] = []
+        self.items: list[Item] = []
 
         # Special locations
-        self.player_start: Optional[Tuple[int, int]] = None
-        self.stairs_up_pos: Optional[Tuple[int, int]] = None
-        self.stairs_down_pos: Optional[Tuple[int, int]] = None
+        self.player_start: tuple[int, int] | None = None
+        self.stairs_up_pos: tuple[int, int] | None = None
+        self.stairs_down_pos: tuple[int, int] | None = None
 
     def get_cell(self, x: int, y: int) -> Cell:
         """
@@ -110,7 +111,7 @@ class Level:
                 self.walkable[x, y] = cell.walkable
                 self.transparent[x, y] = cell.transparent
 
-    def update_fov(self, origin: Tuple[int, int], radius: int = 8) -> None:
+    def update_fov(self, origin: tuple[int, int], radius: int = 8) -> None:
         """
         Update field of view from an origin point.
 
@@ -148,13 +149,9 @@ class Level:
             return False
 
         # Check for blocking beings
-        for being in self.beings:
-            if being.x == x and being.y == y:
-                return False
+        return all(not (being.x == x and being.y == y) for being in self.beings)
 
-        return True
-
-    def get_being_at(self, x: int, y: int) -> Optional['Being']:
+    def get_being_at(self, x: int, y: int) -> Optional["Being"]:
         """
         Get being at coordinates.
 
@@ -170,7 +167,7 @@ class Level:
                 return being
         return None
 
-    def add_being(self, being: 'Being', x: int, y: int) -> None:
+    def add_being(self, being: "Being", x: int, y: int) -> None:
         """
         Add a being to the level at a position.
 
@@ -183,7 +180,7 @@ class Level:
         being.y = y
         self.beings.append(being)
 
-    def remove_being(self, being: 'Being') -> None:
+    def remove_being(self, being: "Being") -> None:
         """
         Remove a being from the level.
 
@@ -193,7 +190,7 @@ class Level:
         if being in self.beings:
             self.beings.remove(being)
 
-    def add_item(self, item: 'Item', x: int, y: int) -> None:
+    def add_item(self, item: "Item", x: int, y: int) -> None:
         """
         Add an item to the level at a position.
 
@@ -207,7 +204,7 @@ class Level:
         self.items.append(item)
         self.cells[x][y].items.append(item)
 
-    def remove_item(self, item: 'Item') -> None:
+    def remove_item(self, item: "Item") -> None:
         """
         Remove an item from the level.
 

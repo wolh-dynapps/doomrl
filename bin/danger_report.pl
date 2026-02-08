@@ -11,10 +11,10 @@ while ($line = <FILE>) {
 for $dlevel (1..5) {
   if (not defined ($diff[$dlevel][1])) { next; }
   print OUT "\nDanger Level $dlevel\n--------------\n";
-      
+
   for $level (1..24) {
     if (not defined ($diff[$dlevel][$level])) { next; }
-    
+
     $total = 0;
     $row = $diff[$dlevel][$level];
     foreach $item (@$row) {

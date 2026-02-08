@@ -281,7 +281,7 @@ begin
   // Stats
   FTexts[0] := TStringGArray.Create;
   iStatQueue := TStringGArray.Create;
-  
+
   case FItem.IType of
     ITEMTYPE_ARMOR, ITEMTYPE_BOOTS :
     begin
@@ -328,7 +328,7 @@ begin
   AddStat( 'Dodge rate', Percent(FItem.DodgeMod) );
 
   FlushStats;
-  
+
   // Resistances
   if FItem.GetResistance('bullet') <> 0 then
     AddStat( 'Bullet res.', BonusStr(FItem.GetResistance('bullet')) );
@@ -346,13 +346,13 @@ begin
     AddStat( 'Cold res.', BonusStr(FItem.GetResistance('cold')) );
   if FItem.GetResistance('poison') <> 0 then
     AddStat( 'Poison res.', BonusStr(FItem.GetResistance('poison')) );
-  
+
   if iStatQueue.Size > 0 then
   begin
     FTexts[0].Push( '' ); // Empty line before resistances
     FlushStats;
   end;
-  
+
   FreeAndNil( iStatQueue );
 
   iPerks := FItem.GetPerkList;
@@ -434,4 +434,3 @@ begin
 end;
 
 end.
-

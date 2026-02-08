@@ -115,4 +115,3 @@ register_level "spiders_lair"
 	end,
 
 }
-

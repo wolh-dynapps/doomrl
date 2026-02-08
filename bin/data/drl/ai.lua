@@ -5,7 +5,7 @@ register_ai "smart_evasive_ai"
 		aitk.basic_init( self, true, true )
 	end,
 
-	OnAttacked = aitk.basic_on_attacked, 
+	OnAttacked = aitk.basic_on_attacked,
 	states = {
 		idle   = aitk.basic_smart_idle,
 		pursue = aitk.basic_pursue,
@@ -19,7 +19,7 @@ register_ai "smart_hybrid_ai"
 		aitk.basic_init( self, true, true )
 	end,
 
-	OnAttacked = aitk.basic_on_attacked, 
+	OnAttacked = aitk.basic_on_attacked,
 	states = {
 		idle   = aitk.basic_smart_idle,
 		pursue = aitk.basic_pursue,
@@ -138,7 +138,7 @@ register_ai "archvile_ai"
 			if self.ai.resurrect( self ) then return "hunt" end
 			local action, dist, target = aitk.try_hunt( self )
 			if action then return action end
-		
+
 			local target = target.position
 			if dist < 4  then
 				local pos = self.position
@@ -194,13 +194,13 @@ register_ai "spawner_ai"
 	states = {
 		idle   = aitk.basic_idle,
 		pursue = function( self )
-			if ais[ self.ai_type ].states.try_spawn( self ) then 
+			if ais[ self.ai_type ].states.try_spawn( self ) then
 				return "pursue"
 			end
 			return aitk.basic_pursue( self )
 		end,
 		hunt   = function( self )
-			if ais[ self.ai_type ].states.try_spawn( self ) then 
+			if ais[ self.ai_type ].states.try_spawn( self ) then
 				return "hunt"
 			end
 			local target = player.position
@@ -301,13 +301,13 @@ register_ai "cyberdemon_ai"
 		self:add_property( "timer", 0 )
 	end,
 
-	OnAttacked = function( self ) 
+	OnAttacked = function( self )
 		aitk.basic_on_attacked( self )
 		self.retaliate = true
 	end,
 
 	states = {
-		idle   = function( self ) 
+		idle   = function( self )
 			if self.is_boss then
 				self.timer = self.timer + 1
 				if self.timer % 20 == 0 then self:play_sound( "act" ) end
@@ -322,11 +322,11 @@ register_ai "cyberdemon_ai"
 			ais[ self.ai_type ].states.tick( self )
 			return aitk.basic_smart_idle( self )
 		end,
-		pursue = function( self ) 
+		pursue = function( self )
 			ais[ self.ai_type ].states.tick( self )
-			return aitk.basic_pursue( self ) 
+			return aitk.basic_pursue( self )
 		end,
-		hunt   = function( self ) 
+		hunt   = function( self )
 			ais[ self.ai_type ].states.tick( self )
 			return aitk.pursue_hunt( self )
 		end,
@@ -374,7 +374,7 @@ register_ai "jc_ai"
 			local visible = self:in_sight( target )
 			local action, has_ammo = aitk.inventory_check( self, dist > 1 )
 			if action then return "hunt" end
-		
+
 			if self.attacked and math.random(3) == 1 then
 				self.attacked = false
 				local tp  = area.around( self.position, 10 ):clamped( area.FULL_SHRINKED ):random_coord()
@@ -393,7 +393,7 @@ register_ai "jc_ai"
 				self.scount = self.scount - 1000
 				return "hunt"
 			end
-	
+
 			if (not has_ammo) or (visible and math.random(4) == 1) or (not visible and math.random(8) == 1) then
 				local idx = math.max( math.min( 5 - math.floor((self.hp / self.hpmax) * 5), 5 ), 1 )
 				if self.hp > self.hpmax then idx = 6 end
@@ -414,8 +414,8 @@ register_ai "jc_ai"
 					else
 						shoot = math.random(100) <= math.floor(self.attackchance / 2)
 					end
-				end	
-				if dist < 3 then shoot = true end			
+				end
+				if dist < 3 then shoot = true end
 				if shoot then
 					self:action_fire( player, self.eq.weapon )
 					return "hunt"
@@ -468,7 +468,7 @@ register_ai "teleboss_ai"
 			local dist  = self:distance_to( player )
 			local p     = player.position
 			local s     = self.position
-			local phase 
+			local phase
 			if dist <= self.teleradius then
 				local flee = coord( 2*(s.x-p.x), 2*(s.y-p.y))
 				phase = table.random_pick{ p + flee, p - flee }

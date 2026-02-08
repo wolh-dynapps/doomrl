@@ -58,7 +58,7 @@ begin
     iReqLevel := getInteger( 'reqlevel', 0 );
     if iReqLevel > 0 then iReqLevel += Self.FValues[ aTrait ] * 3;
     if aCharLevel < iReqLevel then Exit( False );
-	
+
     if IsTable('blocks') then
     begin
       with GetTable('blocks') do
@@ -69,7 +69,7 @@ begin
         Free;
       end;
     end;
-	
+
     if IsTable('requires') then
     for iTable in ITables('requires') do
     begin
@@ -260,4 +260,3 @@ begin
 end;
 
 end.
-

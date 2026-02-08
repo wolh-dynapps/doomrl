@@ -1,15 +1,10 @@
 """Pathfinding using tcod A* algorithm."""
 
-from typing import List, Tuple
 import numpy as np
 import tcod.path
 
 
-def find_path(
-    walkable: np.ndarray,
-    start: Tuple[int, int],
-    goal: Tuple[int, int]
-) -> List[Tuple[int, int]]:
+def find_path(walkable: np.ndarray, start: tuple[int, int], goal: tuple[int, int]) -> list[tuple[int, int]]:
     """
     Find a path from start to goal using A* algorithm.
 

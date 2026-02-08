@@ -350,7 +350,7 @@ const ExpTable : array[1..MaxPlayerLevel] of LongInt =
                200000, 300000, 400000,
                500000, 600000, 700000,
                900000,10000000);
-               
+
 function Roll(stat : Integer) : Integer;
 function ApplyMul( aBase, aMul : Integer ) : Integer;
 function InputDirection( aInput : TInputKey ) : TDirection;
@@ -596,7 +596,7 @@ begin
 
   iCos := cos( aAmount * iSign );
   iSin := sin( aAmount * iSign );
-  
+
   RotateTowards.x := aSource.x + Round((iVector1.x * iCos) - (iVector1.y * iSin));
   RotateTowards.y := aSource.y + Round((iVector1.y * iCos) + (iVector1.x * iSin));
 end;

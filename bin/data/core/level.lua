@@ -67,7 +67,7 @@ function level:get_item_table( dlevel, weights, reqs, global )
 			if (not i.is_exotic or allow_exotic) and (not i.is_unique or allow_unique) then
 				if core.proto_reqs_met( i, reqs ) and ( ( not greqs ) or core.proto_reqs_met( i, greqs ) ) then
 					if (not i.is_unique or not player.__props.items_found[i.id]) then
-						local weight = core.proto_weight( i, weights ) 
+						local weight = core.proto_weight( i, weights )
 						if weight > 0 then
 							if gweights then
 								weight = weight * core.proto_weight( i, gweights )
@@ -85,14 +85,14 @@ function level:get_item_table( dlevel, weights, reqs, global )
 end
 
 function level:flood_monsters( params )
-	if not params.danger and not params.amount then 
+	if not params.danger and not params.amount then
 		error("level:flood_monsters expects at least danger or count!")
 	end
 	local flags  = params.flags  or { EF_NOBEINGS, EF_NOBLOCK, EF_NOHARM, EF_NOSPAWN }
 	local dtotal = params.danger or 100000000
-	local count  = params.amount or 100000000 
+	local count  = params.amount or 100000000
 	local reqs   = params.reqs
-	if params.no_groups then 
+	if params.no_groups then
 		reqs = reqs or {}
 		reqs.is_group = false
 	end
@@ -113,11 +113,11 @@ function level:flood_monsters( params )
 	while (dtotal > 0) and (count > 0) do
 		local bp    = list:roll()
 		local where = level:random_empty_coord( flags, params.area )
-		if not where then 
+		if not where then
 			core.warning("level:flood_monsters - no empty space found!")
 			break
 		end
-		if not bp then 
+		if not bp then
 			core.warning("level:flood_monsters - no fitting enemy found for given reqs!")
 			break
 		end
@@ -128,7 +128,7 @@ function level:flood_monsters( params )
 					local b = self:drop_being( group.being, where )
 					dtotal = dtotal - beings[group.being].danger
 					count  = count - 1
-					if b then 
+					if b then
 						b:add_property( "GROUPED" )
 					end
 				end
@@ -142,13 +142,13 @@ function level:flood_monsters( params )
 end
 
 function level:flood_monster( params )
-	if not params.id or (not params.danger and not params.amount) then 
+	if not params.id or (not params.danger and not params.amount) then
 		error("level:flood_monster expects at least id and danger or count!")
 	end
 	local id     = params.id
 	local flags  = params.flags  or { EF_NOBEINGS, EF_NOBLOCK, EF_NOHARM, EF_NOSPAWN }
 	local dtotal = params.danger or 100000000
-	local count  = params.amount or 100000000 
+	local count  = params.amount or 100000000
 	while (dtotal > 0) and (count > 0) do
 		local being = self:drop_being( id, level:random_empty_coord( flags, params.area ) )
 		if not being then return end
@@ -197,7 +197,7 @@ function level:roll_item_list( list )
 	repeat
 		local ip    = list:roll()
 		if ip.is_unique then
-			if not self.flags[ LF_UNIQUEITEM ] then 
+			if not self.flags[ LF_UNIQUEITEM ] then
 				self.flags[ LF_UNIQUEITEM ] = true
 				return ip.id
 			end
@@ -207,7 +207,7 @@ function level:roll_item_list( list )
 		limit = limit - 1
 	until limit <= 0
 	core.warning("roll_item_list: only unique items left!")
-	return nil	
+	return nil
 end
 
 
@@ -236,10 +236,10 @@ function level:summon(t,opt)
 	local empty  = { EF_NOBEINGS, EF_NOBLOCK, EF_NOHARM, EF_NOSPAWN }
 	local safe   = 0
 	local effect = nil
-	if type(t) == "string" then 
+	if type(t) == "string" then
 		bid = t
 		count = opt or 1
-	elseif type(t) == "table" then 
+	elseif type(t) == "table" then
 		bid    = t.id or t[1]
 		count  = t.count or t[2] or 1
 		cid    = t.cell
@@ -251,7 +251,7 @@ function level:summon(t,opt)
 	else
 		error( "Bad argument #1 passed to summon!" )
 	end
-	if not bid then 
+	if not bid then
 		error( "Being id not defined for summon!" )
 	end
 	if count <= 0 then return nil end
@@ -301,7 +301,7 @@ function level:drop_item_ext( item, c )
 	local id = item
 	if type(id) == "table"  then id = id[1] end
 	if type(id) == "string" then
-		assert( items[id], "item "..id.." not defined!" ) 
+		assert( items[id], "item "..id.." not defined!" )
 		id = items[id].nid
 	end
 	local new_item = self:drop_item(id,c)
@@ -378,7 +378,7 @@ function level:push_feature( who, what, c, target, quiet, stupid )
 		return false
 	end
 	local item = level:get_item( target )
-	if ( not level:is_empty( target, { EF_NOBLOCK, EF_NOBEINGS } ) ) or 
+	if ( not level:is_empty( target, { EF_NOBLOCK, EF_NOBEINGS } ) ) or
 	( item and ( item.itype == ITEMTYPE_LEVER or item.itype == ITEMTYPE_TELE or item.itype == ITEMTYPE_FEATURE ) ) then
 		if not quiet then ui.msg( "Something's blocking the "..name.."." ) end
 		self:play_sound( item_id .. ".movefail", c )
@@ -423,7 +423,7 @@ end
 level.data = setmetatable({}, {
 	__newindex = function (_, k,v)
 		local l = player.level_data[level.id]
-		if not l then 
+		if not l then
 			player.level_data[level.id] = {}
 			l = player.level_data[level.id]
 		end
@@ -431,7 +431,7 @@ level.data = setmetatable({}, {
 	end,
 	__index = function (_, k)
 		local l = player.level_data[level.id]
-		if not l then 
+		if not l then
 			player.level_data[level.id] = {}
 			l = player.level_data[level.id]
 		end

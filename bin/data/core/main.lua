@@ -41,7 +41,7 @@ register_cell = core.register_storage( "cells", "cell", function( c )
 			table.insert( generator.cell_lists[ c.set ], c.nid )
 		end
 		core.register_cell( c.nid )
-	end	
+	end
 )
 
 function register_corpse( being_proto, index, no_resurrect )
@@ -81,15 +81,15 @@ end
 register_difficulty = core.register_storage( "diff", "difficulty" )
 register_medal      = core.register_storage( "medals", "medal" )
 register_badge      = core.register_storage( "badges", "badge" )
-register_perk       = core.register_storage( "perks", "perk", function (a) 
+register_perk       = core.register_storage( "perks", "perk", function (a)
 	a.tags = table.toset( a.tags )
-	core.register_perk( a.nid ) 
+	core.register_perk( a.nid )
 end )
 register_trait      = core.register_storage( "traits", "trait" )
 register_ai         = core.register_storage( "ais", "ai" )
 register_challenge  = core.register_storage( "chal", "challenge" )
 register_itemset    = core.register_storage( "itemsets", "itemset" )
-register_mod_array = core.register_storage( "mod_arrays", "mod_array", function (m) 
+register_mod_array = core.register_storage( "mod_arrays", "mod_array", function (m)
 		m.sig   = core.mod_list_signature(m.mods)
 		m.request_desc  = core.mod_array_description(m)
 	end
@@ -128,11 +128,11 @@ register_klass      = core.register_storage( "klasses", "klass", function(k)
 function register_klass_badge( id )
 	return function( b )
 		local acid = b.achievement or ""
-		if acid ~= "" then 
+		if acid ~= "" then
 			acid = acid:gsub("^jhc_", "")
 		end
 		local function acv_id( sub )
-			if acid ~= "" then 
+			if acid ~= "" then
 				return "jhc_"..sub.."_"..acid
 			end
 			return ""
@@ -187,7 +187,7 @@ function check_condition( t )
 	end
 	return true
 end
- 
+
 function register_master_badge( id )
 	return function( b )
 		assert( b.mid )
@@ -385,16 +385,16 @@ register_item          = core.register_storage( "items", "item", function( ip )
 
 		if core.options.auto_glow_items then
 			if not ip.glow then
-				if ip.flags[ IF_EXOTIC ] then 
+				if ip.flags[ IF_EXOTIC ] then
 					ip.glow  = { 1.0, 0.5, 1.0, 0.8 }
 					ip.pglow = { 1.0, 0.5, 1.0, 0.8 }
 				end
 				if ip.flags[ IF_UNIQUE ] then
 					ip.glow  = { 0.5, 1.0, 0.5, 0.8 }
 					ip.pglow = { 0.5, 1.0, 0.5, 0.8 }
-				end		
+				end
 			end
-		end	
+		end
 
 		local OnCreate = function (self)
 			self:add_property( "resist", {} )
@@ -502,7 +502,7 @@ function core.update_player_badges()
 			player_data.add_counted( 'badges', 'badge', v.id )
 		end
 	end
-end	
+end
 
 function core.mod_list_signature( mod_list )
 	local modsig = ""
@@ -528,8 +528,8 @@ function core.proto_weight( proto, weights, one_only )
 	local weight = proto.weight or 1
 	if not weights then return weight end
 	for k,w in pairs( weights ) do
-		if (proto.flags and proto.flags[ k ]) or (proto.tags and proto.tags[ k ]) or proto[ k ] or proto.id == k then 
-			weight = weight * w 
+		if (proto.flags and proto.flags[ k ]) or (proto.tags and proto.tags[ k ]) or proto[ k ] or proto.id == k then
+			weight = weight * w
 			if one_only then return weight end
 		end
 	end
@@ -541,20 +541,20 @@ function core.tag_reqs_met( proto, reqs )
 	if type(reqs) == "string" then
 		return proto.tags[ reqs ]
 	end
-	if reqs.all then 
+	if reqs.all then
 		local all = reqs.all
 		if type(all) ~= "table" then all = { all } end
 		for _,r in ipairs( all ) do
 			if not proto.tags[ r ] then return false end
 		end
 	end
-	if reqs.any then 
+	if reqs.any then
 		local any   = reqs.any
 		if type(any) ~= "table" then any = { any } end
 		local found = false
 		for _,r in ipairs( any ) do
-			if proto.tags[ r ] then 
-				found = true 
+			if proto.tags[ r ] then
+				found = true
 				break
 			end
 		end
@@ -570,12 +570,12 @@ function core.proto_reqs_met( proto, reqs )
 		local rist = ( type(r) == "table" )
 		local pist = ( type(pv) == "table" )
 
-		if rist and r[1] and type( r[1] ) ~= "boolean" then 
-			r = table.toset( r ) 
+		if rist and r[1] and type( r[1] ) ~= "boolean" then
+			r = table.toset( r )
 			reqs[k] = r
 		end
 
-		if pist then 
+		if pist then
 			if rist then
 				for req,_ in pairs( r ) do
 					if not pv[ req ] then return false end
@@ -584,7 +584,7 @@ function core.proto_reqs_met( proto, reqs )
 				if not pv[ r ] then return false end
 			end
 		else
-			if rist then 
+			if rist then
 				if not r[ pv ] then return false end
 			else
 				if pv ~= r then return false end
@@ -626,11 +626,11 @@ function core.mod_array_description( mod_array_proto )
 		first = false
 	end
 
-	if mod_array_proto.request_desc then 
+	if mod_array_proto.request_desc then
 		append(mod_array_proto.request_desc)
-	elseif mod_array_proto.request_id then 
+	elseif mod_array_proto.request_id then
 		append(items[mod_array_proto.request_id].name)
-	elseif mod_array_proto.request_type then 
+	elseif mod_array_proto.request_type then
 		append(core.type_name[mod_array_proto.request_type])
 	end
 
@@ -660,7 +660,7 @@ function core.get_unknown_assembly( lvl )
   		return table.random_pick( list )
  	end
 	return nil
-end	
+end
 
 function core.ifdiff( min, positive, negative )
 	if DIFFICULTY >= min then return positive else return negative end
@@ -684,7 +684,7 @@ function core.ranged_table( value, param )
 	for k, v in pairs( value ) do
 		if type( k ) == "table" then
 			local min, max = k[1], k[2]
-			if not max then 
+			if not max then
 				if param == min then return v end
 			else
 				if param >= min and param <= max then result = v end

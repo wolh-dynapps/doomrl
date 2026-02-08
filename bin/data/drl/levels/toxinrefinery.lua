@@ -80,7 +80,7 @@ register_level "toxin_refinery"
 			end,
 		}
 	end,
-	
+
 	Create = function ()
 		core.special_create()
 		level:set_generator_style( 1 )
@@ -140,7 +140,7 @@ register_level "toxin_refinery"
 			['2'] = { "floor", item = "lever_toxinrefinery2" },
 			['3'] = { "floor", item = "lever_toxinrefinery3" },
 
-			['h'] = { "floor", being = "former" }, 
+			['h'] = { "floor", being = "former" },
 			['H'] = { "floor", being = core.bydiff{ "former","former","sergeant" } },
 			['i'] = { "floor", being = core.bydiff{ "imp", "imp", "imp", "imp", "nimp" } },
 			['d'] = { "floor", being = core.bydiff{ nil, nil, nil, "demon"} },

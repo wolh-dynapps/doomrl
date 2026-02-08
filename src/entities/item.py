@@ -1,12 +1,12 @@
 """Item entity class and dice roll utility."""
 
-import re
 import random
+import re
 from dataclasses import dataclass, field
-from typing import Dict, Optional, Tuple, TYPE_CHECKING
+from typing import TYPE_CHECKING
 
+from ..engine.constants import DamageType, ItemType
 from .thing import Thing
-from ..engine.constants import ItemType, DamageType
 
 if TYPE_CHECKING:
     from ..data.models import ItemData
@@ -19,12 +19,13 @@ class DiceRoll:
 
     Handles formats like "2d6", "3d4+5", "1d10-2"
     """
+
     num_dice: int
     num_sides: int
     bonus: int = 0
 
     @classmethod
-    def parse(cls, notation: str) -> 'DiceRoll':
+    def parse(cls, notation: str) -> "DiceRoll":
         """
         Parse dice notation string.
 
@@ -41,7 +42,7 @@ class DiceRoll:
             raise ValueError(f"Invalid dice notation: {notation}")
 
         # Pattern: NdM, NdM+B, NdM-B
-        pattern = r'^(\d+)d(\d+)([+-]\d+)?$'
+        pattern = r"^(\d+)d(\d+)([+-]\d+)?$"
         match = re.match(pattern, notation.strip().lower())
 
         if not match:
@@ -93,13 +94,14 @@ class Item(Thing):
 
     Corresponds to TItem in dfitem.pas.
     """
+
     # Item classification
     item_type: ItemType = ItemType.RANGED
 
     # Weapon properties
-    damage_dice: Optional[str] = None
+    damage_dice: str | None = None
     damage_type: DamageType = DamageType.BULLET
-    ammo_type: Optional[str] = None
+    ammo_type: str | None = None
     ammo_current: int = 0
     ammo_max: int = 0
     accuracy_bonus: int = 0
@@ -112,18 +114,18 @@ class Item(Thing):
     armor_value: int = 0  # Base armor value
     armor_durability: int = 0  # Current durability
     armor_max_durability: int = 0  # Max durability
-    protection: Dict[str, int] = field(default_factory=dict)  # Damage type -> resistance
+    protection: dict[str, int] = field(default_factory=dict)  # Damage type -> resistance
 
     # Missile appearance
-    missile_char: str = '-'
-    missile_color: Tuple[int, int, int] = (255, 255, 255)
+    missile_char: str = "-"
+    missile_color: tuple[int, int, int] = (255, 255, 255)
 
     # Stacking
     stackable: bool = False
     stack_count: int = 1
 
     # Cached dice roller
-    _dice: Optional[DiceRoll] = field(default=None, init=False, repr=False)
+    _dice: DiceRoll | None = field(default=None, init=False, repr=False)
 
     def is_weapon(self) -> bool:
         """Check if item is a weapon."""
@@ -149,7 +151,7 @@ class Item(Thing):
             return True  # Melee or doesn't use ammo
         return self.ammo_current > 0
 
-    def reload(self, ammo_item: 'Item') -> int:
+    def reload(self, ammo_item: "Item") -> int:
         """
         Reload weapon with ammo.
 
@@ -186,7 +188,7 @@ class Item(Thing):
         return self._dice.roll()
 
     @classmethod
-    def from_data(cls, data: 'ItemData') -> 'Item':
+    def from_data(cls, data: "ItemData") -> "Item":
         """
         Factory method: create Item from ItemData.
 
@@ -204,23 +206,23 @@ class Item(Thing):
 
         # Parse item type
         item_type_map = {
-            'ranged': ItemType.RANGED,
-            'melee': ItemType.MELEE,
-            'armor': ItemType.ARMOR,
-            'ammo': ItemType.AMMO,
-            'consumable': ItemType.CONSUMABLE,
-            'boots': ItemType.BOOTS,
+            "ranged": ItemType.RANGED,
+            "melee": ItemType.MELEE,
+            "armor": ItemType.ARMOR,
+            "ammo": ItemType.AMMO,
+            "consumable": ItemType.CONSUMABLE,
+            "boots": ItemType.BOOTS,
         }
         item_type = item_type_map.get(data.type.lower(), ItemType.RANGED)
 
         # Parse damage type
         damage_type_map = {
-            'bullet': DamageType.BULLET,
-            'shrapnel': DamageType.SHRAPNEL,
-            'melee': DamageType.MELEE,
-            'fire': DamageType.FIRE,
-            'acid': DamageType.ACID,
-            'plasma': DamageType.PLASMA,
+            "bullet": DamageType.BULLET,
+            "shrapnel": DamageType.SHRAPNEL,
+            "melee": DamageType.MELEE,
+            "fire": DamageType.FIRE,
+            "acid": DamageType.ACID,
+            "plasma": DamageType.PLASMA,
         }
         damage_type = damage_type_map.get(data.damage_type.lower(), DamageType.BULLET)
 

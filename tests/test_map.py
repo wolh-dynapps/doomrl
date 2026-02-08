@@ -1,10 +1,10 @@
 """Tests for map system: Level, Cell, generator, FOV."""
 
-from src.map.level import Level
-from src.map.cell import CellFactory
-from src.map.generator import generate_level
 from src.entities.being import Being
 from src.entities.item import Item
+from src.map.cell import CellFactory
+from src.map.generator import generate_level
+from src.map.level import Level
 
 
 class TestLevel:
@@ -15,7 +15,7 @@ class TestLevel:
 
     def test_add_remove_being(self, registry):
         level = generate_level(80, 22, 1, registry)
-        being = Being(prototype_id='test', name='test', hp=10, max_hp=10)
+        being = Being(prototype_id="test", name="test", hp=10, max_hp=10)
         level.add_being(being, 5, 5)
         assert being in level.beings
         assert being.x == 5
@@ -25,7 +25,7 @@ class TestLevel:
 
     def test_add_remove_item(self, registry):
         level = generate_level(80, 22, 1, registry)
-        item = Item(prototype_id='test', name='test_item')
+        item = Item(prototype_id="test", name="test_item")
         # Find a walkable cell
         for x in range(level.width):
             for y in range(level.height):
@@ -35,11 +35,11 @@ class TestLevel:
                     assert item.x == x
                     assert item.y == y
                     return
-        assert False, "No walkable cell found"
+        raise AssertionError("No walkable cell found")
 
     def test_get_being_at(self, registry):
         level = generate_level(80, 22, 1, registry)
-        being = Being(prototype_id='test', name='test', hp=10, max_hp=10)
+        being = Being(prototype_id="test", name="test", hp=10, max_hp=10)
         level.add_being(being, 5, 5)
         found = level.get_being_at(5, 5)
         assert found is being
@@ -60,22 +60,22 @@ class TestLevel:
 
 class TestCellFactory:
     def test_create_floor(self, registry):
-        cell = CellFactory.create('floor')
+        cell = CellFactory.create("floor")
         assert cell.walkable
         assert cell.transparent
-        assert cell.cell_type == 'floor'
+        assert cell.cell_type == "floor"
 
     def test_create_wall(self, registry):
-        cell = CellFactory.create('wall')
+        cell = CellFactory.create("wall")
         assert not cell.walkable
         assert not cell.transparent
 
     def test_cell_has_render_attributes(self, registry):
         """Cells must have attributes the renderer uses."""
-        cell = CellFactory.create('floor')
-        assert hasattr(cell, 'char')
-        assert hasattr(cell, 'fg_color')
-        assert hasattr(cell, 'bg_color')
+        cell = CellFactory.create("floor")
+        assert hasattr(cell, "char")
+        assert hasattr(cell, "fg_color")
+        assert hasattr(cell, "bg_color")
         assert isinstance(cell.fg_color, tuple)
         assert len(cell.fg_color) == 3
 
@@ -104,9 +104,9 @@ class TestGenerator:
         """All beings on the level must have sprite_char and sprite_color."""
         level = generate_level(80, 22, 1, registry)
         for being in level.beings:
-            assert hasattr(being, 'sprite_char'), f"{being.name} missing sprite_char"
-            assert hasattr(being, 'sprite_color'), f"{being.name} missing sprite_color"
+            assert hasattr(being, "sprite_char"), f"{being.name} missing sprite_char"
+            assert hasattr(being, "sprite_color"), f"{being.name} missing sprite_color"
             assert isinstance(being.sprite_color, tuple), f"{being.name} sprite_color is not tuple"
             assert len(being.sprite_color) == 3, f"{being.name} sprite_color wrong length"
-            assert hasattr(being, 'x'), f"{being.name} missing x"
-            assert hasattr(being, 'y'), f"{being.name} missing y"
+            assert hasattr(being, "x"), f"{being.name} missing x"
+            assert hasattr(being, "y"), f"{being.name} missing y"

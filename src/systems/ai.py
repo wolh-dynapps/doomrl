@@ -1,8 +1,9 @@
 """Monster AI system with pathfinding and combat decisions."""
 
 from __future__ import annotations
+
 import random
-from typing import TYPE_CHECKING, Optional, Tuple
+from typing import TYPE_CHECKING
 
 if TYPE_CHECKING:
     from ..entities.being import Being
@@ -22,7 +23,7 @@ class MonsterAI:
     - simple: Fallback (move toward, attack adjacent)
     """
 
-    def __init__(self, level: 'Level', combat_system=None):
+    def __init__(self, level: Level, combat_system=None):
         """
         Initialize AI system.
 
@@ -33,7 +34,7 @@ class MonsterAI:
         self.level = level
         self.combat = combat_system
 
-    def take_turn(self, being: 'Being', player: 'Player') -> None:
+    def take_turn(self, being: Being, player: Player) -> None:
         """
         Execute one AI turn for a being.
 
@@ -55,7 +56,7 @@ class MonsterAI:
 
         ai_method(being, player)
 
-    def ai_ranged_evasive(self, being: 'Being', player: 'Player') -> None:
+    def ai_ranged_evasive(self, being: Being, player: Player) -> None:
         """
         Former Human / Sergeant AI: fire at player, then move to cover.
 
@@ -81,7 +82,7 @@ class MonsterAI:
         # Move toward player
         self.move_toward(being, player.position)
 
-    def ai_melee_charge(self, being: 'Being', player: 'Player') -> None:
+    def ai_melee_charge(self, being: Being, player: Player) -> None:
         """
         Demon / Lost Soul AI: charge player, melee attack when adjacent.
 
@@ -105,7 +106,7 @@ class MonsterAI:
         # Move toward player
         self.move_toward(being, player.position)
 
-    def ai_melee_ranged(self, being: 'Being', player: 'Player') -> None:
+    def ai_melee_ranged(self, being: Being, player: Player) -> None:
         """
         Imp AI: melee when close, ranged otherwise.
 
@@ -132,7 +133,7 @@ class MonsterAI:
         # Move toward player
         self.move_toward(being, player.position)
 
-    def ai_ranged(self, being: 'Being', player: 'Player') -> None:
+    def ai_ranged(self, being: Being, player: Player) -> None:
         """
         Cacodemon AI: stay at range, fire.
 
@@ -159,7 +160,7 @@ class MonsterAI:
         # Move toward player
         self.move_toward(being, player.position)
 
-    def ai_simple(self, being: 'Being', player: 'Player') -> None:
+    def ai_simple(self, being: Being, player: Player) -> None:
         """
         Simple fallback AI: move toward player, attack when adjacent.
         """
@@ -176,7 +177,7 @@ class MonsterAI:
 
     # Helper methods
 
-    def can_see_player(self, being: 'Being', player: 'Player') -> bool:
+    def can_see_player(self, being: Being, player: Player) -> bool:
         """
         Check if monster can see player.
 
@@ -198,14 +199,11 @@ class MonsterAI:
         # Simple LOS: check if player is in level's visible array
         # (assumes player FOV was computed)
         px, py = player.position
-        if 0 <= px < self.level.width and 0 <= py < self.level.height:
-            # For now, simple check: if within range, can see
-            # TODO: Implement proper Bresenham LOS in future
-            return True
+        # For now, simple check: if within range and in-bounds, can see
+        # TODO: Implement proper Bresenham LOS in future
+        return 0 <= px < self.level.width and 0 <= py < self.level.height
 
-        return False
-
-    def distance_to(self, a: Tuple[int, int], b: Tuple[int, int]) -> float:
+    def distance_to(self, a: tuple[int, int], b: tuple[int, int]) -> float:
         """
         Chebyshev distance (max of dx, dy) - used for range checks.
 
@@ -220,7 +218,7 @@ class MonsterAI:
         dy = abs(b[1] - a[1])
         return max(dx, dy)
 
-    def move_toward(self, being: 'Being', target_pos: Tuple[int, int]) -> bool:
+    def move_toward(self, being: Being, target_pos: tuple[int, int]) -> bool:
         """
         Move being toward target using pathfinding.
 
@@ -251,7 +249,7 @@ class MonsterAI:
         being.move_to(nx, ny)
         return True
 
-    def move_away(self, being: 'Being', target_pos: Tuple[int, int]) -> bool:
+    def move_away(self, being: Being, target_pos: tuple[int, int]) -> bool:
         """
         Move being away from target position.
 
@@ -285,7 +283,7 @@ class MonsterAI:
 
         return False
 
-    def wander(self, being: 'Being') -> None:
+    def wander(self, being: Being) -> None:
         """
         Move to random adjacent walkable cell.
 
@@ -296,9 +294,14 @@ class MonsterAI:
 
         # All 8 directions
         directions = [
-            (-1, -1), (0, -1), (1, -1),
-            (-1, 0),           (1, 0),
-            (-1, 1),  (0, 1),  (1, 1),
+            (-1, -1),
+            (0, -1),
+            (1, -1),
+            (-1, 0),
+            (1, 0),
+            (-1, 1),
+            (0, 1),
+            (1, 1),
         ]
 
         # Shuffle and try each
@@ -310,7 +313,7 @@ class MonsterAI:
                 being.move_to(nx, ny)
                 return
 
-    def try_fire(self, being: 'Being', player: 'Player') -> bool:
+    def try_fire(self, being: Being, player: Player) -> bool:
         """
         Try to fire weapon at player.
 
@@ -338,7 +341,7 @@ class MonsterAI:
 
         return False
 
-    def try_melee(self, being: 'Being', player: 'Player') -> bool:
+    def try_melee(self, being: Being, player: Player) -> bool:
         """
         Try to melee attack player.
 

@@ -34,10 +34,10 @@ makefile = {
 	},
 	fpc_os_params = {
 		WINDOWS = {},
-		LINUX = {	
+		LINUX = {
 			"-TLINUX",
 		},
-		MACOSX = {	
+		MACOSX = {
 			"-dOSX_APP_BUNDLE",
 			"-k-macosx_version_min -k10.4",
 		},
@@ -137,10 +137,10 @@ makefile = {
 				os.execute_in_dir( "makewad", "bin" )
 				BUILT = true
 			end
-			if OS == "WINDOWS" then	
-				make.generate_iss( "drl.iss", "hq", PUBLISH_DIR ) 
+			if OS == "WINDOWS" then
+				make.generate_iss( "drl.iss", "hq", PUBLISH_DIR )
 			elseif OS == "MACOSX" then
-				make.generate_bundle( "hq", PUBLISH_DIR ) 
+				make.generate_bundle( "hq", PUBLISH_DIR )
 			end
 		end,
 		installlq = function()
@@ -148,10 +148,10 @@ makefile = {
 				os.execute_in_dir( "makewad", "bin" )
 				BUILT = true
 			end
-			if OS == "WINDOWS" then	
-				make.generate_iss( "drl.iss", "lq", PUBLISH_DIR ) 
+			if OS == "WINDOWS" then
+				make.generate_iss( "drl.iss", "lq", PUBLISH_DIR )
 			elseif OS == "MACOSX" then
-				make.generate_bundle( "lq", PUBLISH_DIR ) 
+				make.generate_bundle( "lq", PUBLISH_DIR )
 			end
 		end,
 		all = function()

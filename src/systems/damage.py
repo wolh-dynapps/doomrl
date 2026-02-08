@@ -1,22 +1,17 @@
 """Damage calculation and death handling system."""
 
-from typing import Optional, TYPE_CHECKING
+from typing import TYPE_CHECKING, Optional
 
 if TYPE_CHECKING:
+    from ..engine.hooks import HookSystem
     from ..entities.being import Being
     from ..entities.item import Item
-    from ..engine.hooks import HookSystem
 
 from ..engine.constants import DamageType
 from ..engine.hooks import HookType
 
 
-def calculate_damage(
-    raw_damage: int,
-    damage_type: DamageType,
-    target: 'Being',
-    weapon: Optional['Item'] = None
-) -> int:
+def calculate_damage(raw_damage: int, damage_type: DamageType, target: "Being", weapon: Optional["Item"] = None) -> int:
     """
     Calculate final damage after armor and resistances.
 
@@ -43,6 +38,7 @@ def calculate_damage(
 
     # Step 2: Apply armor protection percentage if target has equipped armor
     from ..entities.player import Player
+
     if isinstance(target, Player):
         equipped_armor = target.get_equipped_armor()
         if equipped_armor and equipped_armor.protection:
@@ -62,11 +58,7 @@ def calculate_damage(
 
 
 def apply_damage(
-    target: 'Being',
-    amount: int,
-    damage_type: DamageType,
-    source: Optional['Being'],
-    hooks: 'HookSystem'
+    target: "Being", amount: int, damage_type: DamageType, source: Optional["Being"], hooks: "HookSystem"
 ) -> bool:
     """
     Apply damage to a being with hook integration.
@@ -94,10 +86,8 @@ def apply_damage(
     if hooks.dispatch(HookType.ON_DAMAGE_CHECK, target, damage=amount, damage_type=damage_type, attacker=source):
         return False  # Damage was blocked
 
-    # Dispatch GET_DAMAGE_BONUS - can modify damage
-    bonus = 0
-    # Note: In full implementation, we'd accumulate bonuses from hooks
-    # For Phase 1, we skip this complexity
+    # Note: In full implementation, we'd dispatch GET_DAMAGE_BONUS to accumulate
+    # bonuses from hooks. For Phase 1, we skip this complexity.
 
     # Calculate final damage
     final_damage = calculate_damage(amount, damage_type, target)
@@ -110,6 +100,7 @@ def apply_damage(
 
     # Reduce armor durability if equipped
     from ..entities.player import Player
+
     if isinstance(target, Player):
         equipped_armor = target.get_equipped_armor()
         if equipped_armor and equipped_armor.armor_durability > 0:
@@ -123,11 +114,7 @@ def apply_damage(
     return False
 
 
-def handle_death(
-    target: 'Being',
-    killer: Optional['Being'],
-    hooks: 'HookSystem'
-) -> None:
+def handle_death(target: "Being", killer: Optional["Being"], hooks: "HookSystem") -> None:
     """
     Handle being death.
 
@@ -159,6 +146,7 @@ def handle_death(
 
     # Handle killer rewards (if killer is Player)
     from ..entities.player import Player
+
     if isinstance(killer, Player):
         # Dispatch ON_KILL hook
         hooks.dispatch(HookType.ON_KILL, killer, target=target)

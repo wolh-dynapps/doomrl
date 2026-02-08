@@ -607,7 +607,7 @@ begin
     Rewrite(iCopyText);
     Assign(iMortemText, ModuleUserPath + 'mortem.txt');
     Reset(iMortemText);
-    
+
     while not EOF(iMortemText) do
     begin
       Readln(iMortemText,iString);

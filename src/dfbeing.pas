@@ -812,7 +812,7 @@ begin
 
   if iIsPack and ( UIDs[ iAmmoUID ] = nil ) and IsPlayer then
     IO.Msg( 'Your %s is depleted.', [iAmmoName] );
-  
+
   Exit( True );
 end;
 
@@ -844,7 +844,7 @@ var iWeapon : TItem;
 begin
   iWeapon := Inv.Slot[ efWeapon ];
   if ( iWeapon = nil ) or ( not iWeapon.isRanged ) then Exit( Fail( 'You have no weapon to reload.',[] ) );
-  if iWeapon.HasHook( Hook_OnAltReload ) then 
+  if iWeapon.HasHook( Hook_OnAltReload ) then
     Exit( iWeapon.CallHookCheck( Hook_OnAltReload, [Self] ) );
   // Implicit dual reload for dual-wieldable weapons with no alt-reload
   if canDualWield then
@@ -865,16 +865,16 @@ begin
   if (aWeapon = nil) then Exit( False );
   iAltFire    := aAltFire and aWeapon.HasHook( Hook_OnAltFire );
 
-  if iAltFire then 
+  if iAltFire then
   begin
     if (not aWeapon.isWeapon) then Exit( False );
     if aWeapon.isMelee then FMeleeAttack := True;
-    if not aWeapon.CallHookCheck( Hook_OnAltFire, [Self, LuaCoord( aTarget ) ] ) 
+    if not aWeapon.CallHookCheck( Hook_OnAltFire, [Self, LuaCoord( aTarget ) ] )
       then Exit( False );
 
     if aWeapon.isMelee then Exit( True );
-  end;  
-  
+  end;
+
   if (not aWeapon.isRanged) then Exit( False );
 
   if ( not aWeapon.Flags[ IF_NOAMMO ] ) and ( not aWeapon.isUsable ) then
@@ -882,7 +882,7 @@ begin
     if aWeapon.Ammo = 0 then Exit( False );
     if aWeapon.Ammo < aWeapon.ShotCost then Exit( False );
   end;
-  
+
   iRange := aWeapon.Range;
   if iRange = 0 then iRange := self.Vision;
   iLimitRange := (not aWeapon.Flags[ IF_SHOTGUN ]) and aWeapon.Flags[ IF_EXACTHIT ];
@@ -996,7 +996,7 @@ var isOnGround : Boolean;
     iSlot      : TEqSlot;
     iUseCost   : Integer;
     iUID       : TUID;
-	
+
 begin
   isFailed   := False;
   isOnGround := TLevel(Parent).Item[ FPosition ] = aItem;
@@ -1040,7 +1040,7 @@ begin
 	end
   else if not isURanged then
      Emote( 'You use %s.', 'uses %s.', [ aItem.GetName(False, True) ] );
-  if isFailed then 
+  if isFailed then
     Exit( False );
 
   if isEquip then
@@ -1081,7 +1081,7 @@ begin
   end;
 
   if isURanged then Exit( isUsedUp );
-  
+
   if isUse then
     Dec(FSpeedCount,iUseCost)
   else
@@ -1462,7 +1462,7 @@ begin
 end;
 
 
-function TBeing.HandleCommand( aCommand : TCommand ) : Boolean; 
+function TBeing.HandleCommand( aCommand : TCommand ) : Boolean;
 begin
   Result := True;
   case aCommand.Command of
@@ -1713,7 +1713,7 @@ begin
       iDamage += Max( Dice( FStrength + 1, 3 ), 1 );
   end;
 
-  if iWeapon <> nil 
+  if iWeapon <> nil
     then iDamage := Floor( iDamage * GetBonusMul( Hook_getDamageMul, [ iWeapon, True, False, aTarget ] ) * iWeapon.GetBonusMul( Hook_getDamageMul, [ True, False, aTarget ] ) )
     else iDamage := Floor( iDamage * GetBonusMul( Hook_getDamageMul, [ iWeapon, True, False, aTarget ] ) );
   if iDamage < 0 then iDamage := 0;
@@ -1803,7 +1803,7 @@ begin
     iWeapon := nil;
 
   if ( iWeapon <> nil ) and ( not iWeapon.isMelee ) then iWeapon := nil;
-  
+
   // Play Sound
   if (iWeapon <> nil) then
   begin
@@ -1995,7 +1995,7 @@ begin
   if Inv.Slot[ efWeapon ] <> nil then
      iArmorValue += Inv.Slot[ efWeapon ].Armor;
 
-  
+
   if iArmor <> nil then
   begin
     iProtection := iArmor.GetProtection;
@@ -2165,7 +2165,7 @@ begin
       aTarget := iBeing.FLastPos;
       iDodged := True;
     end;
-      
+
   case aItem.MisColor of
     MULTIYELLOW : case Random(3) of 0 : iColor := LightGreen; 1 : iColor := White;  2 : iColor := Yellow; end;
     MULTIBLUE   : case Random(3) of 0 : iColor := LightBlue;  1 : iColor := White;  2 : iColor := Blue;   end;
@@ -2181,13 +2181,13 @@ begin
 
   iTarget := aTarget;
   iSource := FPosition;
-  
+
   if aItem.Flags[ IF_INSTANTHIT ] then
       iSource := iTarget;
 
   iMisslePath.Init( iLevel, iSource, aTarget );
 
-  iMaxDamage := (BF_MAXDAMAGE in FFlags) 
+  iMaxDamage := (BF_MAXDAMAGE in FFlags)
              or CallHookCan( Hook_OnCanMaxDamage, [ aItem, aAltFire ] )
              or aItem.CallHookCan( Hook_OnCanMaxDamage, [ aAltFire, iBeing ] );
   if iMaxDamage then
@@ -2266,10 +2266,10 @@ begin
       if aItem.Flags[ IF_FARHIT ]
         then iIsHit := Roll( 10 + iToHit) >= 0
 	else iIsHit := Roll( 10 - (distance(FPosition, iCoord ) div 3 ) + iToHit) >= 0;
-      
+
       if iIsHit and ( not iLevel.isVisible( iCoord ) ) and ( not aItem.Flags[ IF_UNSEENHIT ] ) then
         iIsHit := (Random(10) > 4);
-      
+
       if aItem.Flags[ IF_AUTOHIT ] then iIsHit := True;
 
       if iIsHit and ( iBeing <> iAimedBeing ) then
@@ -2316,7 +2316,7 @@ begin
         end;
       end;
     end;
-    
+
     if iMisslePath.Done then
       if aItem.Flags[ IF_EXACTHIT ] then
         Break;

@@ -1,14 +1,14 @@
 """YAML data loader."""
 
 from pathlib import Path
-from typing import Dict, List
+
 import yaml
 
-from .models import BeingData, ItemData
 from ..map.cell import CellFactory
+from .models import BeingData, ItemData
 
 
-def load_yaml(path: Path) -> Dict:
+def load_yaml(path: Path) -> dict:
     """
     Load and parse YAML file.
 
@@ -22,12 +22,12 @@ def load_yaml(path: Path) -> Dict:
         FileNotFoundError: If file doesn't exist
         yaml.YAMLError: If YAML is invalid
     """
-    with open(path, 'r', encoding='utf-8') as f:
+    with open(path, encoding="utf-8") as f:
         data = yaml.safe_load(f)
     return data if data is not None else {}
 
 
-def load_beings(path: Path) -> List[BeingData]:
+def load_beings(path: Path) -> list[BeingData]:
     """
     Load being definitions from YAML.
 
@@ -41,7 +41,7 @@ def load_beings(path: Path) -> List[BeingData]:
         ValidationError: If data doesn't match schema
     """
     data = load_yaml(path)
-    beings_list = data.get('beings', [])
+    beings_list = data.get("beings", [])
 
     # Validate each being
     validated_beings = []
@@ -52,7 +52,7 @@ def load_beings(path: Path) -> List[BeingData]:
     return validated_beings
 
 
-def load_items(path: Path) -> List[ItemData]:
+def load_items(path: Path) -> list[ItemData]:
     """
     Load item definitions from YAML.
 
@@ -66,7 +66,7 @@ def load_items(path: Path) -> List[ItemData]:
         ValidationError: If data doesn't match schema
     """
     data = load_yaml(path)
-    items_list = data.get('items', [])
+    items_list = data.get("items", [])
 
     # Validate each item
     validated_items = []
@@ -89,7 +89,7 @@ def load_cells(path: Path) -> None:
         yaml.YAMLError: If YAML is invalid
     """
     data = load_yaml(path)
-    cells_list = data.get('cells', [])
+    cells_list = data.get("cells", [])
 
     # Initialize CellFactory
     CellFactory.initialize(cells_list)

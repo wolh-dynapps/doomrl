@@ -66,7 +66,7 @@ register_level "the_lava_pits"
 ]=]
 		generator.place_tile( translation, map, 2, 2 )
 
-		local second = core.bydiff{ "lostsoul", "cacodemon", "cacodemon", "pain" }		
+		local second = core.bydiff{ "lostsoul", "cacodemon", "cacodemon", "pain" }
 		level:summon{ "lostsoul", 14 + 2*DIFFICULTY, cell = "lava" }
 		level:summon{ second,     5  +   DIFFICULTY, cell = "lava" }
 

@@ -1,7 +1,6 @@
 """Game constants, enums, and color definitions."""
 
 from enum import IntEnum
-from typing import Dict, Tuple
 
 # Screen dimensions
 SCREEN_WIDTH = 80
@@ -29,7 +28,7 @@ MAGENTA = (128, 0, 128)
 LIGHTMAGENTA = (255, 0, 255)
 
 # Color map for YAML/data-driven access
-COLOR_MAP: Dict[str, Tuple[int, int, int]] = {
+COLOR_MAP: dict[str, tuple[int, int, int]] = {
     "black": BLACK,
     "darkgray": DARKGRAY,
     "lightgray": LIGHTGRAY,
@@ -51,6 +50,7 @@ COLOR_MAP: Dict[str, Tuple[int, int, int]] = {
 
 class DamageType(IntEnum):
     """Types of damage in the game."""
+
     BULLET = 0
     SHRAPNEL = 1
     MELEE = 2
@@ -61,6 +61,7 @@ class DamageType(IntEnum):
 
 class ItemType(IntEnum):
     """Types of items in the game."""
+
     RANGED = 0
     MELEE = 1
     ARMOR = 2
@@ -71,6 +72,7 @@ class ItemType(IntEnum):
 
 class EquipSlot(IntEnum):
     """Equipment slots for items."""
+
     WEAPON = 0
     ARMOR = 1
     BOOTS = 2
@@ -79,7 +81,7 @@ class EquipSlot(IntEnum):
 
 
 # Tile characters (ASCII)
-TILES: Dict[str, str] = {
+TILES: dict[str, str] = {
     "FLOOR": ".",
     "WALL": "#",
     "DOOR": "+",

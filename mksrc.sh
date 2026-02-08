@@ -22,7 +22,7 @@ DIST_TMP_PATH=pkg/"$SRC_BASE_NAME"/
 
 
 rm -Rf "$DIST_TMP_PATH"
-/bin/mkdir "$DIST_TMP_PATH"  "$DIST_TMP_PATH"bin/  "$DIST_TMP_PATH"src/ "$DIST_TMP_PATH"bin/mortem/ "$DIST_TMP_PATH"bin/screenshot/ 
+/bin/mkdir "$DIST_TMP_PATH"  "$DIST_TMP_PATH"bin/  "$DIST_TMP_PATH"src/ "$DIST_TMP_PATH"bin/mortem/ "$DIST_TMP_PATH"bin/screenshot/
 
 # Copy regular files to temp dir
 cp -R "$BINDIR"/doomrl.wad \
@@ -32,7 +32,7 @@ cp -R "$BINDIR"/doomrl.wad \
       "$DIST_TMP_PATH"bin
 
 cp "$BINDIR"/doomrl_dist.ini "$DIST_TMP_PATH"bin/doomrl.ini
- 
+
 cp -R "$BINDIR"/music \
       "$BINDIR"/wav \
       "$BINDIR"/data \
@@ -45,7 +45,7 @@ cp -R "$SRCDIR"/*.inc "$DIST_TMP_PATH"src
 cp -R "$SRCDIR"/*.lpi "$DIST_TMP_PATH"src
 cp -R "$SRCDIR"/*.sh "$DIST_TMP_PATH"src
 cp -R "$SRCDIR"/Makefile "$DIST_TMP_PATH"src
-     
+
 cp "$BINDIR"/mortem/'!readme.txt' "$DIST_TMP_PATH"bin/mortem/
 cp "$BINDIR"/screenshot/'!readme.txt' "$DIST_TMP_PATH"bin/screenshot/
 
@@ -72,8 +72,8 @@ DIST_ARCHIVE_NAME="$SRC_BASE_NAME".zip
 
 cd pkg
 rm -f "$DIST_ARCHIVE_NAME"
-zip -r "$DIST_ARCHIVE_NAME" "$SRC_BASE_NAME" 
-cd .. 
+zip -r "$DIST_ARCHIVE_NAME" "$SRC_BASE_NAME"
+cd ..
 
 #tar czf "$DIST_ARCHIVE_NAME" "$ARCHIVE_BASE_NAME"
 #pushd > /dev/null

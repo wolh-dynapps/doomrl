@@ -4,7 +4,8 @@ Matches original DoomRL confirmation prompts: displays [y/n] message,
 blocks until player confirms or cancels.
 """
 
-from typing import Optional, Callable
+from collections.abc import Callable
+
 import tcod.event
 
 
@@ -16,7 +17,7 @@ class ConfirmationPrompt:
     Used for: save/quit, descend with enemies visible, drop equipped items.
     """
 
-    def __init__(self, message: str, callback: Optional[Callable] = None):
+    def __init__(self, message: str, callback: Callable | None = None):
         """
         Initialize confirmation prompt.
 
@@ -25,9 +26,9 @@ class ConfirmationPrompt:
             callback: Function to call if confirmed (optional)
         """
         self.message = message
-        self.callback: Optional[Callable] = callback
+        self.callback: Callable | None = callback
 
-    def handle_input(self, key: tcod.event.KeySym) -> Optional[bool]:
+    def handle_input(self, key: tcod.event.KeySym) -> bool | None:
         """
         Handle key input for the confirmation prompt.
 
@@ -45,7 +46,7 @@ class ConfirmationPrompt:
         # Any other key: still waiting
         return None
 
-    def render(self, console: 'tcod.console.Console') -> None:
+    def render(self, console: "tcod.console.Console") -> None:
         """
         Render confirmation prompt on the console.
 
@@ -55,21 +56,19 @@ class ConfirmationPrompt:
             console: tcod console to draw on
         """
         import tcod.libtcodpy
+
         from ..engine.constants import YELLOW
 
         console.print(
-            console.width // 2, console.height - 1,
+            console.width // 2,
+            console.height - 1,
             self.message,
             fg=YELLOW,
             alignment=tcod.libtcodpy.CENTER,
         )
 
 
-def confirm_action(
-    console: 'tcod.console.Console',
-    context: 'tcod.context.Context',
-    message: str
-) -> bool:
+def confirm_action(console: "tcod.console.Console", context: "tcod.context.Context", message: str) -> bool:
     """
     Blocking confirmation prompt (for use outside game loop).
 
@@ -85,11 +84,13 @@ def confirm_action(
         True if confirmed, False if denied
     """
     import tcod.libtcodpy
+
     from ..engine.constants import YELLOW
 
     while True:
         console.print(
-            console.width // 2, console.height - 1,
+            console.width // 2,
+            console.height - 1,
             message,
             fg=YELLOW,
             alignment=tcod.libtcodpy.CENTER,

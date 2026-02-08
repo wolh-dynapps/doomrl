@@ -1,6 +1,6 @@
 {rControls}
 
-  Most keybindings can be redefined via the file Settings menu. The 
+  Most keybindings can be redefined via the file Settings menu. The
   following set describes the standard layout, and does not reflect
   any changes you may have made to your keybindings.
 
@@ -8,16 +8,16 @@
   {!Arrows}      -- Walking around (PgUp, PgDn, Home, End diagonally!)
   {!Arrows+Ctrl} -- Manually move target reticule
   {!TAB}         -- Switch between targets
-  
+
   {!h}       -- Run on-line help
-  {!SPACE}   -- Action - open doors, close doors, use levers/switches or 
+  {!SPACE}   -- Action - open doors, close doors, use levers/switches or
             go down stairs (you won't be able to come back!)
   {!g}       -- Pick up item from floor
   {!SHIFT-g} -- Use/wield/wear item from floor/pull lever/switch
   {!f}       -- Fire of equipped weapon
   {!SHIFT-f} -- Alternative Fire of equipped weapon (if available)
   {!r}       -- Reload equipped weapon
-  {!SHIFT-r} -- Reload both when dual-wielding or 
+  {!SHIFT-r} -- Reload both when dual-wielding or
                 special reload weapon (if present)
   {!m}       -- more info about targeted enemy
   {!SHIFT-m} -- more info about self
@@ -43,23 +43,23 @@
 
   {!Backspace} -- drop selected item
   {!1}..{!9}     -- mark as quick use/wear/wield
-  
+
 {rEquipment screen}
 
   Selecting a worn item will unequip it. Selecting an empty slot will
   let you choose an item. Note though, that switching through the
   inventory screen is faster.
-  
+
   {!Backspace} -- drop selected item
   {!Tab}       -- swap item with item in inventory
-  
+
 {rManual targeting (legacy option)}
 
   {!t}       -- Manual targeting of equipped weapon
   {!SHIFT-r} -- Alternative manual targeting of equipped weapon (if available)
 
 {rKeys while manual targeting}
-   
+
   {!Arrows}      -- move target line
   {!TAB}         -- toggle target
   {!m}           -- more information

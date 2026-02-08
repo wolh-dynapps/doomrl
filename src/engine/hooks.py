@@ -1,8 +1,9 @@
 """Hook system for event dispatch and game logic chaining."""
 
-from enum import IntEnum
-from typing import Callable, Dict, List, Any, Optional
 from collections import defaultdict
+from collections.abc import Callable
+from enum import IntEnum
+from typing import Any
 
 
 class HookType(IntEnum):
@@ -10,6 +11,7 @@ class HookType(IntEnum):
     All game hook types. Based on original drlhooks.pas.
     Phase 1 focuses on critical hooks; others are placeholders for future phases.
     """
+
     # Entity lifecycle
     ON_CREATE = 0
     ON_ACTION = 1
@@ -112,6 +114,7 @@ class HookPriority(IntEnum):
     Hook priority chain order.
     Matches original DoomRL chaining: Trait -> Being -> Item -> Level -> Module -> Challenge -> Core
     """
+
     TRAIT = 0
     BEING = 1
     ITEM = 2
@@ -142,9 +145,7 @@ class HookSystem:
         """
         self.debug_trace = debug_trace
         # hooks[hook_type][priority] = [callbacks]
-        self._hooks: Dict[HookType, Dict[HookPriority, List[Callable]]] = defaultdict(
-            lambda: defaultdict(list)
-        )
+        self._hooks: dict[HookType, dict[HookPriority, list[Callable]]] = defaultdict(lambda: defaultdict(list))
 
     def register(
         self,
@@ -220,9 +221,7 @@ class HookSystem:
                     callback_result = callback(source, *args, **kwargs)
 
                     if self.debug_trace:
-                        print(
-                            f"  [{priority.name}] {callback.__name__} -> {callback_result}"
-                        )
+                        print(f"  [{priority.name}] {callback.__name__} -> {callback_result}")
 
                     # Check for block sentinel
                     if callback_result is HOOK_BLOCK:
@@ -235,9 +234,7 @@ class HookSystem:
                         result = True
 
                 except Exception as e:
-                    print(
-                        f"Error in hook {hook_type.name} [{priority.name}] {callback.__name__}: {e}"
-                    )
+                    print(f"Error in hook {hook_type.name} [{priority.name}] {callback.__name__}: {e}")
 
         return result
 
@@ -245,7 +242,7 @@ class HookSystem:
         """Clear all registered hooks."""
         self._hooks.clear()
 
-    def get_hook_count(self, hook_type: Optional[HookType] = None) -> int:
+    def get_hook_count(self, hook_type: HookType | None = None) -> int:
         """
         Get count of registered callbacks.
 
@@ -256,13 +253,6 @@ class HookSystem:
             Number of registered callbacks
         """
         if hook_type is not None:
-            return sum(
-                len(callbacks)
-                for callbacks in self._hooks.get(hook_type, {}).values()
-            )
+            return sum(len(callbacks) for callbacks in self._hooks.get(hook_type, {}).values())
 
-        return sum(
-            len(callbacks)
-            for hook_dict in self._hooks.values()
-            for callbacks in hook_dict.values()
-        )
+        return sum(len(callbacks) for hook_dict in self._hooks.values() for callbacks in hook_dict.values())

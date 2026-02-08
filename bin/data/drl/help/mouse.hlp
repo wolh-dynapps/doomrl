@@ -2,7 +2,7 @@
 
 LMB, MMB, RMB is left/middle/right mouse button:
 
-  {!LMB}             -- travel to given destination, open door if next to it, 
+  {!LMB}             -- travel to given destination, open door if next to it,
                      melee attack if on enemy and next to him. Travel needs
                      to target explored square, and is automatic as long as
                      there are no enemies in sight, otherwise just one move
@@ -10,7 +10,7 @@ LMB, MMB, RMB is left/middle/right mouse button:
                      then pickup, else inventory
   {!Alt-LMB} on {!self} -- inventory
 
-  {!RMB}             -- fire at the targeted square or enemy, reload if 
+  {!RMB}             -- fire at the targeted square or enemy, reload if
                      magazine empty
   {!RMB} on {!self}     -- reload
 

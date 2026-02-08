@@ -17,7 +17,7 @@
 [new] -- GJ#144: UI - quickslot support for gamepad
 [mod] -- GH#333: changed knockback calculation so that even lower knockback armor protection matters
 [mod] -- GJ#166: phasing will try not to place the player on any liquid
-[mod] -- GJ#165: direct hit damage calculated before knockback 
+[mod] -- GJ#165: direct hit damage calculated before knockback
 [mod] -- GH#---: on kill all special level trigger once each enemy is killed once
 [mod] -- GH#328: UI - inv/eq/trait/char keys are active when panel is up!
 [mod] -- GH#---: level up happens after the player turn
@@ -84,7 +84,7 @@
 [mod] -- GH#142: minor improvements in level generation
 [mod] -- GH#279: no-drop is now per item, not per-enemy, so rezzed enemies pickups will drop
 [mod] -- GH#000: difficulty dependent attempt for a safe zone for spawning
-[mod] -- GH#114: improved bridge placement 
+[mod] -- GH#114: improved bridge placement
 [mod] -- GH#267: captains now have 40 ammo [brisbang]
 [mod] -- GH#267: nightmare viles explosion size 2 [brisbang]
 [mod] -- GH#269: Frag shotgun is now a 6d3, 0.5s shotty with level 10 and weight 3 [brisbang]
@@ -161,7 +161,7 @@
 [fix] -- GH#223: Abyssal Plains raising walls will clear tiles and destroy items
 [fix] -- GH#000: thrown weapons will respect berserk damage multiplier
 [fix] -- GH#201: fixed flickering on Linux ncurses build
-[fix] -- GH#201: fixed explosion refresh issues when running in console mode 
+[fix] -- GH#201: fixed explosion refresh issues when running in console mode
 [fix] -- GH#000: MAJOR - dodge chance was calculated wrong (too high), fixed
 [fix] -- GH#175: projectiles will no longer pass through walls at weird angles
 [fix] -- GH#018: player info will show level name instead of "level X of Phobos Base"
@@ -1084,7 +1084,7 @@
 [add] -- Possibility to bind MP3Files instead
 [add] -- Prepared bindings for MP3's from www.sirgalahad.org/paul/
 [add] -- Saving on crash, finally! (greetings to R. Dan Henry)
-[add] -- new level TYPE! (dedicated to Archibald ;-) ). 
+[add] -- new level TYPE! (dedicated to Archibald ;-) ).
 [add] -- another deadly level TYPE!
 [add] -- killrate in mortem
 [mod] -- Boots get more damaged

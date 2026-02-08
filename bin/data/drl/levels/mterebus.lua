@@ -109,7 +109,7 @@ register_level "mt_erebus"
 
 		generator.place_tile( translation, map, 2, 2 )
 
-		local second = core.bydiff{ "lostsoul", "cacodemon", "cacodemon", "pain" }		
+		local second = core.bydiff{ "lostsoul", "cacodemon", "cacodemon", "pain" }
 
 		level.data.zone1a = area(50,  5, 64, 16)
 		level.data.zone1b = area(55,  4, 59, 17)

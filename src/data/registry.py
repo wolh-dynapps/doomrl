@@ -1,10 +1,9 @@
 """Central data registry for game content."""
 
 from pathlib import Path
-from typing import Dict, List
 
+from .loader import load_beings, load_cells, load_items
 from .models import BeingData, ItemData
-from .loader import load_beings, load_items, load_cells
 
 
 class DataRegistry:
@@ -16,8 +15,8 @@ class DataRegistry:
 
     def __init__(self):
         """Initialize empty registry."""
-        self.beings: Dict[str, BeingData] = {}
-        self.items: Dict[str, ItemData] = {}
+        self.beings: dict[str, BeingData] = {}
+        self.items: dict[str, ItemData] = {}
 
     def load_all(self, data_dir: Path) -> None:
         """
@@ -84,7 +83,7 @@ class DataRegistry:
             raise KeyError(f"Item '{id}' not found in registry")
         return self.items[id]
 
-    def get_beings_for_level(self, level: int) -> List[BeingData]:
+    def get_beings_for_level(self, level: int) -> list[BeingData]:
         """
         Get all beings that can spawn on given dungeon level.
 
@@ -100,7 +99,7 @@ class DataRegistry:
                 valid_beings.append(being)
         return valid_beings
 
-    def get_items_by_type(self, item_type: str) -> List[ItemData]:
+    def get_items_by_type(self, item_type: str) -> list[ItemData]:
         """
         Get all items of given type.
 

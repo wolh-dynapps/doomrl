@@ -1,6 +1,6 @@
 """Turn scheduler for round-robin turn processing with speed modifiers."""
 
-from typing import Optional, TYPE_CHECKING
+from typing import TYPE_CHECKING, Optional
 
 if TYPE_CHECKING:
     from ..entities.being import Being
@@ -21,12 +21,12 @@ class TurnScheduler:
 
     def __init__(self):
         """Initialize the turn scheduler."""
-        self.beings: list['Being'] = []
+        self.beings: list[Being] = []
         self.current_index: int = 0
         # Energy accumulator per being (for speed)
         self.energy: dict[str, int] = {}
 
-    def reset(self, level: 'Level', player: 'Player') -> None:
+    def reset(self, level: "Level", player: "Player") -> None:
         """
         Reset scheduler with current level beings.
 
@@ -44,7 +44,7 @@ class TurnScheduler:
         # Initialize energy for all beings
         self.energy = {being.id: 0 for being in self.beings}
 
-    def next_actor(self) -> Optional['Being']:
+    def next_actor(self) -> Optional["Being"]:
         """
         Get next being that should act.
 
@@ -87,7 +87,7 @@ class TurnScheduler:
         # All beings exhausted energy, return None
         return None
 
-    def remove_being(self, being: 'Being') -> None:
+    def remove_being(self, being: "Being") -> None:
         """
         Remove being from scheduler (when killed).
 
@@ -105,7 +105,7 @@ class TurnScheduler:
             if being.id in self.energy:
                 del self.energy[being.id]
 
-    def add_being(self, being: 'Being') -> None:
+    def add_being(self, being: "Being") -> None:
         """
         Add being to scheduler (when spawned).
 

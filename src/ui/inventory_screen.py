@@ -1,11 +1,12 @@
 """Inventory screen UI for browsing and managing items."""
 
-from typing import Optional, TYPE_CHECKING
+from typing import TYPE_CHECKING, Optional
+
 import tcod
 
 if TYPE_CHECKING:
-    from ..entities.player import Player
     from ..entities.item import Item
+    from ..entities.player import Player
 
 
 class InventoryScreen:
@@ -18,7 +19,7 @@ class InventoryScreen:
     - Action hints (drop, equip, use, close)
     """
 
-    def __init__(self, player: 'Player'):
+    def __init__(self, player: "Player"):
         """
         Initialize inventory screen.
 
@@ -29,7 +30,7 @@ class InventoryScreen:
         self.selected_index: int = 0
         self.mode: str = "browse"  # browse, item_action
 
-    def render(self, console: tcod.Console) -> None:
+    def render(self, console: tcod.console.Console) -> None:
         """
         Render the inventory screen to console.
 
@@ -48,7 +49,7 @@ class InventoryScreen:
         y += 1
 
         # Weapon
-        weapon = self.player.equipment.get('weapon')
+        weapon = self.player.equipment.get("weapon")
         if weapon:
             weapon_str = f"  Weapon: {weapon.name}"
             if weapon.ammo_current is not None and weapon.ammo_max > 0:
@@ -59,7 +60,7 @@ class InventoryScreen:
         y += 1
 
         # Armor
-        armor = self.player.equipment.get('armor')
+        armor = self.player.equipment.get("armor")
         if armor:
             armor_str = f"  Armor: {armor.name} ({armor.armor_value})"
             console.print(0, y, armor_str, fg=(255, 255, 255))
@@ -68,7 +69,7 @@ class InventoryScreen:
         y += 1
 
         # Boots
-        boots = self.player.equipment.get('boots')
+        boots = self.player.equipment.get("boots")
         if boots:
             boots_str = f"  Boots: {boots.name}"
             console.print(0, y, boots_str, fg=(255, 255, 255))
@@ -77,14 +78,14 @@ class InventoryScreen:
         y += 1
 
         # Prepared slots
-        prepared1 = self.player.equipment.get('prepared1')
+        prepared1 = self.player.equipment.get("prepared1")
         if prepared1:
             console.print(0, y, f"  Prepared 1: {prepared1.name}", fg=(255, 255, 255))
         else:
             console.print(0, y, "  Prepared 1: none", fg=(128, 128, 128))
         y += 1
 
-        prepared2 = self.player.equipment.get('prepared2')
+        prepared2 = self.player.equipment.get("prepared2")
         if prepared2:
             console.print(0, y, f"  Prepared 2: {prepared2.name}", fg=(255, 255, 255))
         else:
@@ -104,7 +105,7 @@ class InventoryScreen:
                 if i >= 26:  # Max 26 items (a-z)
                     break
 
-                letter = chr(ord('a') + i)
+                letter = chr(ord("a") + i)
                 item_str = f"  {letter}) {item.name}"
 
                 # Add quantity for stackable items
@@ -127,7 +128,7 @@ class InventoryScreen:
         hints = "[d]rop  [e]quip  [u]se  [ESC] close"
         console.print(0, bottom_y, hints, fg=(128, 128, 128))
 
-    def handle_input(self, action: str) -> Optional[str]:
+    def handle_input(self, action: str) -> str | None:
         """
         Handle input action and return result.
 
@@ -138,41 +139,41 @@ class InventoryScreen:
             Action result string, or None
         """
         # Navigation
-        if action in ['move_n', 'move_nw', 'move_ne']:
+        if action in ["move_n", "move_nw", "move_ne"]:
             if self.selected_index > 0:
                 self.selected_index -= 1
             return None
 
-        if action in ['move_s', 'move_sw', 'move_se']:
+        if action in ["move_s", "move_sw", "move_se"]:
             if self.selected_index < len(self.player.inventory) - 1:
                 self.selected_index += 1
             return None
 
         # Letter key selection (a-z) - handled by caller
-        if action.startswith('select_'):
-            letter = action.split('_')[1]
-            index = ord(letter) - ord('a')
+        if action.startswith("select_"):
+            letter = action.split("_")[1]
+            index = ord(letter) - ord("a")
             if 0 <= index < len(self.player.inventory):
                 self.selected_index = index
             return None
 
         # Actions on selected item
-        if action == 'd' or action == 'drop':
-            return 'drop'
+        if action == "d" or action == "drop":
+            return "drop"
 
-        if action == 'e' or action == 'equip':
-            return 'equip'
+        if action == "e" or action == "equip":
+            return "equip"
 
-        if action == 'u' or action == 'use':
-            return 'use'
+        if action == "u" or action == "use":
+            return "use"
 
         # Close inventory
-        if action in ['quit', 'cancel', 'inventory']:
-            return 'close'
+        if action in ["quit", "cancel", "inventory"]:
+            return "close"
 
         return None
 
-    def get_selected_item(self) -> Optional['Item']:
+    def get_selected_item(self) -> Optional["Item"]:
         """
         Get currently selected item.
 

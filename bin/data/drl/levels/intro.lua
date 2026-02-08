@@ -220,7 +220,7 @@ register_level "intro"
 			-- XXX Can we discover the actual key registered for the action?
 			ui.set_hint("")
 			local p = player.position
-			
+
 			if p.x < 14 then
 				if ui.is_pad() then
 					ui.set_hint("Hint : hold left joy for direction, press <{!A}> to confirm move!")

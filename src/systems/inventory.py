@@ -1,12 +1,12 @@
 """Inventory management system for pickup, drop, equip, unequip, and use."""
 
-from typing import Optional, TYPE_CHECKING
+from typing import TYPE_CHECKING, Optional
 
 if TYPE_CHECKING:
-    from ..entities.player import Player
-    from ..entities.item import Item
-    from ..map.level import Level
     from ..engine.hooks import HookSystem
+    from ..entities.item import Item
+    from ..entities.player import Player
+    from ..map.level import Level
 
 from ..engine.constants import EquipSlot, ItemType
 
@@ -24,12 +24,8 @@ class InventorySystem:
     """
 
     def pickup_item(
-        self,
-        player: 'Player',
-        level: 'Level',
-        hooks: 'HookSystem',
-        item: Optional['Item'] = None
-    ) -> Optional['Item']:
+        self, player: "Player", level: "Level", hooks: "HookSystem", item: Optional["Item"] = None
+    ) -> Optional["Item"]:
         """
         Pick up an item from the player's position.
 
@@ -84,13 +80,7 @@ class InventorySystem:
 
         return item
 
-    def drop_item(
-        self,
-        player: 'Player',
-        item: 'Item',
-        level: 'Level',
-        hooks: 'HookSystem'
-    ) -> bool:
+    def drop_item(self, player: "Player", item: "Item", level: "Level", hooks: "HookSystem") -> bool:
         """
         Drop item from inventory to current position.
 
@@ -124,12 +114,7 @@ class InventorySystem:
 
         return True
 
-    def equip_item(
-        self,
-        player: 'Player',
-        item: 'Item',
-        hooks: 'HookSystem'
-    ) -> bool:
+    def equip_item(self, player: "Player", item: "Item", hooks: "HookSystem") -> bool:
         """
         Equip item from inventory to appropriate slot.
 
@@ -167,12 +152,7 @@ class InventorySystem:
 
         return True
 
-    def unequip_item(
-        self,
-        player: 'Player',
-        slot: EquipSlot,
-        hooks: 'HookSystem'
-    ) -> Optional['Item']:
+    def unequip_item(self, player: "Player", slot: EquipSlot, hooks: "HookSystem") -> Optional["Item"]:
         """
         Unequip item from slot and return to inventory.
 
@@ -198,12 +178,7 @@ class InventorySystem:
 
         return item
 
-    def use_item(
-        self,
-        player: 'Player',
-        item: 'Item',
-        hooks: 'HookSystem'
-    ) -> bool:
+    def use_item(self, player: "Player", item: "Item", hooks: "HookSystem") -> bool:
         """
         Use a consumable item.
 
@@ -224,7 +199,7 @@ class InventorySystem:
         used = False
 
         # Small health: restore 15 HP
-        if 'small_health' in item.prototype_id or 'medikit' in item.prototype_id:
+        if "small_health" in item.prototype_id or "medikit" in item.prototype_id:
             heal_amount = 15
             old_hp = player.hp
             player.hp = min(player.max_hp, player.hp + heal_amount)
@@ -233,7 +208,7 @@ class InventorySystem:
                 used = True
 
         # Large health: restore 40 HP
-        elif 'large_health' in item.prototype_id:
+        elif "large_health" in item.prototype_id:
             heal_amount = 40
             old_hp = player.hp
             player.hp = min(player.max_hp, player.hp + heal_amount)
@@ -252,7 +227,7 @@ class InventorySystem:
 
     # Helper methods
 
-    def _try_stack_ammo(self, player: 'Player', ammo_item: 'Item') -> bool:
+    def _try_stack_ammo(self, player: "Player", ammo_item: "Item") -> bool:
         """
         Try to stack ammo with existing ammo in inventory.
 
@@ -273,28 +248,25 @@ class InventorySystem:
         player.add_to_inventory(ammo_item)
         return True
 
-    def _is_equipped(self, player: 'Player', item: 'Item') -> bool:
+    def _is_equipped(self, player: "Player", item: "Item") -> bool:
         """Check if item is currently equipped."""
-        for slot_item in player.equipment.values():
-            if slot_item is item:
-                return True
-        return False
+        return any(slot_item is item for slot_item in player.equipment.values())
 
-    def _get_equipped_slot(self, player: 'Player', item: 'Item') -> Optional[EquipSlot]:
+    def _get_equipped_slot(self, player: "Player", item: "Item") -> EquipSlot | None:
         """Get the slot where item is equipped."""
         slot_map = {
-            'weapon': EquipSlot.WEAPON,
-            'armor': EquipSlot.ARMOR,
-            'boots': EquipSlot.BOOTS,
-            'prepared1': EquipSlot.PREPARED1,
-            'prepared2': EquipSlot.PREPARED2,
+            "weapon": EquipSlot.WEAPON,
+            "armor": EquipSlot.ARMOR,
+            "boots": EquipSlot.BOOTS,
+            "prepared1": EquipSlot.PREPARED1,
+            "prepared2": EquipSlot.PREPARED2,
         }
         for slot_name, slot_item in player.equipment.items():
             if slot_item is item:
                 return slot_map.get(slot_name)
         return None
 
-    def _item_type_to_slot(self, item: 'Item') -> Optional[EquipSlot]:
+    def _item_type_to_slot(self, item: "Item") -> EquipSlot | None:
         """
         Determine equipment slot from item type.
 

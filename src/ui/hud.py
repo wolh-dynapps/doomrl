@@ -4,8 +4,6 @@ Displays HP (color-coded), armor, weapon [ammo], dungeon level, and XP
 in the bottom 3 rows of the screen.
 """
 
-from typing import Optional, Tuple
-
 
 class HUD:
     """Heads-Up Display showing player vitals."""
@@ -57,13 +55,13 @@ class HUD:
         self.xp = xp
         self.xp_next = xp_next
 
-    def get_hp_color(self) -> Tuple[int, int, int]:
+    def get_hp_color(self) -> tuple[int, int, int]:
         """Get color for HP display based on percentage.
 
         Returns:
             RGB color tuple (green -> yellow -> red as HP decreases)
         """
-        from src.engine.constants import LIGHTGREEN, YELLOW, LIGHTRED, DARKRED
+        from src.engine.constants import DARKRED, LIGHTGREEN, LIGHTRED, YELLOW
 
         hp_percent = self.hp / self.max_hp if self.max_hp > 0 else 0
 

@@ -35,7 +35,7 @@ end;
 implementation
 
 uses vtig, drlbase;
- 
+
 constructor TConfirmView.Create;
 begin
   Initialize;

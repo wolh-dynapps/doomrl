@@ -84,7 +84,7 @@ register_level "central_processing"
 				return true
 			end,
 		}
-	
+
 		register_item "lever_centralprocessing4"
 		{
 			name   = "lever",
@@ -107,7 +107,7 @@ register_level "central_processing"
 				return true
 			end,
 		}
-	
+
 		register_item "lever_centralprocessing5"
 		{
 			name   = "lever",

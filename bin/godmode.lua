@@ -1,5 +1,5 @@
 -- ----------------------------------------------------------------------
---  This is the DRL initialization file. Modify at your own risk :). 
+--  This is the DRL initialization file. Modify at your own risk :).
 --  If you mess up something overwrite with a new godmode.lua.
 -- ----------------------------------------------------------------------
 
@@ -34,23 +34,23 @@ ForceRaw         = true
 Keytable = {}
 
 -- God commands
-Keytable["BACKSPACE"] = function() 
+Keytable["BACKSPACE"] = function()
 	ui.msg("Heal!")
-	player.hp = player.hpmax 
+	player.hp = player.hpmax
 end
-Keytable["F2"] = function() 
+Keytable["F2"] = function()
 	ui.msg("Regenerate!")
 	generator.regenerate( true )
 end
-Keytable["F3"] = function() 
+Keytable["F3"] = function()
 	ui.msg("Home!")
 	player:phase("stairs")
 end
-Keytable["F4"] = function() 
+Keytable["F4"] = function()
 	ui.msg("Next level!")
 	player:exit()
 end
-Keytable["F5"] = function() 
+Keytable["F5"] = function()
 	ui.msg("Visibility! "..player.x.."x"..player.y)
 	for c in area.FULL() do
 		local cell = cells[ level.map[ c ] ]
@@ -61,7 +61,7 @@ Keytable["F5"] = function()
 	level.flags[ LF_BEINGSVISIBLE ] = not level.flags[ LF_BEINGSVISIBLE ]
 	level.flags[ LF_ITEMSVISIBLE  ] = not level.flags[ LF_ITEMSVISIBLE  ]
 end
-Keytable["F6"]        = function() 
+Keytable["F6"]        = function()
 	player.inv:clear()
 	ui.msg("idkfa!")
 	if rawget(_G,"jhc") then
@@ -95,16 +95,16 @@ Keytable["F6"]        = function()
 		player.inv:add( "shell", { ammo = 50 } )
 	end
 end
-Keytable["F7"] = function() 
+Keytable["F7"] = function()
 	ui.msg("Teleport!")
 	player:phase()
 end
 
-Keytable["F8"] = function() 
+Keytable["F8"] = function()
 	ui.msg("+5000 Experience!")
 	player:add_exp(5000)
 end
-Keytable["SHIFT+F8"] = function() 
+Keytable["SHIFT+F8"] = function()
 	ui.msg("ARMAGEDDON!")
 	local list = {}
 	for b in level:beings() do
@@ -117,15 +117,15 @@ Keytable["SHIFT+F8"] = function()
 			b:kill()
 		end
 	end
-end 
+end
 
-Keytable["SHIFT+F2"] = function() 
+Keytable["SHIFT+F2"] = function()
 	local function query( c )
 		local cell = cells[ level:get_cell( c ) ]
 		if not cell.flags[ CF_BLOCKMOVE ] then
 			return true
 		end
-		if cell.flags[ CF_OPENABLE ] then 
+		if cell.flags[ CF_OPENABLE ] then
 			return true
 		end
 		return false

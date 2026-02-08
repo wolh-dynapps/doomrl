@@ -360,7 +360,7 @@ function drl.register_unique_items()
 	{
 		OnKill = function (self,being,target)
 			local damage = DAMAGE_BULLET
-			if target.eq.weapon then 
+			if target.eq.weapon then
 				damage = target.eq.weapon.damagetype
 			end
 
@@ -666,7 +666,7 @@ function drl.register_unique_items()
 	register_perk "perk_uacid"
 	{
 		OnPreReload = function( self, being )
-			if self.ammo == self.ammomax  then 
+			if self.ammo == self.ammomax  then
 				ui.msg("Your weapon is already loaded!")
 				return false
 			end

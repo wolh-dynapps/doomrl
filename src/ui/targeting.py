@@ -4,7 +4,7 @@ Faithful port of original DoomRL targeting: tab cycles visible enemies,
 displays targeting line, fire confirms attack on selected target.
 """
 
-from typing import List, Tuple, Optional, TYPE_CHECKING
+from typing import TYPE_CHECKING, Optional
 
 if TYPE_CHECKING:
     from ..entities.being import Being
@@ -14,7 +14,7 @@ if TYPE_CHECKING:
 
 import tcod.console
 
-from ..engine.constants import ItemType, YELLOW, WHITE, LIGHTRED, LIGHTGRAY
+from ..engine.constants import LIGHTGRAY, LIGHTRED, YELLOW, ItemType
 
 
 class TargetingSystem:
@@ -28,12 +28,12 @@ class TargetingSystem:
 
     def __init__(self):
         """Initialize targeting system."""
-        self.visible_targets: List['Being'] = []
+        self.visible_targets: list[Being] = []
         self.current_target_index: int = 0
-        self.targeting_line: List[Tuple[int, int]] = []
+        self.targeting_line: list[tuple[int, int]] = []
         self.active: bool = False
 
-    def start_targeting(self, player: 'Player', level: 'Level') -> None:
+    def start_targeting(self, player: "Player", level: "Level") -> None:
         """
         Begin targeting mode.
 
@@ -56,18 +56,15 @@ class TargetingSystem:
                 continue
             bx, by = being.x, being.y
             # Check if in FOV
-            if 0 <= bx < level.width and 0 <= by < level.height:
-                if level.visible[bx, by]:
-                    self.visible_targets.append(being)
+            if 0 <= bx < level.width and 0 <= by < level.height and level.visible[bx, by]:
+                self.visible_targets.append(being)
 
         if not self.visible_targets:
             self.active = False
             return
 
         # Sort by Chebyshev distance (closest first)
-        self.visible_targets.sort(
-            key=lambda b: max(abs(b.x - px), abs(b.y - py))
-        )
+        self.visible_targets.sort(key=lambda b: max(abs(b.x - px), abs(b.y - py)))
 
         # Calculate line to first target
         self._update_targeting_line(player)
@@ -90,7 +87,7 @@ class TargetingSystem:
         else:
             self.current_target_index = (self.current_target_index - 1) % len(self.visible_targets)
 
-    def update_line(self, player: 'Player') -> None:
+    def update_line(self, player: "Player") -> None:
         """
         Recalculate targeting line after cycling.
 
@@ -99,7 +96,7 @@ class TargetingSystem:
         """
         self._update_targeting_line(player)
 
-    def get_current_target(self) -> Optional['Being']:
+    def get_current_target(self) -> Optional["Being"]:
         """
         Get the currently selected target.
 
@@ -112,7 +109,7 @@ class TargetingSystem:
             return self.visible_targets[self.current_target_index]
         return None
 
-    def fire(self, player: 'Player', combat: 'CombatSystem') -> bool:
+    def fire(self, player: "Player", combat: "CombatSystem") -> bool:
         """
         Fire at the current target using equipped ranged weapon.
 
@@ -139,7 +136,7 @@ class TargetingSystem:
             return False
 
         # Fire
-        hit = combat.ranged_attack(player, target, weapon)
+        combat.ranged_attack(player, target, weapon)
         self.active = False
         return True  # Fired regardless of hit/miss
 
@@ -172,11 +169,11 @@ class TargetingSystem:
 
         # Draw targeting line (skip first cell = player, skip last = target)
         for x, y in self.targeting_line[1:-1]:
-            console.print(x, y + map_y_offset, '*', fg=YELLOW)
+            console.print(x, y + map_y_offset, "*", fg=YELLOW)
 
         # Highlight target
         tx, ty = target.x, target.y
-        char = getattr(target, 'sprite_char', '?')
+        char = getattr(target, "sprite_char", "?")
         console.print(tx, ty + map_y_offset, char, fg=LIGHTRED)
 
         # Target info bar
@@ -187,7 +184,7 @@ class TargetingSystem:
         idx_info = f"[{self.current_target_index + 1}/{len(self.visible_targets)}]"
         console.print(len(info) + 2, console.height - 3, idx_info, fg=LIGHTGRAY)
 
-    def _update_targeting_line(self, player: 'Player') -> None:
+    def _update_targeting_line(self, player: "Player") -> None:
         """Calculate Bresenham line from player to current target."""
         target = self.get_current_target()
         if target is None:
@@ -199,7 +196,7 @@ class TargetingSystem:
         self.targeting_line = self._bresenham_line(px, py, tx, ty)
 
     @staticmethod
-    def _bresenham_line(x0: int, y0: int, x1: int, y1: int) -> List[Tuple[int, int]]:
+    def _bresenham_line(x0: int, y0: int, x1: int, y1: int) -> list[tuple[int, int]]:
         """
         Bresenham line algorithm.
 

@@ -47,7 +47,7 @@ register_level "the_vaults"
 			desc  = "Clear The Vaults by luck on UV+",
 			level = 5,
 		}
-		
+
 	end,
 
 	Create = function ()
@@ -77,7 +77,7 @@ register_level "the_vaults"
 			['D'] = { "floor", being = core.bydiff{ nil,        nil,        nil,        "baron" }, armor = "rarmor" },
 			['E'] = { "floor", being = core.bydiff{ nil,        nil,        nil,        "arch",    "narch" } },
 			['F'] = { "floor", being = core.bydiff{ nil,        nil,        nil,        "baron" }, },
-			
+
 			['a'] = { "floor", item = level:roll_item( vault_weapon ) },
 			['b'] = { "floor", item = level:roll_item( vault_weapon ) },
 			['c'] = { "floor", item = level:roll_item( vault_weapon ) },

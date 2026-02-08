@@ -7,11 +7,11 @@ end
 
 function generator.bsp_area_split( ar, c, horizontal )
 	if horizontal then
-		return 
+		return
 			area( ar.a:clone(), coord( ar.b.x, c.y ) ),
 			area( coord( ar.a.x, c.y ), ar.b:clone() )
 	else
-		return 
+		return
 			area( ar.a:clone(), coord( c.x, ar.b.y ) ),
 			area( coord( c.x, ar.a.y ), ar.b:clone() )
 	end
@@ -37,7 +37,7 @@ function generator.bsp( self, ar, bsp_settings )
 	local wid = cells[ tiles.wall ].nid
 	local fid = cells[ tiles.floor ].nid
 	local did = wid
-	if tiles.door then 
+	if tiles.door then
 		did = cells[ tiles.door ].nid
 	end
 
@@ -72,7 +72,7 @@ function generator.bsp( self, ar, bsp_settings )
 					if e1 then
 						generator.bsp_place_wall( self, c, wid, did, e1, e2 )
 						counter = counter + 1
-		
+
 						local a1, a2 = generator.bsp_area_split( arc, c, ori )
 						local a1p = a1:proper()
 						local a2p = a2:proper()
@@ -170,7 +170,7 @@ function generator.bsp_recursive( self, rooms, bsp_settings )
 		local reserved  = false
 		local attempt   = count > 0 or bsp_settings.return_all
 		local match_bsp = ( size.x >= min.x and size.y >= min.y and ( ( not single ) or ( size.x >= single or size.y >= single ) ) )
-		
+
 		if size.x > max_side or size.y > max_side then
 			if attempt then
 				if not match_bsp then
@@ -182,7 +182,7 @@ function generator.bsp_recursive( self, rooms, bsp_settings )
 			attempt  = true
 		end
 		if attempt then
-			if reserved or match_bsp then 
+			if reserved or match_bsp then
 				self:fill( bsp_settings.tiles.wall, room )
 				self:fill( bsp_settings.tiles.floor, room:shrinked(1) )
 				generator.place_doors( self, room, doors )

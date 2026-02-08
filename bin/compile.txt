@@ -1,6 +1,6 @@
 ASCII help/logo.dat
 ASCII help/arachno.asc
-ASCII help/barmor.asc 
+ASCII help/barmor.asc
 ASCII help/baron.asc
 ASCII help/cacodemon.asc
 ASCII help/captain.asc
