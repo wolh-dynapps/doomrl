@@ -112,7 +112,6 @@ class Renderer:
             offset_x: X offset in console
             offset_y: Y offset in console
         """
-        from ..engine.constants import COLOR_MAP
 
         # Render monsters first
         for being in level.beings:
@@ -120,22 +119,20 @@ class Renderer:
                 continue  # Render player last
 
             if level.visible[being.x, being.y]:
-                fg = COLOR_MAP.get(being.color, (255, 255, 255))
                 self.console.print(
                     being.x + offset_x,
                     being.y + offset_y,
-                    being.char,
-                    fg=fg
+                    being.sprite_char,
+                    fg=being.sprite_color
                 )
 
         # Render player last (on top)
         if level.visible[player.x, player.y]:
-            fg = COLOR_MAP.get(player.color, (255, 255, 255))
             self.console.print(
                 player.x + offset_x,
                 player.y + offset_y,
-                player.char,
-                fg=fg
+                player.sprite_char,
+                fg=player.sprite_color
             )
 
     def render_items(
@@ -154,16 +151,14 @@ class Renderer:
             offset_x: X offset in console
             offset_y: Y offset in console
         """
-        from ..engine.constants import COLOR_MAP
 
         for item in level.items:
             if level.visible[item.x, item.y]:
-                fg = COLOR_MAP.get(item.color, (255, 255, 255))
                 self.console.print(
                     item.x + offset_x,
                     item.y + offset_y,
-                    item.char,
-                    fg=fg
+                    item.sprite_char,
+                    fg=item.sprite_color
                 )
 
     @staticmethod
