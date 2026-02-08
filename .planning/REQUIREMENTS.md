@@ -136,69 +136,75 @@ Which phases cover which requirements. Updated during roadmap creation.
 
 | Requirement | Phase | Status |
 |-------------|-------|--------|
-| ENG-01 | — | Pending |
-| ENG-02 | — | Pending |
-| ENG-03 | — | Pending |
-| ENG-04 | — | Pending |
-| ENG-05 | — | Pending |
-| ENT-01 | — | Pending |
-| ENT-02 | — | Pending |
-| ENT-03 | — | Pending |
-| ENT-04 | — | Pending |
-| ENT-05 | — | Pending |
-| MAP-01 | — | Pending |
-| MAP-02 | — | Pending |
-| MAP-03 | — | Pending |
-| MAP-04 | — | Pending |
-| MAP-05 | — | Pending |
-| MAP-06 | — | Pending |
-| CMB-01 | — | Pending |
-| CMB-02 | — | Pending |
-| CMB-03 | — | Pending |
-| CMB-04 | — | Pending |
-| CMB-05 | — | Pending |
-| CMB-06 | — | Pending |
-| PRG-01 | — | Pending |
-| PRG-02 | — | Pending |
-| PRG-03 | — | Pending |
-| PRG-04 | — | Pending |
-| PRG-05 | — | Pending |
-| PRG-06 | — | Pending |
-| GMD-01 | — | Pending |
-| GMD-02 | — | Pending |
-| GMD-03 | — | Pending |
-| GMD-04 | — | Pending |
-| CON-01 | — | Pending |
-| CON-02 | — | Pending |
-| CON-03 | — | Pending |
-| CON-04 | — | Pending |
-| CON-05 | — | Pending |
-| UI-01 | — | Pending |
-| UI-02 | — | Pending |
-| UI-03 | — | Pending |
-| UI-04 | — | Pending |
-| UI-05 | — | Pending |
-| UI-06 | — | Pending |
-| UI-07 | — | Pending |
-| RND-01 | — | Pending |
-| RND-02 | — | Pending |
-| RND-03 | — | Pending |
-| AUD-01 | — | Pending |
-| AUD-02 | — | Pending |
-| AUD-03 | — | Pending |
-| MOD-01 | — | Pending |
-| MOD-02 | — | Pending |
-| MOD-03 | — | Pending |
-| DBG-01 | — | Pending |
-| DBG-02 | — | Pending |
-| MRT-01 | — | Pending |
-| MRT-02 | — | Pending |
+| ENG-01 | Phase 1 | Pending |
+| ENG-02 | Phase 1 | Pending |
+| ENG-03 | Phase 1 | Pending |
+| ENG-04 | Phase 1 | Pending |
+| ENG-05 | Phase 1 | Pending |
+| ENT-01 | Phase 1 | Pending |
+| ENT-02 | Phase 1 | Pending |
+| ENT-03 | Phase 1 | Pending |
+| ENT-04 | Phase 1 | Pending |
+| ENT-05 | Phase 1 | Pending |
+| MAP-01 | Phase 1 | Pending |
+| MAP-02 | Phase 1 | Pending |
+| MAP-03 | Phase 1 | Pending |
+| MAP-04 | Phase 1 | Pending |
+| MAP-05 | Phase 3 | Pending |
+| MAP-06 | Phase 1 | Pending |
+| CMB-01 | Phase 1 | Pending |
+| CMB-02 | Phase 1 | Pending |
+| CMB-03 | Phase 1 | Pending |
+| CMB-04 | Phase 1 | Pending |
+| CMB-05 | Phase 1 | Pending |
+| CMB-06 | Phase 1 | Pending |
+| PRG-01 | Phase 2 | Pending |
+| PRG-02 | Phase 2 | Pending |
+| PRG-03 | Phase 2 | Pending |
+| PRG-04 | Phase 2 | Pending |
+| PRG-05 | Phase 2 | Pending |
+| PRG-06 | Phase 2 | Pending |
+| GMD-01 | Phase 3 | Pending |
+| GMD-02 | Phase 3 | Pending |
+| GMD-03 | Phase 3 | Pending |
+| GMD-04 | Phase 3 | Pending |
+| CON-01 | Phase 3 | Pending |
+| CON-02 | Phase 3 | Pending |
+| CON-03 | Phase 3 | Pending |
+| CON-04 | Phase 3 | Pending |
+| CON-05 | Phase 1 | Pending |
+| UI-01 | Phase 1 | Pending |
+| UI-02 | Phase 1 | Pending |
+| UI-03 | Phase 1 | Pending |
+| UI-04 | Phase 2 | Pending |
+| UI-05 | Phase 2 | Pending |
+| UI-06 | Phase 1 | Pending |
+| UI-07 | Phase 3 | Pending |
+| RND-01 | Phase 1 | Pending |
+| RND-02 | Phase 4 | Pending |
+| RND-03 | Phase 4 | Pending |
+| AUD-01 | Phase 4 | Pending |
+| AUD-02 | Phase 4 | Pending |
+| AUD-03 | Phase 4 | Pending |
+| MOD-01 | Phase 4 | Pending |
+| MOD-02 | Phase 4 | Pending |
+| MOD-03 | Phase 4 | Pending |
+| DBG-01 | Phase 4 | Pending |
+| DBG-02 | Phase 4 | Pending |
+| MRT-01 | Phase 4 | Pending |
+| MRT-02 | Phase 4 | Pending |
 
 **Coverage:**
 - v1 requirements: 53 total
-- Mapped to phases: 0
-- Unmapped: 53 ⚠️
+- Mapped to phases: 53
+- Unmapped: 0 ✓
+
+**Phase Distribution:**
+- Phase 1 (Foundation & Core Loop): 27 requirements
+- Phase 2 (Character Progression): 8 requirements
+- Phase 3 (Content & Modes): 9 requirements
+- Phase 4 (Polish & Extensibility): 9 requirements
 
 ---
 *Requirements defined: 2026-02-08*
-*Last updated: 2026-02-08 after initial definition*
+*Last updated: 2026-02-08 after roadmap creation*
