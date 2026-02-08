@@ -34,10 +34,17 @@ This roadmap transforms a 20-year FreePascal+Lua roguelike into a modern Python 
   7. User can die in combat and see a basic death report explaining cause of death
   8. Game crashes are auto-saved for recovery
 
-**Plans**: TBD
+**Plans:** 8 plans in 5 waves
 
 Plans:
-- [ ] 01-01: TBD
+- [ ] 01-01-PLAN.md — Project foundation, engine core, state machine, hook system
+- [ ] 01-02-PLAN.md — Entity hierarchy (Thing/Being/Player/Item) and YAML data layer
+- [ ] 01-03-PLAN.md — Map system, FOV, pathfinding, renderer, BSP level generation
+- [ ] 01-04-PLAN.md — Input system (rebindable keybindings), UI (messages, HUD, menu)
+- [ ] 01-05-PLAN.md — Combat system (ranged, melee, damage types, ammo, explosions)
+- [ ] 01-06-PLAN.md — Monster AI, turn scheduler, inventory and equipment system
+- [ ] 01-07-PLAN.md — Game flow, level progression, tab-targeting, confirmation prompts
+- [ ] 01-08-PLAN.md — Save/load (permadeath), crash recovery, death mortem report
 
 ### Phase 2: Character Progression
 **Goal**: Players can choose classes, gain levels, select traits to specialize builds, apply mods to items, and craft assemblies for unique equipment.
