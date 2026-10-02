@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 from dataclasses import dataclass, field
-from typing import TYPE_CHECKING
+from typing import TYPE_CHECKING, Optional
 
 from ..engine.constants import EquipSlot
 from .being import Being
@@ -52,7 +52,7 @@ class Player(Being):
         # Player always uses manual control (no AI)
         self.ai_type = "player"
 
-    def equip(self, item: Item, slot: EquipSlot) -> Item | None:
+    def equip(self, item: Item, slot: EquipSlot) -> Optional[Item]:
         """
         Equip item to slot.
 
@@ -68,7 +68,7 @@ class Player(Being):
         self.equipment[slot_name] = item
         return old_item
 
-    def unequip(self, slot: EquipSlot) -> Item | None:
+    def unequip(self, slot: EquipSlot) -> Optional[Item]:
         """
         Remove item from slot.
 
@@ -83,7 +83,7 @@ class Player(Being):
         self.equipment[slot_name] = None
         return item
 
-    def get_equipped_weapon(self) -> Item | None:
+    def get_equipped_weapon(self) -> Optional[Item]:
         """Get currently equipped weapon."""
         return self.equipment.get("weapon")
 

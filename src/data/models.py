@@ -1,6 +1,6 @@
 """Pydantic data models for YAML validation."""
 
-from typing import Union
+from typing import Union, Optional
 
 from pydantic import BaseModel, Field
 
@@ -45,10 +45,10 @@ class BeingData(BaseModel):
     ai_type: str = "simple"
 
     # Weapon (can be item ID string or natural weapon data)
-    weapon: Union[str, NaturalWeaponData] | None = None
+    weapon: Optional[Union[str, NaturalWeaponData]] = None
 
     # Starting equipment
-    starting_ammo: list[dict] | None = None
+    starting_ammo: Optional[list[dict]] = None
 
     # Resistances (damage type -> percentage)
     resist: dict[str, int] | None = None

@@ -3,7 +3,7 @@
 import random
 import re
 from dataclasses import dataclass, field
-from typing import TYPE_CHECKING
+from typing import TYPE_CHECKING, Optional
 
 from ..engine.constants import DamageType, ItemType
 from .thing import Thing
@@ -99,9 +99,9 @@ class Item(Thing):
     item_type: ItemType = ItemType.RANGED
 
     # Weapon properties
-    damage_dice: str | None = None
+    damage_dice: Optional[str] = None
     damage_type: DamageType = DamageType.BULLET
-    ammo_type: str | None = None
+    ammo_type: Optional[str] = None
     ammo_current: int = 0
     ammo_max: int = 0
     accuracy_bonus: int = 0
@@ -125,7 +125,7 @@ class Item(Thing):
     stack_count: int = 1
 
     # Cached dice roller
-    _dice: DiceRoll | None = field(default=None, init=False, repr=False)
+    _dice: Optional[DiceRoll] = field(default=None, init=False, repr=False)
 
     def is_weapon(self) -> bool:
         """Check if item is a weapon."""

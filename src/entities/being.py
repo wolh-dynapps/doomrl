@@ -1,7 +1,7 @@
 """Being entity class - creatures and monsters."""
 
 from dataclasses import dataclass, field
-from typing import TYPE_CHECKING
+from typing import TYPE_CHECKING, Optional
 
 from .thing import Thing
 
@@ -30,7 +30,7 @@ class Being(Thing):
     inventory: list["Item"] = field(default_factory=list)
 
     # Natural weapon (for creatures without equipment)
-    natural_weapon: str | None = None  # Damage dice like "1d6"
+    natural_weapon: Optional[str] = None  # Damage dice like "1d6"
 
     # AI
     ai_type: str = "none"  # AI behavior type (simple, demon, etc.)

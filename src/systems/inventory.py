@@ -252,7 +252,7 @@ class InventorySystem:
         """Check if item is currently equipped."""
         return any(slot_item is item for slot_item in player.equipment.values())
 
-    def _get_equipped_slot(self, player: "Player", item: "Item") -> EquipSlot | None:
+    def _get_equipped_slot(self, player: "Player", item: "Item") -> Optional[EquipSlot]:
         """Get the slot where item is equipped."""
         slot_map = {
             "weapon": EquipSlot.WEAPON,
@@ -266,7 +266,7 @@ class InventorySystem:
                 return slot_map.get(slot_name)
         return None
 
-    def _item_type_to_slot(self, item: "Item") -> EquipSlot | None:
+    def _item_type_to_slot(self, item: "Item") -> Optional[EquipSlot]:
         """
         Determine equipment slot from item type.
 

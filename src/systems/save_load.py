@@ -11,7 +11,7 @@ import json
 import os
 import tempfile
 from pathlib import Path
-from typing import TYPE_CHECKING, Any
+from typing import TYPE_CHECKING, Any, Optional
 
 from ..engine.constants import DamageType, ItemType
 from ..entities.being import Being
@@ -43,7 +43,7 @@ class SaveSystem:
     Crash recovery writes to a separate file.
     """
 
-    def __init__(self, save_dir: Path | None = None):
+    def __init__(self, save_dir: Optional[Path] = None):
         """
         Initialize save system.
 
@@ -91,7 +91,7 @@ class SaveSystem:
         except Exception:
             return False
 
-    def load_game(self) -> dict | None:
+    def load_game(self) -> Optional[dict]:
         """
         Load game state and delete save file (permadeath).
 
@@ -192,7 +192,7 @@ class SaveSystem:
         """Check if crash save exists."""
         return self.crash_save_file.exists()
 
-    def load_crash_save(self) -> dict | None:
+    def load_crash_save(self) -> Optional[dict]:
         """
         Load crash save and delete it.
 
