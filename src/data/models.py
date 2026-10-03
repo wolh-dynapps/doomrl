@@ -1,6 +1,6 @@
 """Pydantic data models for YAML validation."""
 
-from typing import Union, Optional
+from typing import Optional, Union
 
 from pydantic import BaseModel, Field
 
@@ -51,7 +51,7 @@ class BeingData(BaseModel):
     starting_ammo: Optional[list[dict]] = None
 
     # Resistances (damage type -> percentage)
-    resist: dict[str, int] | None = None
+    resist: Optional[dict[str, int]] = None
 
     class Config:
         populate_by_name = True  # Allow both field name and alias
@@ -73,9 +73,9 @@ class ItemData(BaseModel):
     color: str = "lightgray"
 
     # Weapon properties
-    damage: str | None = None
+    damage: Optional[str] = None
     damage_type: str = Field(default="bullet", alias="damagetype")
-    ammo_type: str | None = Field(default=None, alias="ammo_id")
+    ammo_type: Optional[str] = Field(default=None, alias="ammo_id")
     ammo_max: int = Field(ge=0, default=0, alias="ammomax")
     accuracy: int = Field(default=0, alias="acc")
     fire_time: int = Field(ge=0, default=100, alias="shotcost")
@@ -86,7 +86,7 @@ class ItemData(BaseModel):
     # Armor properties
     armor_value: int = Field(ge=0, default=0, alias="armor")
     armor_durability: int = Field(ge=0, default=0, alias="durability")
-    protection: dict[str, int] | None = Field(default=None, alias="resist")
+    protection: Optional[dict[str, int]] = Field(default=None, alias="resist")
 
     # Missile appearance
     missile_char: str = Field(default="-", alias="misascii")
