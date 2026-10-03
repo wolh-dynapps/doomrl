@@ -4,12 +4,13 @@ Includes main menu, name entry, and generic menu utilities.
 """
 
 from collections.abc import Callable
+from typing import Optional
 
 
 class MenuItem:
     """A single menu item."""
 
-    def __init__(self, text: str, action: Callable | None = None, enabled: bool = True):
+    def __init__(self, text: str, action: Optional[Callable] = None, enabled: bool = True):
         """Create a menu item.
 
         Args:
@@ -89,7 +90,7 @@ class Menu:
 
             attempts += 1
 
-    def select_current(self) -> Callable | None:
+    def select_current(self) -> Optional[Callable]:
         """Get the action for the currently selected item.
 
         Returns:
@@ -100,7 +101,7 @@ class Menu:
 
         return None
 
-    def get_selected_item(self) -> MenuItem | None:
+    def get_selected_item(self) -> Optional[MenuItem]:
         """Get the currently selected menu item.
 
         Returns:

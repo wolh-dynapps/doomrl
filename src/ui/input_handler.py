@@ -6,6 +6,7 @@ Supports multiple modes: playing, menu, inventory, targeting, messages.
 
 from dataclasses import dataclass
 from enum import Enum
+from typing import Optional
 
 import tcod.event
 
@@ -68,11 +69,11 @@ class GameCommand:
     """A command to be processed by the game engine."""
 
     type: CommandType
-    direction: tuple[int, int] | None = None
-    target: tuple[int, int] | None = None
-    item_index: int | None = None
-    slot: str | None = None
-    text: str | None = None
+    direction: Optional[tuple[int, int]] = None
+    target: Optional[tuple[int, int]] = None
+    item_index: Optional[int] = None
+    slot: Optional[str] = None
+    text: Optional[str] = None
 
     @property
     def is_movement(self) -> bool:

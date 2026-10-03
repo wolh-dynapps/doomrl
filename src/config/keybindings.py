@@ -5,6 +5,7 @@ Supports modifiers (SHIFT+TAB, CTRL+S, etc.).
 """
 
 from pathlib import Path
+from typing import Optional
 
 import tcod.event
 import yaml
@@ -65,7 +66,7 @@ class Keybindings:
 
             self.actions[action] = keysyms
 
-    def get_action(self, keysym: int, modifiers: set[str] = None) -> str | None:
+    def get_action(self, keysym: int, modifiers: Optional[set[str]] = None) -> Optional[str]:
         """Get the action for a given key and modifiers.
 
         Args:

@@ -116,7 +116,7 @@ class MortemGenerator:
         self,
         player: "Player",
         killer: Optional["Being"],
-        damage_type: str | None = None,
+        damage_type: Optional[str] = None,
     ) -> str:
         """
         Create human-readable death cause string.

@@ -2,6 +2,7 @@
 
 from dataclasses import dataclass
 from pathlib import Path
+from typing import Optional
 
 import yaml
 
@@ -10,7 +11,7 @@ import yaml
 class GameSettings:
     """Game configuration settings."""
 
-    font_path: str | None = None
+    font_path: Optional[str] = None
     vsync: bool = True
     save_dir: str = "saves/"
 
