@@ -3,7 +3,10 @@
 from collections import defaultdict
 from collections.abc import Callable
 from enum import IntEnum
-from typing import Any
+from typing import Any, Optional, TYPE_CHECKING
+
+if TYPE_CHECKING:
+    from .game import Game
 
 
 class HookType(IntEnum):
@@ -242,7 +245,7 @@ class HookSystem:
         """Clear all registered hooks."""
         self._hooks.clear()
 
-    def get_hook_count(self, hook_type: HookType | None = None) -> int:
+    def get_hook_count(self, hook_type: Optional[HookType] = None) -> int:
         """
         Get count of registered callbacks.
 
