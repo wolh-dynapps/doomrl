@@ -29,7 +29,7 @@ class ConfirmationPrompt:
         self.message = message
         self.callback: Callable | None = callback
 
-    def handle_input(self, key: tcod.event.KeySym) -> bool | None:
+    def handle_input(self, key: tcod.event.KeySym) -> Optional[bool]:
         """
         Handle key input for the confirmation prompt.
 
