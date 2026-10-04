@@ -5,6 +5,7 @@ blocks until player confirms or cancels.
 """
 
 from collections.abc import Callable
+from typing import Optional
 
 import tcod.event
 
@@ -17,7 +18,7 @@ class ConfirmationPrompt:
     Used for: save/quit, descend with enemies visible, drop equipped items.
     """
 
-    def __init__(self, message: str, callback: Callable | None = None):
+    def __init__(self, message: str, callback: Optional[Callable] = None):
         """
         Initialize confirmation prompt.
 
