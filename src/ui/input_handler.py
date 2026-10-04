@@ -113,7 +113,7 @@ class InputHandler:
         """
         self.mode = mode
 
-    def handle_event(self, event: tcod.event.Event) -> GameCommand | None:
+    def handle_event(self, event: tcod.event.Event) -> Optional[GameCommand]:
         """Handle a tcod event and return a GameCommand if applicable.
 
         Args:
@@ -131,7 +131,7 @@ class InputHandler:
 
         return None
 
-    def _handle_keydown(self, event: tcod.event.KeyDown) -> GameCommand | None:
+    def _handle_keydown(self, event: tcod.event.KeyDown) -> Optional[GameCommand]:
         """Handle keydown events.
 
         Args:
@@ -167,7 +167,7 @@ class InputHandler:
 
         return None
 
-    def _handle_playing_mode(self, action: str | None, event: tcod.event.KeyDown) -> GameCommand | None:
+    def _handle_playing_mode(self, action: Optional[str], event: tcod.event.KeyDown) -> Optional[GameCommand]:
         """Handle input in playing mode."""
         if not action:
             return None
@@ -204,7 +204,7 @@ class InputHandler:
 
         return None
 
-    def _handle_menu_mode(self, action: str | None, event: tcod.event.KeyDown) -> GameCommand | None:
+    def _handle_menu_mode(self, action: Optional[str], event: tcod.event.KeyDown) -> Optional[GameCommand]:
         """Handle input in menu mode."""
         if not action:
             return None
@@ -227,7 +227,7 @@ class InputHandler:
 
         return None
 
-    def _handle_inventory_mode(self, action: str | None, event: tcod.event.KeyDown) -> GameCommand | None:
+    def _handle_inventory_mode(self, action: Optional[str], event: tcod.event.KeyDown) -> Optional[GameCommand]:
         """Handle input in inventory mode."""
         # Letter key selection (a-z)
         if event.sym >= tcod.event.KeySym.a and event.sym <= tcod.event.KeySym.z:
@@ -239,7 +239,7 @@ class InputHandler:
 
         return None
 
-    def _handle_targeting_mode(self, action: str | None, event: tcod.event.KeyDown) -> GameCommand | None:
+    def _handle_targeting_mode(self, action: Optional[str], event: tcod.event.KeyDown) -> Optional[GameCommand]:
         """Handle input in targeting mode."""
         if not action:
             return None
@@ -259,7 +259,7 @@ class InputHandler:
 
         return None
 
-    def _handle_messages_mode(self, action: str | None, event: tcod.event.KeyDown) -> GameCommand | None:
+    def _handle_messages_mode(self, action: Optional[str], event: tcod.event.KeyDown) -> Optional[GameCommand]:
         """Handle input in message history mode."""
         if not action:
             return None
@@ -275,7 +275,7 @@ class InputHandler:
 
         return None
 
-    def _handle_name_entry_mode(self, action: str | None, event: tcod.event.KeyDown) -> GameCommand | None:
+    def _handle_name_entry_mode(self, action: Optional[str], event: tcod.event.KeyDown) -> Optional[GameCommand]:
         """Handle input in name entry mode."""
         # Backspace
         if event.sym == tcod.event.KeySym.BACKSPACE:
@@ -301,7 +301,7 @@ class InputHandler:
         return None
 
     @staticmethod
-    def _keysym_to_char(event: tcod.event.KeyDown) -> str | None:
+    def _keysym_to_char(event: tcod.event.KeyDown) -> Optional[str]:
         """Convert a KeyDown event to a printable character for text input."""
         sym = event.sym
         shift = bool(event.mod & tcod.event.Modifier.SHIFT)
