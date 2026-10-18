@@ -128,7 +128,7 @@ class InventoryScreen:
         hints = "[d]rop  [e]quip  [u]se  [ESC] close"
         console.print(0, bottom_y, hints, fg=(128, 128, 128))
 
-    def handle_input(self, action: str) -> str | None:
+    def handle_input(self, action: str) -> Optional[str]:
         """
         Handle input action and return result.
 

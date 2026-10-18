@@ -38,7 +38,7 @@ class LevelManager:
         """
         self.registry = registry
         self.hooks = hooks
-        self.current_level: Level | None = None
+        self.current_level: Optional[Level] = None
         self.current_level_number: int = 0
         self.max_level: int = 25
         self._messages = self._load_messages()

@@ -54,9 +54,9 @@ class Level:
         self.items: list[Item] = []
 
         # Special locations
-        self.player_start: tuple[int, int] | None = None
-        self.stairs_up_pos: tuple[int, int] | None = None
-        self.stairs_down_pos: tuple[int, int] | None = None
+        self.player_start: Optional[tuple[int, int]] = None
+        self.stairs_up_pos: Optional[tuple[int, int]] = None
+        self.stairs_down_pos: Optional[tuple[int, int]] = None
 
     def get_cell(self, x: int, y: int) -> Cell:
         """

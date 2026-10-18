@@ -27,7 +27,7 @@ class ConfirmationPrompt:
             callback: Function to call if confirmed (optional)
         """
         self.message = message
-        self.callback: Callable | None = callback
+        self.callback: Optional[Callable] = callback
 
     def handle_input(self, key: tcod.event.KeySym) -> Optional[bool]:
         """
